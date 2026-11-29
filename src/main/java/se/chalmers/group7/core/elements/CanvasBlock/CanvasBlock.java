@@ -53,6 +53,8 @@ public class CanvasBlock extends LayoutBlock {
     toolManager.addTool(new Eraser(operationManager, layerManager, camera), "eraser");
     toolManager.addTool(new PanningTool(camera, operationManager), "pan");
     toolManager.addTool(new MoveTool(layerManager, operationManager, camera), "move");
+    toolManager.addTool(
+        new PaintBucket(operationManager, layerManager, camera, BLACK), "paintbucket");
 
     compositeTexture = LoadRenderTexture(width, height);
   }
@@ -70,6 +72,8 @@ public class CanvasBlock extends LayoutBlock {
       toolManager.setActive("pan");
     } else if (IsKeyDown(KEY_V)) {
       toolManager.setActive("move");
+    } else if (IsKeyDown(KEY_P)) {
+      toolManager.setActive("paintbucket");
     }
 
     Tool activeTool = toolManager.getActiveTool();

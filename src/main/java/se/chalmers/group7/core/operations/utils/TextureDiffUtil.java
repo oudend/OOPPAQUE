@@ -5,18 +5,9 @@ import static com.raylib.Raylib.*;
 import java.io.IOException;
 import java.util.zip.GZIPInputStream;
 import org.bytedeco.javacpp.BytePointer;
+import se.chalmers.group7.core.canvas.Canvas;
 
 public class TextureDiffUtil {
-  public static byte[] readPixels(Texture texture) {
-    Image img = LoadImageFromTexture(texture);
-    if (img.data() == null || img.data().isNull()) {
-      throw new IllegalStateException("LoadImageFromTexture failed for texture id=" + texture.id());
-    }
-    byte[] pixels = new byte[texture.width() * texture.height() * 4];
-    new BytePointer(img.data()).get(pixels);
-    UnloadImage(img);
-    return pixels;
-  }
 
   // 2. Compute the diff between before and after
   public static byte[] computeDiff(byte[] before, byte[] after) {
@@ -28,8 +19,8 @@ public class TextureDiffUtil {
   }
 
   // 3. Apply the diff (call this exact same method for BOTH undo and redo!)
-  public static void applyDiff(Texture texture, byte[] diff, int chunkSize) {
-    byte[] pixels = readPixels(texture);
+  public static void applyDiff(Canvas canvas, byte[] diff, int chunkSize) {
+    byte[] pixels = canvas.readPixels();
 
     try (GZIPInputStream in = ByteCompression.decompress(diff)) {
       byte[] buffer = new byte[chunkSize];
@@ -57,11 +48,12 @@ public class TextureDiffUtil {
     }
 
     try (BytePointer ptr = new BytePointer(pixels)) {
-      UpdateTexture(texture, ptr); // glTexSubImage2D copies synchronously before returning
+      UpdateTexture(
+          canvas.getTexture(), ptr); // glTexSubImage2D copies synchronously before returning
     }
   }
 
-  public static void applyDiff(Texture texture, byte[] diff) {
-    applyDiff(texture, diff, 8192);
+  public static void applyDiff(Canvas canvas, byte[] diff) {
+    applyDiff(canvas, diff, 8192);
   }
 }

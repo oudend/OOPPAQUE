@@ -4,6 +4,8 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 import static se.chalmers.group7.core.canvas.utils.RaylibBlendModes.applyBlendMode;
 
+import org.bytedeco.javacpp.BytePointer;
+
 public class RaylibCanvas implements Canvas {
   RenderTexture renderTexture;
 
@@ -117,5 +119,19 @@ public class RaylibCanvas implements Canvas {
         WHITE);
     EndBlendMode();
     EndTextureMode();
+  }
+
+  @Override
+  public byte[] readPixels() {
+    Image img = LoadImageFromTexture(renderTexture.texture());
+    if (img.data() == null || img.data().isNull()) {
+      throw new IllegalStateException(
+          "LoadImageFromTexture failed for texture id=" + renderTexture.texture().id());
+    }
+    byte[] pixels =
+        new byte[renderTexture.texture().width() * renderTexture.texture().height() * 4];
+    new BytePointer(img.data()).get(pixels);
+    UnloadImage(img);
+    return pixels;
   }
 }

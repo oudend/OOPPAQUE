@@ -4,78 +4,78 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
-import com.raylib.Raylib.RenderTexture;
+import java.awt.FileDialog;
+import java.awt.Frame;
+import java.io.File;
 import java.util.ArrayList;
-import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.layers.PixelLayer;
-import se.chalmers.group7.core.operations.OperationManager;
-import se.chalmers.group7.core.rendering.Camera;
-import se.chalmers.group7.core.rendering.LayerRenderer;
-import se.chalmers.group7.core.rendering.SquarePatternRenderer;
 import se.chalmers.group7.core.tools.*;
-import se.chalmers.group7.core.tools.move.MoveTool;
 import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.ui.model.LayoutBlock;
+import se.chalmers.group7.core.workspace.Workspace;
+import se.chalmers.group7.core.workspace.WorkspaceFactory;
+import se.chalmers.group7.core.workspace.WorkspaceRenderer;
 
 public class CanvasBlock extends LayoutBlock {
-  private final RenderTexture compositeTexture;
+  private Texture texture;
 
-  private final LayerManager layerManager;
-
-  private final OperationManager operationManager = new OperationManager();
-  private final ToolManager toolManager = new ToolManager();
-
-  private final LayerRenderer layerRenderer;
-
-  private final Camera camera;
-
-  private final SquarePatternRenderer transparencyPatternRenderer;
+  private final Workspace workspace;
+  private final WorkspaceRenderer renderer;
 
   public CanvasBlock(int width, int height) {
     this.actions = new ArrayList<>();
 
-    camera = new Camera(width, height);
+    workspace = WorkspaceFactory.create(width, height);
+    renderer = new WorkspaceRenderer(workspace);
 
     this.width = width;
     this.height = height;
 
-    layerManager = new LayerManager();
-
-    transparencyPatternRenderer = new SquarePatternRenderer();
-
-    //    layerManager.addLayer(getTransparencyLayer());
-    layerManager.addLayer(new PixelLayer(this.width, this.height));
-
-    layerManager.addLayer(new PixelLayer(this.width, this.height));
-
-    layerManager.setActiveLayer(0);
-
-    layerRenderer = new LayerRenderer(layerManager, this.width, this.height);
-
-    toolManager.addTool(new Brush(operationManager, layerManager, camera, BLACK), "brush");
-    toolManager.addTool(new Eraser(operationManager, layerManager, camera), "eraser");
-    toolManager.addTool(new PanningTool(camera, operationManager), "pan");
-    toolManager.addTool(new MoveTool(layerManager, operationManager, camera), "move");
-
-    compositeTexture = LoadRenderTexture(width, height);
+    workspace.addLayer(new PixelLayer(this.width, this.height));
   }
 
-  public ToolManager getToolManager() {
-    return toolManager;
+  public Tool getActiveTool() {
+    return workspace.getActiveTool();
   }
 
   public void onInput(Input input) {
     if (IsKeyDown(KEY_A)) {
-      toolManager.setActive("brush");
+      workspace.selectTool("brush");
     } else if (IsKeyDown(KEY_W)) {
-      toolManager.setActive("eraser");
+      workspace.selectTool("eraser");
     } else if (IsKeyDown(KEY_M)) {
-      toolManager.setActive("pan");
+      workspace.selectTool("pan");
     } else if (IsKeyDown(KEY_V)) {
-      toolManager.setActive("move");
+      workspace.selectTool("move");
+    } else if (IsKeyDown(KEY_S)) {
+      Texture render = renderer.getWorkspaceRender();
+
+      Image image = LoadImageFromTexture(render);
+
+      FileDialog dialog = new FileDialog((Frame) null, "Save PNG Image", FileDialog.SAVE);
+
+      dialog.setFile("image.png");
+      dialog.setVisible(true);
+
+      ImageFlipVertical(image);
+
+      if (dialog.getFile() != null) {
+        String directory = dialog.getDirectory();
+        String filename = dialog.getFile();
+
+        File outputFile = new File(directory, filename);
+
+        System.out.println("Save to: " + outputFile.getAbsolutePath());
+
+        ExportImage(image, outputFile.getAbsolutePath());
+      } else {
+        System.out.println("Save cancelled.");
+      }
+
+      UnloadImage(image);
     }
 
-    Tool activeTool = toolManager.getActiveTool();
+    Tool activeTool = workspace.getActiveTool();
 
     if (activeTool instanceof Resizable adjustable) {
       if (IsKeyDown(KEY_UP)) {
@@ -93,49 +93,39 @@ public class CanvasBlock extends LayoutBlock {
       }
     }
 
-    toolManager.onInput(input);
+    workspace.handleToolInput(input);
 
     if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_Z)) {
-      operationManager.undo();
+      workspace.undo();
     }
 
     if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_Y)) {
-      operationManager.redo();
+      workspace.redo();
     }
   }
 
   public void draw(int xPos, int yPos) {
+    if (texture == null) return;
+
     Raylib.Rectangle srcRect =
         new Raylib.Rectangle().x(0.0f).y(0.0f).width((float) width).height((float) -height);
 
-    DrawTextureRec(compositeTexture.texture(), srcRect, new Vector2().x(xPos).y(yPos), WHITE);
+    DrawTextureRec(texture, srcRect, new Vector2().x(xPos).y(yPos), WHITE);
 
-    camera.zoomAt(
-        width / 2f,
-        height / 2f,
-        Math.clamp(
-            camera.getZoom() + GetMouseWheelMove() * 0.1f * camera.getZoom(), 0.2f, 1000.0f));
+    workspace
+        .getCamera()
+        .zoomAt(
+            width / 2f,
+            height / 2f,
+            Math.clamp(
+                workspace.getCamera().getZoom()
+                    + GetMouseWheelMove() * 0.1f * workspace.getCamera().getZoom(),
+                0.2f,
+                1000.0f));
   }
 
   public void prepareComposite() {
-    layerRenderer.render(camera, toolManager.getActiveLayerPreview());
-
-    BeginTextureMode(compositeTexture);
-    ClearBackground(
-        DARKGRAY); // not necessary since the transparent pattern is writing over all pixels
-
-    transparencyPatternRenderer.render(camera, width, height);
-
-    DrawTexturePro(
-        layerRenderer.getTexture(),
-        new Rectangle().x(0).y(0).width(width).height(-height),
-        new Rectangle().x(0).y(0).width(width).height(height),
-        Vector2Zero(),
-        0,
-        WHITE);
-
-    toolManager.renderOverlay(camera);
-
-    EndTextureMode();
+    renderer.render();
+    this.texture = renderer.getTexture();
   }
 }

@@ -16,7 +16,7 @@ public class AChangeColor extends MouseAction {
   @Override
   public void onMouseLeftDown() {
     // Avoid crashing when "changing color" of eraser
-    if (canvas.getToolManager().getActiveTool() instanceof ColorAdjustable adjustable) {
+    if (canvas.getActiveTool() instanceof ColorAdjustable adjustable) {
       adjustable.SetColor(this.color);
     }
   }

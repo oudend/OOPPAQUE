@@ -14,6 +14,8 @@ import se.chalmers.group7.core.rendering.LayerRenderer;
 import se.chalmers.group7.core.rendering.SquarePatternRenderer;
 import se.chalmers.group7.core.tools.*;
 import se.chalmers.group7.core.tools.move.MoveTool;
+import se.chalmers.group7.core.tools.stroke.Brush;
+import se.chalmers.group7.core.tools.stroke.Eraser;
 import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.ui.model.LayoutBlock;
 
@@ -77,19 +79,21 @@ public class CanvasBlock extends LayoutBlock {
 
     Tool activeTool = toolManager.getActiveTool();
 
+    float modifier = GetFrameTime();
+
     if (activeTool instanceof Resizable adjustable) {
       if (IsKeyDown(KEY_UP)) {
-        adjustable.increaseSize(5f);
+        adjustable.increaseSize(5f * modifier);
       } else if (IsKeyDown(KEY_DOWN)) {
-        adjustable.decreaseSize(5f);
+        adjustable.decreaseSize(5f * modifier);
       }
     }
 
     if (activeTool instanceof OpacityAdjustable adjustable) {
       if (IsKeyDown(KEY_RIGHT)) {
-        adjustable.increaseOpacity(0.05f);
+        adjustable.increaseOpacity(0.5f * modifier);
       } else if (IsKeyDown(KEY_LEFT)) {
-        adjustable.decreaseOpacity(0.05f);
+        adjustable.decreaseOpacity(0.5f * modifier);
       }
     }
 

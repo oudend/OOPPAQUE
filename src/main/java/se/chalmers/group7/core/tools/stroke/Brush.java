@@ -1,10 +1,12 @@
-package se.chalmers.group7.core.tools;
+package se.chalmers.group7.core.tools.stroke;
 
 import com.raylib.Raylib.Color;
 import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
+import se.chalmers.group7.core.tools.ColorAdjustable;
+import se.chalmers.group7.core.tools.ColorSetting;
 
 public class Brush extends StrokeTool implements ColorAdjustable {
 

@@ -18,10 +18,10 @@ public class Workspace {
   private int width;
   private int height;
 
-  public Workspace(int width, int height) {
+  public Workspace(int width, int height, Camera camera) {
     this.width = width;
     this.height = height;
-    camera = new Camera(width, height);
+    this.camera = camera;
   }
 
   // package private getters

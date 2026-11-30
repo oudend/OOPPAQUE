@@ -17,16 +17,33 @@ public class WorkspaceRenderer {
   // render transparency texture and stuff..
 
   private final Workspace workspace;
+  private final LayerRenderer workspaceRenderer;
+  private int width;
+  private int height;
   private final SquarePatternRenderer transparencyPatternRenderer;
   private final LayerRenderer layerRenderer;
-  private final Raylib.RenderTexture compositeTexture;
+  private Raylib.RenderTexture compositeTexture;
 
-  public WorkspaceRenderer(Workspace workspace) {
+  public WorkspaceRenderer(Workspace workspace, int width, int height) {
     this.workspace = workspace;
+    this.width = width;
+    this.height = height;
     this.transparencyPatternRenderer = new SquarePatternRenderer();
-    this.layerRenderer = new LayerRenderer(workspace.getWidth(), workspace.getHeight());
+    this.layerRenderer = new LayerRenderer(width, height);
 
-    this.compositeTexture = LoadRenderTexture(workspace.getWidth(), workspace.getHeight());
+    this.workspaceRenderer = new LayerRenderer(workspace.getWidth(), workspace.getHeight());
+
+    this.compositeTexture = LoadRenderTexture(width, height);
+  }
+
+  public void resize(int width, int height) {
+    this.width = width;
+    this.height = height;
+
+    this.layerRenderer.resize(width, height);
+
+    UnloadRenderTexture(this.compositeTexture);
+    this.compositeTexture = LoadRenderTexture(width, height);
   }
 
   private List<LayerEntry> getEntries(List<Layer> layers, Map<Layer, LayerPreview> layerPreviews) {
@@ -46,11 +63,11 @@ public class WorkspaceRenderer {
   public Texture getWorkspaceRender() {
     ToolOverlaySource source = workspace.getToolOverlaySource();
 
-    layerRenderer.render(
-        new Camera(workspace.getWidth(), workspace.getHeight()),
+    workspaceRenderer.render(
+        new Camera(),
         getEntries(workspace.getLayers(), source.getLayerPreviews().orElseGet(Map::of)));
 
-    return layerRenderer.getTexture();
+    return workspaceRenderer.getTexture();
   }
 
   public void render() {
@@ -68,13 +85,13 @@ public class WorkspaceRenderer {
 
     DrawTexturePro(
         layerRenderer.getTexture(),
-        new Rectangle().x(0).y(0).width(workspace.getWidth()).height(-workspace.getHeight()),
-        new Rectangle().x(0).y(0).width(workspace.getWidth()).height(workspace.getHeight()),
+        new Rectangle().x(0).y(0).width(width).height(-height),
+        new Rectangle().x(0).y(0).width(width).height(height),
         Vector2Zero(),
         0,
         WHITE);
 
-    source.renderOverlay(workspace.getCamera());
+    source.renderOverlay(workspace.getCamera(), width, height);
 
     EndTextureMode();
   }

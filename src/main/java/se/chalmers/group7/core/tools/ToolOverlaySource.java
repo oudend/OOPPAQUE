@@ -9,5 +9,5 @@ import se.chalmers.group7.core.rendering.LayerPreview;
 public interface ToolOverlaySource {
   Optional<Map<Layer, LayerPreview>> getLayerPreviews();
 
-  void renderOverlay(Camera camera);
+  void renderOverlay(Camera camera, int width, int height);
 }

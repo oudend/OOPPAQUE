@@ -57,7 +57,6 @@ public class BarSlider extends LayoutBlock {
       addPosX =
           Math.clamp((int) input.xPos(), topLeftX, topLeftX + width - (int) sliderButton.width());
       value = (float) addPosX / divide;
-      System.out.println(value);
     }
   }
 }

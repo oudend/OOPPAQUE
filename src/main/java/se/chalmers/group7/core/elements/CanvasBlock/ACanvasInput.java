@@ -5,6 +5,8 @@ import static com.raylib.Raylib.*;
 import com.raylib.Raylib;
 import java.awt.*;
 import java.io.File;
+import se.chalmers.group7.core.canvas.RaylibCanvas;
+import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.OpacityAdjustable;
 import se.chalmers.group7.core.tools.Resizable;
@@ -50,6 +52,28 @@ public class ACanvasInput implements Action {
     UnloadImage(image);
   }
 
+  private void addImage() {
+    FileDialog dialog = new FileDialog((Frame) null, "Select Image", FileDialog.LOAD);
+
+    dialog.setFile("*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.qoi;*.tga;*.psd;*.hdr;*.pic");
+    dialog.setVisible(true);
+
+    if (dialog.getFile() != null) {
+      String directory = dialog.getDirectory();
+      String filename = dialog.getFile();
+
+      File inputFile = new File(directory, filename);
+
+      System.out.println("Loading image: " + inputFile.getAbsolutePath());
+
+      Raylib.Image image = LoadImage(inputFile.getAbsolutePath());
+
+      workspace.addLayer(new PixelLayer(RaylibCanvas.fromImage(image)));
+    } else {
+      System.out.println("Image selection cancelled.");
+    }
+  }
+
   public void executeAction(Input input) {
     if (input.keyCodes().contains(KEY_A)) {
       workspace.selectTool("brush");
@@ -61,6 +85,8 @@ public class ACanvasInput implements Action {
       workspace.selectTool("move");
     } else if (input.keyCodes().contains(KEY_S)) {
       saveFile();
+    } else if (input.keyCodes().contains(KEY_L)) {
+      addImage();
     }
 
     Tool activeTool = workspace.getActiveTool();

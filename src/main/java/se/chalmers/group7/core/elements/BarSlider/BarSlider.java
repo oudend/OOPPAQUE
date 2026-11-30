@@ -42,17 +42,16 @@ public class BarSlider extends LayoutBlock {
   }
 
   public void draw(int xPos, int yPos) {
-    topLeftX = xPos;
-    topLeftY = yPos;
 
     int width = this.width;
     int height = this.height;
-    int currPos = topLeftX + addPosX;
+    //addPosX = Math.clamp((int) xPos, topLeftX, topLeftX + width - (int) sliderButton.width());
+    int currPos = xPos + addPosX;
 
-    DrawRectangle(topLeftX, topLeftY, width, height, BLACK);
-    DrawRectangleRec(sliderButton.x(currPos).y(topLeftY), WHITE);
+    DrawRectangle(xPos, yPos, width, height, BLACK);
+    DrawRectangleRec(sliderButton.x(currPos).y(yPos), WHITE);
     DrawRectangleLinesEx(
-        new Rectangle().x(topLeftX).y(topLeftY).width(width).height(height), 1, WHITE);
+        new Rectangle().x(xPos).y(yPos).width(width).height(height), 1, WHITE);
   }
 
   public float getValue() {

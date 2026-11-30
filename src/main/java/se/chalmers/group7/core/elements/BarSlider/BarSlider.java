@@ -52,10 +52,13 @@ public class BarSlider extends LayoutBlock {
         new Rectangle().x(topLeftX).y(topLeftY).width(width).height(height), 1, WHITE);
   }
 
+  public float getValue() {
+    return value;
+  }
+
   public void moveSliderBar(Input input) {
     if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-      addPosX =
-          Math.clamp((int) input.xPos(), topLeftX, topLeftX + width - (int) sliderButton.width());
+      addPosX = Math.clamp((int) input.xPos(), topLeftX, topLeftX + width - (int) sliderButton.width());
       value = (float) addPosX / divide;
     }
   }

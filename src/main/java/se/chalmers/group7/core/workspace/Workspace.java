@@ -24,6 +24,28 @@ public class Workspace {
     camera = new Camera(width, height);
   }
 
+  private Workspace(WorkspaceData data) {
+    this.width = data.width();
+    this.height = data.height();
+    camera = Camera.fromData(data.cameraData());
+    layerManager = LayerManager.fromLayerData(data.layerData());
+    layerManager.setActiveLayer(data.activeLayerIndex());
+  }
+
+  public static Workspace fromData(WorkspaceData data) {
+    return new Workspace(data);
+  }
+
+  // this data should not be able to mutate the Workspace in any way!
+  public WorkspaceData getData() {
+    return new WorkspaceData(
+        width,
+        height,
+        layerManager.getLayerData(),
+        layerManager.getActiveLayerIndex(),
+        camera.getData());
+  }
+
   // package private getters
   LayerManager getLayerManager() {
     return layerManager;

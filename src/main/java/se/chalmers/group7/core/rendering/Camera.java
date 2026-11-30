@@ -20,6 +20,14 @@ public class Camera {
     this.viewportHeight = viewportHeight;
   }
 
+  public static Camera fromData(CameraData data) {
+    return new Camera(data.x(), data.y(), data.viewportWidth(), data.viewportHeight(), data.zoom());
+  }
+
+  public CameraData getData() {
+    return new CameraData(x, y, viewportWidth, viewportHeight, zoom);
+  }
+
   public int getViewportWidth() {
     return viewportWidth;
   }
@@ -112,7 +120,7 @@ public class Camera {
     localX += layer.getWidth() / 2.0f;
     localY += layer.getHeight() / 2.0f;
 
-    // Convert workspace coordinates to canvas pixel coordinates.
+    // Convert workspace coordinates to texture pixel coordinates.
     //    localX *= layer.getCanvas().getWidth() / (float) layer.getWidth();
     //    localY *= layer.getCanvas().getHeight() / (float) layer.getHeight();
 
@@ -120,7 +128,7 @@ public class Camera {
   }
 
   public static Raylib.Vector2 layerCoordinatesToWorld(Layer layer, float layerX, float layerY) {
-    // Convert canvas pixel coordinates back to workspace coordinates.
+    // Convert texture pixel coordinates back to workspace coordinates.
     float localX = layerX; // * (layer.getWidth() / (float) layer.getCanvas().getWidth());
     float localY = layerY; // * (layer.getHeight() / (float) layer.getCanvas().getHeight());
 

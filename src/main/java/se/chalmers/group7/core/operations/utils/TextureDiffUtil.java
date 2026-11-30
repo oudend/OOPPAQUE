@@ -18,6 +18,21 @@ public class TextureDiffUtil {
     return pixels;
   }
 
+  public static void writePixels(Texture texture, byte[] pixels) {
+    int expectedSize = texture.width() * texture.height() * 4;
+
+    if (pixels.length != expectedSize) {
+      throw new IllegalArgumentException(
+          "Expected " + expectedSize + " bytes, got " + pixels.length);
+    }
+
+    BytePointer pixelPointer = new BytePointer(pixels);
+
+    UpdateTexture(texture, pixelPointer);
+
+    pixelPointer.close();
+  }
+
   // 2. Compute the diff between before and after
   public static byte[] computeDiff(byte[] before, byte[] after) {
     byte[] diff = new byte[before.length];

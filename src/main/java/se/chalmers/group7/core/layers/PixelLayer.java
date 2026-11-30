@@ -1,5 +1,11 @@
 package se.chalmers.group7.core.layers;
 
+import static com.raylib.Colors.BLANK;
+import static com.raylib.Raylib.*;
+import static se.chalmers.group7.core.operations.utils.TextureDiffUtil.readPixels;
+import static se.chalmers.group7.core.operations.utils.TextureDiffUtil.writePixels;
+
+import com.raylib.Raylib;
 import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 
@@ -25,6 +31,28 @@ public class PixelLayer implements Layer {
 
   public PixelLayer(int width, int height) {
     this(new RaylibCanvas(width, height), 0, 0, width, height, 0);
+  }
+
+  public LayerData getData() {
+    return new LayerData(LayerTransform.from(this), readPixels(canvas.getTexture()));
+  }
+
+  public static PixelLayer fromData(LayerData data) {
+    Raylib.Image image = GenImageColor(data.transform().width(), data.transform().height(), BLANK);
+
+    Raylib.Texture texture = LoadTextureFromImage(image);
+
+    UnloadImage(image);
+
+    writePixels(texture, data.textureBytes());
+
+    return new PixelLayer(
+        RaylibCanvas.fromTexture(texture),
+        data.transform().x(),
+        data.transform().y(),
+        data.transform().width(),
+        data.transform().height(),
+        data.transform().rotation());
   }
 
   @Override

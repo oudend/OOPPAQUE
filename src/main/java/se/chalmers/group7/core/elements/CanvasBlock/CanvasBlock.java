@@ -7,31 +7,43 @@ import com.raylib.Raylib;
 import java.awt.FileDialog;
 import java.awt.Frame;
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.tools.*;
 import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.ui.model.LayoutBlock;
-import se.chalmers.group7.core.workspace.Workspace;
-import se.chalmers.group7.core.workspace.WorkspaceFactory;
-import se.chalmers.group7.core.workspace.WorkspaceRenderer;
+import se.chalmers.group7.core.workspace.*;
 
 public class CanvasBlock extends LayoutBlock {
   private Texture texture;
 
-  private final Workspace workspace;
-  private final WorkspaceRenderer renderer;
+  private Workspace workspace;
+  private WorkspaceRenderer renderer;
 
   public CanvasBlock(int width, int height) {
     this.actions = new ArrayList<>();
 
-    workspace = WorkspaceFactory.create(width, height);
-    renderer = new WorkspaceRenderer(workspace);
+    try {
+      WorkspaceData data = WorkspaceFile.loadWorkspace();
+
+      if (data != null) {
+        workspace = Workspace.fromData(data);
+        renderer = new WorkspaceRenderer(workspace);
+
+        WorkspaceFactory.addTools(workspace);
+      } else {
+        workspace = WorkspaceFactory.create(width, height);
+        renderer = new WorkspaceRenderer(workspace);
+
+        workspace.addLayer(new PixelLayer(this.width, this.height));
+      }
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
 
     this.width = width;
     this.height = height;
-
-    workspace.addLayer(new PixelLayer(this.width, this.height));
   }
 
   public Tool getActiveTool() {
@@ -39,15 +51,15 @@ public class CanvasBlock extends LayoutBlock {
   }
 
   public void onInput(Input input) {
-    if (IsKeyDown(KEY_A)) {
+    if (IsKeyPressed(KEY_A)) {
       workspace.selectTool("brush");
-    } else if (IsKeyDown(KEY_W)) {
+    } else if (IsKeyPressed(KEY_W)) {
       workspace.selectTool("eraser");
-    } else if (IsKeyDown(KEY_M)) {
+    } else if (IsKeyPressed(KEY_M)) {
       workspace.selectTool("pan");
-    } else if (IsKeyDown(KEY_V)) {
+    } else if (IsKeyPressed(KEY_V)) {
       workspace.selectTool("move");
-    } else if (IsKeyDown(KEY_S)) {
+    } else if (IsKeyPressed(KEY_S)) {
       Texture render = renderer.getWorkspaceRender();
 
       Image image = LoadImageFromTexture(render);
@@ -73,6 +85,12 @@ public class CanvasBlock extends LayoutBlock {
       }
 
       UnloadImage(image);
+    } else if (IsKeyPressed(KEY_O)) {
+      try {
+        WorkspaceFile.saveWorkspace(workspace.getData());
+      } catch (IOException e) {
+        throw new RuntimeException(e);
+      }
     }
 
     Tool activeTool = workspace.getActiveTool();

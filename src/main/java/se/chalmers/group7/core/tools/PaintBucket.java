@@ -68,8 +68,7 @@ public class PaintBucket implements Tool, ColorAdjustable {
     Operation operation =
         new CanvasDrawOperation(canvas, BlendingMode.NORMAL, fillCanvas.getTexture());
     operationManager.addOperation(operation);
-
-    // delete the temporarily created canvas in some way???
+    fillCanvas.dispose();
   }
 
   private byte[] floodFill(

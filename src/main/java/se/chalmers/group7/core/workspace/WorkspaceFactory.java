@@ -6,10 +6,7 @@ import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
-import se.chalmers.group7.core.tools.Brush;
-import se.chalmers.group7.core.tools.Eraser;
-import se.chalmers.group7.core.tools.PanningTool;
-import se.chalmers.group7.core.tools.ToolManager;
+import se.chalmers.group7.core.tools.*;
 import se.chalmers.group7.core.tools.move.MoveTool;
 
 /** factory responsible for constructing workspaces with accompanying tools. */
@@ -28,6 +25,7 @@ public class WorkspaceFactory {
     tools.addTool(new Eraser(ops, layers, cam), "eraser");
     tools.addTool(new PanningTool(cam, ops), "pan");
     tools.addTool(new MoveTool(ws, layers, ops), "move");
+    tools.addTool(new PaintBucket(ops, layers, camera, BLACK), "paint_bucket");
     tools.setActive("brush");
 
     layers.addLayer(new PixelLayer(width, height));

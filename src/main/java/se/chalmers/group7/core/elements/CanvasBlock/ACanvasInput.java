@@ -29,11 +29,10 @@ public class ACanvasInput implements Action {
 
   /**
    * @param canvas the accompanying canvas whose actions this class is attached to.
-   * @param workspace the workspace model to modify.
    * @see CanvasBlock
    * @see Workspace
    */
-  public ACanvasInput(CanvasBlock canvas, Workspace workspace) {
+  public ACanvasInput(CanvasBlock canvas) {
     this.canvas = canvas;
   }
 
@@ -149,6 +148,8 @@ public class ACanvasInput implements Action {
       workspace.selectTool("pan");
     } else if (IsKeyPressed(KEY_V)) {
       workspace.selectTool("move");
+    } else if (IsKeyPressed(KEY_P)) {
+      workspace.selectTool("paint_bucket");
     } else if (input.keyCodes().contains(KEY_S)) {
       saveFile();
     } else if (input.keyCodes().contains(KEY_U)) {

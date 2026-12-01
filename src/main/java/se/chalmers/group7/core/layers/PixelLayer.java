@@ -2,8 +2,8 @@ package se.chalmers.group7.core.layers;
 
 import static com.raylib.Colors.BLANK;
 import static com.raylib.Raylib.*;
-import static se.chalmers.group7.core.operations.utils.TextureDiffUtil.readPixels;
 import static se.chalmers.group7.core.operations.utils.TextureDiffUtil.writePixels;
+// import static se.chalmers.group7.core.operations.utils.TextureDiffUtil.writePixels;
 
 import com.raylib.Raylib;
 import se.chalmers.group7.core.canvas.Canvas;
@@ -38,7 +38,7 @@ public class PixelLayer implements Layer {
   }
 
   public LayerData getData() {
-    return new LayerData(LayerTransform.from(this), readPixels(canvas.getTexture()));
+    return new LayerData(LayerTransform.from(this), canvas.readPixels());
   }
 
   public static PixelLayer fromData(LayerData data) {

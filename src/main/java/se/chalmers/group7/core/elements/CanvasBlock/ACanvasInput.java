@@ -25,6 +25,11 @@ public class ACanvasInput implements Action {
   private final CanvasBlock canvas;
   private final Workspace workspace;
 
+  // for using pan tool by holding space
+  private boolean isSpaceDown = false;
+  private String toolBeforePan = "brush"; // default is brush
+  private String selectedTool = "brush";
+
   /**
    * @param canvas the accompanying canvas whose actions this class is attached to.
    * @param workspace the workspace model to modify.
@@ -136,34 +141,40 @@ public class ACanvasInput implements Action {
 
   @Override
   public void executeAction(Input input) {
-    if (input.keyCodes().contains(KEY_A)) {
-      workspace.selectTool("brush");
-    } else if (IsKeyPressed(KEY_W)) {
-      workspace.selectTool("eraser");
-    } else if (IsKeyPressed(KEY_M)) {
-      workspace.selectTool("pan");
-    } else if (IsKeyPressed(KEY_V)) {
-      workspace.selectTool("move");
-    } else if (input.keyCodes().contains(KEY_S)) {
-      saveFile();
-    } else if (input.keyCodes().contains(KEY_L)) {
-      addImage();
-    }
+    panWithSpace();
 
-    Tool activeTool = workspace.getActiveTool();
+      if (!isSpaceDown) {
+          if (input.keyCodes().contains(KEY_B)) {
+            selectTool("brush");
+          } else if (IsKeyPressed(KEY_E)) {
+            selectTool("eraser");
+          } else if (IsKeyPressed(KEY_H)) {
+            selectTool("pan");
+          } else if (IsKeyPressed(KEY_V)) {
+            selectTool("move");
+          } else if (IsKeyPressed(KEY_R)) {
+            canvas.resetView(workspace);
+          } else if (IsKeyDown(KEY_LEFT_CONTROL) && input.keyCodes().contains(KEY_S)) {
+            saveFile();
+          } else if (input.keyCodes().contains(KEY_L)) {
+            addImage();
+          }
+      }
+
+      Tool activeTool = workspace.getActiveTool();
 
     if (activeTool instanceof Resizable adjustable) {
-      if (IsKeyDown(KEY_UP)) {
+      if (IsKeyDown(KEY_W)) {
         adjustable.increaseSize(5f);
-      } else if (IsKeyDown(KEY_DOWN)) {
+      } else if (IsKeyDown(KEY_S)) {
         adjustable.decreaseSize(5f);
       }
     }
 
     if (activeTool instanceof OpacityAdjustable adjustable) {
-      if (IsKeyDown(KEY_RIGHT)) {
+      if (IsKeyDown(KEY_D)) {
         adjustable.increaseOpacity(0.05f);
-      } else if (IsKeyDown(KEY_LEFT)) {
+      } else if (IsKeyDown(KEY_A)) {
         adjustable.decreaseOpacity(0.05f);
       }
     }
@@ -179,5 +190,23 @@ public class ACanvasInput implements Action {
     }
 
     modifyZoom(GetMouseWheelMoveV().y() + GetMouseWheelMoveV().x());
+  }
+
+  private void selectTool(String name) {
+      selectedTool = name;
+      workspace.selectTool(name);
+  }
+
+  private void panWithSpace() {
+    if (!isSpaceDown && IsKeyPressed(KEY_SPACE)) {
+      isSpaceDown = true;
+      toolBeforePan = selectedTool;
+      workspace.selectTool("pan");
+    }
+
+    if (isSpaceDown && IsKeyReleased(KEY_SPACE)) {
+      isSpaceDown = false;
+      workspace.selectTool(toolBeforePan);
+    }
   }
 }

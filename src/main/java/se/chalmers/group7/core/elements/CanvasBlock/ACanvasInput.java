@@ -3,8 +3,11 @@ package se.chalmers.group7.core.elements.CanvasBlock;
 import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
+import com.raylib.Raylib.Texture;
 import java.awt.*;
 import java.io.File;
+import java.nio.file.Files;
+import org.bytedeco.javacpp.BytePointer;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.rendering.Camera;
@@ -86,11 +89,19 @@ public class ACanvasInput implements Action {
 
       File inputFile = new File(directory, filename);
 
+      String name = inputFile.getName();
+      String extension = name.substring(name.lastIndexOf('.'));
+
       System.out.println("Loading image: " + inputFile.getAbsolutePath());
 
-      Raylib.Image image = LoadImage(inputFile.getAbsolutePath());
+      try {
+        byte[] data = Files.readAllBytes(inputFile.toPath());
+        Raylib.Image image = LoadImageFromMemory(extension, new BytePointer(data), data.length);
 
-      workspace.addLayer(new PixelLayer(RaylibCanvas.fromImage(image)));
+        workspace.addLayer(new PixelLayer(RaylibCanvas.fromImage(image)));
+      } catch (Exception e) {
+        System.out.println("Unable to read image: " + inputFile.getAbsolutePath());
+      }
     } else {
       System.out.println("Image selection cancelled.");
     }

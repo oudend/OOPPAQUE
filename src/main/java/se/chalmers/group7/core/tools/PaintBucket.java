@@ -1,0 +1,147 @@
+package se.chalmers.group7.core.tools;
+
+import static com.raylib.Raylib.UpdateTexture;
+
+import com.raylib.Raylib;
+import java.util.ArrayDeque;
+import org.bytedeco.javacpp.BytePointer;
+import se.chalmers.group7.core.canvas.BlendingMode;
+import se.chalmers.group7.core.canvas.Canvas;
+import se.chalmers.group7.core.canvas.RaylibCanvas;
+import se.chalmers.group7.core.layers.Layer;
+import se.chalmers.group7.core.layers.LayerManager;
+import se.chalmers.group7.core.operations.CanvasDrawOperation;
+import se.chalmers.group7.core.operations.Operation;
+import se.chalmers.group7.core.operations.OperationManager;
+import se.chalmers.group7.core.rendering.Camera;
+import se.chalmers.group7.core.ui.controller.Input;
+
+public class PaintBucket implements Tool, ColorAdjustable {
+  private final OperationManager operationManager;
+  private final LayerManager layerManager;
+  private final Camera camera;
+  private final ColorSetting colorSetting;
+
+  public PaintBucket(
+      OperationManager operationManager,
+      LayerManager layerManager,
+      Camera camera,
+      Raylib.Color initialColor) {
+    this.operationManager = operationManager;
+    this.layerManager = layerManager;
+    this.camera = camera;
+    this.colorSetting = new ColorSetting(initialColor);
+  }
+
+  @Override
+  public void onInput(Input input) {
+    if (input.mouseLeft().down()) {
+      onPointerDown(input.xPos(), input.yPos());
+    }
+  }
+
+  public void onPointerDown(int x, int y) {
+    Layer activeLayer = layerManager.getActiveLayer();
+    Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer, x, y);
+    Canvas canvas = layerManager.getActiveCanvas();
+
+    int canvasWidth = canvas.getWidth();
+    int canvasHeight = canvas.getHeight();
+
+    int startX = (int) layerCoords.x();
+    int startY = (canvasHeight - 1) - (int) layerCoords.y();
+
+    // prevents the program from crashing when clicking outside the layer
+    if (startX < 0 || startX >= canvasWidth || startY < 0 || startY >= canvasHeight) {
+      return;
+    }
+
+    byte[] filledPixels =
+        floodFill(
+            canvas.readPixels(),
+            canvasWidth,
+            canvasHeight,
+            startX,
+            startY,
+            colorSetting.getValue());
+
+    // create a new canvas with the filled pixels, and apply the operation
+    Canvas fillCanvas = new RaylibCanvas(canvasWidth, canvasHeight);
+    try (BytePointer ptr = new BytePointer(filledPixels)) {
+      UpdateTexture(fillCanvas.getTexture(), ptr);
+    }
+
+    Operation operation =
+        new CanvasDrawOperation(canvas, BlendingMode.NORMAL, fillCanvas.getTexture());
+    operationManager.addOperation(operation);
+  }
+
+  private byte[] floodFill(
+      byte[] pixels,
+      int canvasWidth,
+      int canvasHeight,
+      int startX,
+      int startY,
+      Raylib.Color fillColor) {
+
+    byte[] result = new byte[pixels.length];
+    boolean[] isColored = new boolean[canvasWidth * canvasHeight];
+    int startPixel = startX + (startY * canvasWidth);
+
+    // BFS with a queue
+    ArrayDeque<Integer> queue = new ArrayDeque<>();
+    queue.addLast(startPixel);
+
+    while (!queue.isEmpty()) {
+      int currentPixel = queue.poll();
+
+      if (shouldBeColored(pixels, isColored, currentPixel, startPixel)) {
+        // record that currentPixel is now colored
+        isColored[currentPixel] = true;
+        result[currentPixel * 4] = fillColor.r();
+        result[currentPixel * 4 + 1] = fillColor.g();
+        result[currentPixel * 4 + 2] = fillColor.b();
+        result[currentPixel * 4 + 3] = fillColor.a();
+
+        // add the neighbouring pixels to the queue (not otimized: some already colored pixels is
+        // added to the queue)
+        int x = currentPixel % canvasWidth;
+        int y = Math.floorDiv(currentPixel, canvasWidth);
+        if (x + 1 < canvasWidth) queue.addLast(currentPixel + 1); // right
+        if (x - 1 >= 0) queue.addLast(currentPixel - 1); // left
+        if (y + 1 < canvasHeight) queue.addLast(currentPixel + canvasWidth); // down
+        if (y - 1 >= 0) queue.addLast(currentPixel - canvasWidth); // up
+      }
+    }
+    return result;
+  }
+
+  // returns true for unfilled pixels that should be colored
+  private static boolean shouldBeColored(
+      byte[] pixels, boolean[] isColored, int currentPixel, int startPixel) {
+    if (!isColored[currentPixel]) {
+      // if currentPixel has the same color as startPixel, it should be colored too -> return true
+      if (pixels[currentPixel * 4] == pixels[startPixel * 4]
+          && pixels[currentPixel * 4 + 1] == pixels[startPixel * 4 + 1]
+          && pixels[currentPixel * 4 + 2] == pixels[startPixel * 4 + 2]
+          && pixels[currentPixel * 4 + 3] == pixels[startPixel * 4 + 3]) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  public void SetColor(Raylib.Color newColor) {
+    this.colorSetting.setColor(newColor);
+  }
+
+  public ColorSetting GetColor() {
+    return this.colorSetting;
+  }
+
+  @Override
+  public void onSelected() {}
+
+  @Override
+  public void deactivate() {}
+}

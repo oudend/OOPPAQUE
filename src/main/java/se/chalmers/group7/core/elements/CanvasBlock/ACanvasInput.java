@@ -155,6 +155,8 @@ public class ACanvasInput implements Action {
       workspace.selectTool("pan");
     } else if (IsKeyPressed(KEY_V)) {
       workspace.selectTool("move");
+    } else if (IsKeyPressed(KEY_P)) {
+      workspace.selectTool("paint_bucket");
     } else if (IsKeyPressed(KEY_S)) {
       saveFile();
     } else if (IsKeyPressed(KEY_L)) {

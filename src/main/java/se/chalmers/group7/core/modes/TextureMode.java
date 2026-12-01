@@ -9,9 +9,9 @@ import java.util.Stack;
 public class TextureMode {
   private static final Stack<RenderTexture> stack = new Stack<>();
 
-  public static void begin(RenderTexture texture) {
-    BeginTextureMode(texture);
-    stack.add(texture);
+  public static void begin(RenderTexture target) {
+    BeginTextureMode(target);
+    stack.add(target);
   }
 
   public static void end() {

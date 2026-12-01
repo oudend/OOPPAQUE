@@ -8,14 +8,15 @@ import se.chalmers.group7.core.registries.input.InputContext;
 public class BoxBlockInput extends LayoutBlockInput<BoxBlock> {
   @Override
   public void execute(BoxBlock block, InputContext context) {
-    if (block.isOutsideOuterBounds(context.input().xPos(), context.input().yPos())) return;
+    if (block.isOutsideOuterBounds(context.getContext().xPos(), context.getContext().yPos()))
+      return;
 
     super.execute(block, context);
 
-    if (!block.isInInnerBounds(context.input().xPos(), context.input().yPos())) return;
+    if (!block.isInInnerBounds(context.getContext().xPos(), context.getContext().yPos())) return;
 
     if (block.getChildCount() != 0) {
-      int position = block.getInputPos(context.input());
+      int position = block.getInputPos(context.getContext());
       int left = 0;
       int right = block.getChildCount() - 1;
       int resultIndex = -1;
@@ -37,21 +38,19 @@ public class BoxBlockInput extends LayoutBlockInput<BoxBlock> {
 
       if (resultIndex != -1) {
         LayoutBlock child = block.getChildAtIndex(resultIndex);
-        context
-            .executor()
-            .accept(
-                child,
-                context
-                    .input()
-                    .enterArea(
-                        childPositions.get(resultIndex).get(0)
-                            + block.getProperties().getMarginX()
-                            + block.getProperties().getPaddingX()
-                            + block.getProperties().getBorderSize(),
-                        childPositions.get(resultIndex).get(1)
-                            + block.getProperties().getMarginY()
-                            + block.getProperties().getPaddingY()
-                            + block.getProperties().getBorderSize()));
+        context.executeFromRegistry(
+            child,
+            context
+                .getContext()
+                .enterArea(
+                    childPositions.get(resultIndex).get(0)
+                        + block.getProperties().getMarginX()
+                        + block.getProperties().getPaddingX()
+                        + block.getProperties().getBorderSize(),
+                    childPositions.get(resultIndex).get(1)
+                        + block.getProperties().getMarginY()
+                        + block.getProperties().getPaddingY()
+                        + block.getProperties().getBorderSize()));
       }
     }
   }

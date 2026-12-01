@@ -8,7 +8,7 @@ public class LayoutBlockInput<T extends LayoutBlock> implements InputHandlingStr
   @Override
   public void execute(T block, InputContext context) {
     for (Action a : block.getActions()) {
-      a.executeAction(context.input());
+      a.executeAction(context.getContext());
     }
   }
 }

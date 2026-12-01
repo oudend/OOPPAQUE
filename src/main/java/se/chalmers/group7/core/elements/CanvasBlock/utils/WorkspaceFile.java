@@ -1,10 +1,12 @@
-package se.chalmers.group7.core.workspace;
+package se.chalmers.group7.core.elements.CanvasBlock.utils;
 
 import java.awt.FileDialog;
 import java.awt.Frame;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import se.chalmers.group7.core.workspace.WorkspaceData;
+import se.chalmers.group7.core.workspace.WorkspaceSerializer;
 
 public class WorkspaceFile {
 

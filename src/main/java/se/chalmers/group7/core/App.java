@@ -106,8 +106,7 @@ public class App {
 
   public void run() {
     while (!WindowShouldClose()) {
-      Input input = inputManager.getInput();
-      // root.evaluateInput(input);
+      inputManager.evaluateInput(root);
 
       if (debug) {
         layoutComposer.drawWithFPS();

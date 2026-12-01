@@ -5,7 +5,6 @@ import static com.raylib.Raylib.*;
 
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.*;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockRenderer;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
@@ -22,7 +21,7 @@ public class LayoutComposer {
   public LayoutComposer() {
     layers = new ArrayList<>();
     registry = new LayoutRenderRegistry("VIEW");
-    registerDefualtRenderers();
+    registerDefaultRenderers();
   }
 
   public void addLayer(LayoutLayer layer) {
@@ -55,7 +54,7 @@ public class LayoutComposer {
     EndDrawing();
   }
 
-  private void registerDefualtRenderers() {
+  private void registerDefaultRenderers() {
     registry.register(BoxBlock.class, new BoxBlockRenderer());
     registry.register(CanvasBlock.class, new CanvasRenderer());
     registry.register(LayoutLayer.class, new LayerRenderer());

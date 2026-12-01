@@ -75,7 +75,7 @@ public class StrategyRegistry<T, C> {
     Class<?> currentType = type;
 
     while (currentType != null) {
-      Strategy<T, C> strategy = registry.get(type);
+      Strategy<T, C> strategy = registry.get(currentType);
 
       if (strategy != null) {
         if (currentType != type) {

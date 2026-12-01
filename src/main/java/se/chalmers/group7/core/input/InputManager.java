@@ -4,11 +4,28 @@ import static com.raylib.Raylib.*;
 
 import java.util.HashSet;
 import java.util.Set;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlockInput;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
+import se.chalmers.group7.core.registries.input.InputHandlingRegistry;
 
 public class InputManager {
   Set<Integer> oldKeyCodes = new HashSet<>();
 
-  public Input getInput() {
+  InputHandlingRegistry registry;
+
+  public InputManager() {
+    registry = new InputHandlingRegistry("INPUT");
+    registerDefaultHandlers();
+  }
+
+  public void evaluateInput(LayoutBlock root) {
+    Input input = getInput();
+    registry.executeR(root, input);
+  }
+
+  private Input getInput() {
     Set<Integer> keyCodes = new HashSet<>();
 
     int key = GetKeyPressed();
@@ -43,5 +60,10 @@ public class InputManager {
             IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE),
             IsMouseButtonDown(MOUSE_BUTTON_MIDDLE),
             IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE)));
+  }
+
+  private void registerDefaultHandlers() {
+    registry.register(LayoutBlock.class, new LayoutBlockInput<>());
+    registry.register(BoxBlock.class, new BoxBlockInput());
   }
 }

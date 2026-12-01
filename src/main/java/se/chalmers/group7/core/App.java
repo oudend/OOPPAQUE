@@ -87,7 +87,7 @@ public class App {
     };
 
     // trust the process
-    int colorBlockSize = 35;
+    int colorBlockSize = (height - 59 - 12) / colors.length;
     int colorSpacing = (width - (colorBlockSize * colors.length)) / (2 * (colors.length - 1));
     for (Color color : colors) {
       LayoutBlock colorBlock =

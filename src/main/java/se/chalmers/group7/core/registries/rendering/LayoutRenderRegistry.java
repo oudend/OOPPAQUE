@@ -7,7 +7,7 @@ import se.chalmers.group7.core.ui.model.LayoutBlock;
  * A specialized strategy registry for rendering layout blocks. Selects rendering strategies based
  * on the runtime type of a {@link LayoutBlock}.
  *
- * @see RenderStrategy
+ * @see BaseRenderStrategy
  * @see RenderContext
  */
 public class LayoutRenderRegistry extends StrategyRegistry<LayoutBlock, RenderContext> {

@@ -81,10 +81,7 @@ public class App {
             59,
             height);
 
-    Color[] colors = {
-      BLACK, WHITE, RED, GREEN, BLUE, YELLOW, DARKBLUE, DARKGREEN, PURPLE, PINK, ORANGE, BROWN,
-      DARKBROWN, RAYWHITE, LIGHTGRAY, GRAY, DARKGRAY
-    };
+    Color[] colors = OopaqueColor.allColors();
 
     // trust the process
     int colorBlockSize = (height - 59 - 12) / colors.length;

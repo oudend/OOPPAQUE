@@ -154,27 +154,27 @@ public class ACanvasInput implements Action {
   public void executeAction(Input input) {
     panWithSpace();
 
-      if (!isSpaceDown) {
-          if (input.keyCodes().contains(KEY_B)) {
-            selectTool("brush");
-          } else if (IsKeyPressed(KEY_E)) {
-            selectTool("eraser");
-          } else if (IsKeyPressed(KEY_H)) {
-            selectTool("pan");
-          } else if (IsKeyPressed(KEY_G)) {
-            selectTool("paint_bucket");
-          } else if (IsKeyPressed(KEY_V)) {
-            selectTool("move");
-          } else if (IsKeyPressed(KEY_R)) {
-            canvas.resetView(workspace);
-          } else if (IsKeyDown(KEY_LEFT_CONTROL) && input.keyCodes().contains(KEY_S)) {
-            saveFile();
-          } else if (input.keyCodes().contains(KEY_L)) {
-            addImage();
-          }
+    if (!isSpaceDown) {
+      if (input.keyCodes().contains(KEY_B)) {
+        selectTool("brush");
+      } else if (IsKeyPressed(KEY_E)) {
+        selectTool("eraser");
+      } else if (IsKeyPressed(KEY_H)) {
+        selectTool("pan");
+      } else if (IsKeyPressed(KEY_G)) {
+        selectTool("paint_bucket");
+      } else if (IsKeyPressed(KEY_V)) {
+        selectTool("move");
+      } else if (IsKeyPressed(KEY_R)) {
+        canvas.resetView(workspace);
+      } else if (IsKeyDown(KEY_LEFT_CONTROL) && input.keyCodes().contains(KEY_S)) {
+        saveFile();
+      } else if (input.keyCodes().contains(KEY_L)) {
+        addImage();
       }
+    }
 
-      Tool activeTool = workspace.getActiveTool();
+    Tool activeTool = workspace.getActiveTool();
 
     if (activeTool instanceof Resizable adjustable) {
       if (IsKeyDown(KEY_W)) {
@@ -206,8 +206,8 @@ public class ACanvasInput implements Action {
   }
 
   private void selectTool(String name) {
-      selectedTool = name;
-      workspace.selectTool(name);
+    selectedTool = name;
+    workspace.selectTool(name);
   }
 
   private void panWithSpace() {

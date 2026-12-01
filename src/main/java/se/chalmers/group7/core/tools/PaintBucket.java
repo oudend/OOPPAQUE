@@ -1,5 +1,6 @@
 package se.chalmers.group7.core.tools;
 
+import static com.raylib.Raylib.ColorAlpha;
 import static com.raylib.Raylib.UpdateTexture;
 
 import com.raylib.Raylib;
@@ -16,7 +17,7 @@ import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.ui.controller.Input;
 
-public class PaintBucket implements Tool {
+public class PaintBucket implements Tool, ColorAdjustable {
   private final OperationManager operationManager;
   private final LayerManager layerManager;
   private final Camera camera;
@@ -123,6 +124,14 @@ public class PaintBucket implements Tool {
       }
     }
     return false;
+  }
+
+  public void SetColor(Raylib.Color newColor) {
+    this.colorSetting.setColor(newColor);
+  }
+
+  public ColorSetting GetColor() {
+    return this.colorSetting;
   }
 
   @Override

@@ -161,6 +161,8 @@ public class ACanvasInput implements Action {
             selectTool("eraser");
           } else if (IsKeyPressed(KEY_H)) {
             selectTool("pan");
+          } else if (IsKeyPressed(KEY_G)) {
+            selectTool("paint_bucket");
           } else if (IsKeyPressed(KEY_V)) {
             selectTool("move");
           } else if (IsKeyPressed(KEY_R)) {

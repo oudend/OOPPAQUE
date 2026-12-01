@@ -2,15 +2,16 @@ package se.chalmers.group7.core.modes;
 
 import static com.raylib.Raylib.*;
 
-import java.util.Stack;
+import com.raylib.Raylib;
 
-record ScissorModeContext(int x, int y, int width, int height) {}
+public abstract class ScissorMode {
+  private record ScissorModeContext(int x, int y, int width, int height) {}
 
-public class ScissorMode {
-  private static final Stack<ScissorModeContext> stack = new Stack<>();
+  private static final ModeStack<ScissorModeContext> modeStack =
+      new ModeStack<>(ScissorMode::beginWrapper, Raylib::EndScissorMode);
 
   public static void begin(int x, int y, int width, int height) {
-    ScissorModeContext current = stack.peek();
+    ScissorModeContext current = modeStack.peek();
 
     int newX = Math.min(Math.max(x, current.x()), current.x() + current.width());
     int newY = Math.min(Math.max(y, current.y()), current.y() + current.height());
@@ -18,18 +19,14 @@ public class ScissorMode {
     int newHeight = Math.min(height, (current.y() + current.height()) - newY);
 
     ScissorModeContext newContext = new ScissorModeContext(newX, newY, newWidth, newHeight);
-    stack.add(newContext);
-    begin(newContext);
+    modeStack.begin(newContext);
   }
 
   public static void end() {
-    EndScissorMode();
-    stack.pop();
-    if (stack.isEmpty()) return;
-    begin(stack.peek());
+    modeStack.end();
   }
 
-  private static void begin(ScissorModeContext context) {
+  private static void beginWrapper(ScissorModeContext context) {
     BeginScissorMode(context.x(), context.y(), context.width(), context.height());
   }
 }

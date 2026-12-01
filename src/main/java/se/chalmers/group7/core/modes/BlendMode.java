@@ -1,22 +1,16 @@
 package se.chalmers.group7.core.modes;
 
-import static com.raylib.Raylib.BeginBlendMode;
-import static com.raylib.Raylib.EndBlendMode;
+import com.raylib.Raylib;
 
-import java.util.Stack;
-
-public class BlendMode {
-  private static final Stack<Integer> stack = new Stack<>();
+public abstract class BlendMode {
+  private static final ModeStack<Integer> modeStack =
+      new ModeStack<>(Raylib::BeginBlendMode, Raylib::EndBlendMode);
 
   public static void begin(int mode) {
-    BeginBlendMode(mode);
-    stack.add(mode);
+    modeStack.begin(mode);
   }
 
   public static void end() {
-    EndBlendMode();
-    stack.pop();
-    if (stack.isEmpty()) return;
-    BeginBlendMode(stack.peek());
+    modeStack.end();
   }
 }

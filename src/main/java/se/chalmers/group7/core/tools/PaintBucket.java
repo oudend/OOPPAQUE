@@ -103,7 +103,7 @@ public class PaintBucket implements Tool, ColorAdjustable {
         result[currentPixel * 4 + 2] = fillColor.b();
         result[currentPixel * 4 + 3] = fillColor.a();
 
-        // add the neighbouring pixels to the queue
+        // add the neighbouring pixels to the queue (not otimized: some already colored pixels is added to the queue)
         int x = currentPixel % canvasWidth;
         int y = Math.floorDiv(currentPixel, canvasWidth);
         if (x + 1 < canvasWidth) queue.addLast(currentPixel + 1); // right

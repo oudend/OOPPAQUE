@@ -56,4 +56,8 @@ final class ModeStack<T> {
   public T peek() {
     return stack.peek();
   }
+
+  public boolean isEmpty() {
+    return stack.isEmpty();
+  }
 }

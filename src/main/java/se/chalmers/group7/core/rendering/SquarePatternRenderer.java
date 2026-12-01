@@ -4,6 +4,7 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
+import se.chalmers.group7.core.modes.TextureMode;
 
 public class SquarePatternRenderer {
   RenderTexture patternRenderTexture;
@@ -15,14 +16,14 @@ public class SquarePatternRenderer {
     patternRenderTexture = LoadRenderTexture(squareSize * 2, squareSize * 2);
     this.squareSize = squareSize;
 
-    BeginTextureMode(patternRenderTexture);
+    TextureMode.begin(patternRenderTexture);
 
     ClearBackground(backgroundColor);
 
     DrawRectangle(0, 0, squareSize, squareSize, squareColor);
     DrawRectangle(squareSize, squareSize, squareSize, squareSize, squareColor);
 
-    EndTextureMode();
+    TextureMode.end();
 
     SetTextureWrap(patternRenderTexture.texture(), TEXTURE_WRAP_REPEAT);
 

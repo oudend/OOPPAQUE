@@ -32,12 +32,12 @@ public abstract class ScissorMode {
    * @param height Desired height of the draw-area.
    */
   public static void begin(int x, int y, int width, int height) {
-    ScissorModeContext current = modeStack.peek();
-
-    if (current == null) {
+    if (modeStack.isEmpty()) {
       modeStack.begin(new ScissorModeContext(x, y, width, height));
       return;
     }
+
+    ScissorModeContext current = modeStack.peek();
 
     // Crop new ScissorMode draw-area to fit inside current draw-area.
     int newX = Math.max(x, current.x());

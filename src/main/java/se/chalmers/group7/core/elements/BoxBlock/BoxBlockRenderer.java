@@ -1,10 +1,10 @@
 package se.chalmers.group7.core.elements.BoxBlock;
 
 import static com.raylib.Raylib.*;
-import static com.raylib.Raylib.EndScissorMode;
 
 import com.raylib.Raylib;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.modes.ScissorMode;
 import se.chalmers.group7.core.registries.rendering.DrawContext;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 import se.chalmers.group7.core.registries.rendering.RenderStrategy;
@@ -39,13 +39,9 @@ public class BoxBlockRenderer implements RenderStrategy<BoxBlock> {
       int x = (block.getProperties().getDirection() == Direction.row) ? position : topLeftX;
       int y = (block.getProperties().getDirection() == Direction.row) ? topLeftY : position;
 
-      BeginScissorMode(
-          x,
-          y,
-          Math.min(c.getWidth(), Math.max(0, topLeftX + width - x)),
-          Math.min(c.getHeight(), Math.max(0, topLeftY + height - y)));
+      ScissorMode.begin(x, y, c.getWidth(), c.getHeight());
       context.executeFromRegistry(c, new DrawContext(x, y));
-      EndScissorMode();
+      ScissorMode.end();
 
       position += size;
     }

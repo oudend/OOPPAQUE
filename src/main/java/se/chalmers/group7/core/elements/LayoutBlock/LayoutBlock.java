@@ -1,7 +1,7 @@
 package se.chalmers.group7.core.elements.LayoutBlock;
 
 import java.util.List;
-import se.chalmers.group7.core.ui.model.Action;
+import se.chalmers.group7.core.input.Action;
 
 public abstract class LayoutBlock {
   protected int width;

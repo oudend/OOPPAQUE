@@ -1,8 +1,8 @@
 package se.chalmers.group7.core.registries.input;
 
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.registries.RecursiveRegistry;
-import se.chalmers.group7.core.ui.controller.Input;
 
 /**
  * A specialized strategy registry for handling input on layout blocks. Selects input handling
@@ -11,7 +11,7 @@ import se.chalmers.group7.core.ui.controller.Input;
  * @see InputHandlingStrategy
  * @see Input
  */
-public class InputHandlingRegistry extends RecursiveRegistry<LayoutBlock, Input> {
+public class InputHandlingRegistry extends RecursiveRegistry<LayoutBlock, Input, InputContext> {
   /**
    * Creates an input handling strategy registry with a named logger.
    *
@@ -19,5 +19,10 @@ public class InputHandlingRegistry extends RecursiveRegistry<LayoutBlock, Input>
    */
   public InputHandlingRegistry(String name) {
     super(name);
+  }
+
+  @Override
+  protected InputContext createContext(Input c) {
+    return new InputContext(c, this::executeR);
   }
 }

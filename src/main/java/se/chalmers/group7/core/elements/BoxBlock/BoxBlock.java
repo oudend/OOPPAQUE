@@ -1,11 +1,9 @@
 package se.chalmers.group7.core.elements.BoxBlock;
 
-import static com.raylib.Raylib.*;
-
 import java.util.ArrayList;
 import java.util.List;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
-import se.chalmers.group7.core.ui.controller.Input;
+import se.chalmers.group7.core.input.Input;
 
 public class BoxBlock extends LayoutBlock {
   List<LayoutBlock> children;
@@ -20,9 +18,6 @@ public class BoxBlock extends LayoutBlock {
     this.height = height;
     this.actions = new ArrayList<>();
   }
-
-  @Override
-  public void evaluateInput(Input input) {}
 
   int getInputPos(Input input) {
     if (properties.getDirection() == Direction.row) {

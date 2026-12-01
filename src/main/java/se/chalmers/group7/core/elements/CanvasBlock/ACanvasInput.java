@@ -2,8 +2,8 @@ package se.chalmers.group7.core.elements.CanvasBlock;
 
 import static com.raylib.Raylib.*;
 
-import se.chalmers.group7.core.ui.controller.Input;
-import se.chalmers.group7.core.ui.model.Action;
+import se.chalmers.group7.core.input.Action;
+import se.chalmers.group7.core.input.Input;
 
 public class ACanvasInput implements Action {
   private final CanvasBlock canvas;

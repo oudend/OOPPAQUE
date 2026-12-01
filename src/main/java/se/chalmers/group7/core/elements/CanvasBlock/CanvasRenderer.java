@@ -1,8 +1,7 @@
 package se.chalmers.group7.core.elements.CanvasBlock;
 
 import static com.raylib.Colors.WHITE;
-import static com.raylib.Raylib.DrawTextureRec;
-import static com.raylib.Raylib.GetMouseWheelMove;
+import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
 import se.chalmers.group7.core.registries.rendering.RenderContext;

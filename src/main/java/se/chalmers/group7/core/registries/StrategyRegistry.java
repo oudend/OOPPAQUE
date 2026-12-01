@@ -44,7 +44,6 @@ public class StrategyRegistry<T, C> {
    */
   public <M extends T> void register(Class<M> type, Strategy<? super M, C> strategy) {
     registry.put(type, (t, c) -> strategy.execute(type.cast(t), c));
-
     cachedStrategies.clear();
   }
 

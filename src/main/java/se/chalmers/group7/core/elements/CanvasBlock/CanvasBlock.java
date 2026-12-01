@@ -6,6 +6,7 @@ import static com.raylib.Raylib.*;
 import com.raylib.Raylib.RenderTexture;
 import java.util.ArrayList;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.operations.OperationManager;
@@ -14,7 +15,6 @@ import se.chalmers.group7.core.rendering.LayerRenderer;
 import se.chalmers.group7.core.rendering.SquarePatternRenderer;
 import se.chalmers.group7.core.tools.*;
 import se.chalmers.group7.core.tools.move.MoveTool;
-import se.chalmers.group7.core.ui.controller.Input;
 
 public class CanvasBlock extends LayoutBlock {
   private final RenderTexture compositeTexture;
@@ -57,6 +57,8 @@ public class CanvasBlock extends LayoutBlock {
     toolManager.addTool(new MoveTool(layerManager, operationManager, camera), "move");
 
     compositeTexture = LoadRenderTexture(width, height);
+
+    prepareComposite();
   }
 
   public ToolManager getToolManager() {

@@ -1,6 +1,4 @@
-package se.chalmers.group7.core.ui.model;
-
-import se.chalmers.group7.core.ui.controller.Input;
+package se.chalmers.group7.core.input;
 
 public abstract class MouseAction implements Action {
   public void executeAction(Input input) {

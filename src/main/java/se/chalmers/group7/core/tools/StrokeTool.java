@@ -9,6 +9,7 @@ import java.util.Optional;
 import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.operations.CanvasDrawOperation;
@@ -16,7 +17,6 @@ import se.chalmers.group7.core.operations.Operation;
 import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.rendering.LayerPreview;
-import se.chalmers.group7.core.ui.controller.Input;
 
 abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   private final OperationManager operationManager;

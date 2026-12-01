@@ -11,10 +11,10 @@ import se.chalmers.group7.core.elements.CanvasBlock.AChangeColor;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
-import se.chalmers.group7.core.ui.controller.Input;
-import se.chalmers.group7.core.ui.controller.InputManager;
-import se.chalmers.group7.core.ui.model.*;
-import se.chalmers.group7.core.ui.view.LayoutComposer;
+import se.chalmers.group7.core.input.Action;
+import se.chalmers.group7.core.input.Input;
+import se.chalmers.group7.core.input.InputManager;
+import se.chalmers.group7.core.view.LayoutComposer;
 
 public class App {
   private final boolean debug;
@@ -107,7 +107,7 @@ public class App {
   public void run() {
     while (!WindowShouldClose()) {
       Input input = inputManager.getInput();
-      root.evaluateInput(input);
+      // root.evaluateInput(input);
 
       if (debug) {
         layoutComposer.drawWithFPS();

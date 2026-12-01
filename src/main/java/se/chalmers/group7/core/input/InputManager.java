@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.ui.controller;
+package se.chalmers.group7.core.input;
 
 import static com.raylib.Raylib.*;
 

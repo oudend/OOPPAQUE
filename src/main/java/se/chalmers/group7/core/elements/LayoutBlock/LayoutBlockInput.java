@@ -1,8 +1,8 @@
 package se.chalmers.group7.core.elements.LayoutBlock;
 
+import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.registries.input.InputContext;
 import se.chalmers.group7.core.registries.input.InputHandlingStrategy;
-import se.chalmers.group7.core.ui.model.Action;
 
 public class LayoutBlockInput<T extends LayoutBlock> implements InputHandlingStrategy<T> {
   @Override

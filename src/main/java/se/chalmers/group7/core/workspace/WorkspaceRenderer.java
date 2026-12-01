@@ -13,6 +13,11 @@ import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.rendering.*;
 import se.chalmers.group7.core.tools.ToolOverlaySource;
 
+/**
+ * renderer for workspace.
+ *
+ * @see Workspace
+ */
 public class WorkspaceRenderer {
   // render transparency texture and stuff..
 
@@ -24,6 +29,11 @@ public class WorkspaceRenderer {
   private final LayerRenderer layerRenderer;
   private Raylib.RenderTexture compositeTexture;
 
+  /**
+   * @param workspace the workspace to render.
+   * @param width the width of the rendered output.
+   * @param height the height of the rendered output.
+   */
   public WorkspaceRenderer(Workspace workspace, int width, int height) {
     this.workspace = workspace;
     this.width = width;
@@ -36,6 +46,12 @@ public class WorkspaceRenderer {
     this.compositeTexture = LoadRenderTexture(width, height);
   }
 
+  /**
+   * resizes the rendered output of the renderer.
+   *
+   * @param width the width of the rendered output.
+   * @param height the height of the rendered output.
+   */
   public void resize(int width, int height) {
     this.width = width;
     this.height = height;
@@ -46,6 +62,12 @@ public class WorkspaceRenderer {
     this.compositeTexture = LoadRenderTexture(width, height);
   }
 
+  /**
+   * @param layers layers to process.
+   * @param layerPreviews map containing previews for layers.
+   * @return list of layer entries for the LayerRenderer.
+   * @see LayerRenderer
+   */
   private List<LayerEntry> getEntries(List<Layer> layers, Map<Layer, LayerPreview> layerPreviews) {
     List<LayerEntry> entries = new ArrayList<>();
 
@@ -60,6 +82,10 @@ public class WorkspaceRenderer {
     return compositeTexture.texture();
   }
 
+  /**
+   * @return the current output of the renderer as a Texture.
+   * @see Texture
+   */
   public Texture getWorkspaceRender() {
     ToolOverlaySource source = workspace.getToolOverlaySource();
 
@@ -70,6 +96,12 @@ public class WorkspaceRenderer {
     return workspaceRenderer.getTexture();
   }
 
+  /**
+   * renders the workspace to the internal output of the renderer. Use {@link #getWorkspaceRender}
+   * to get the output.
+   *
+   * @see #getWorkspaceRender
+   */
   public void render() {
     ToolOverlaySource source = workspace.getToolOverlaySource();
 

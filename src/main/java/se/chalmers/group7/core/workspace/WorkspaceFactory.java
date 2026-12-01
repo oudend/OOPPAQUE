@@ -12,6 +12,7 @@ import se.chalmers.group7.core.tools.PanningTool;
 import se.chalmers.group7.core.tools.ToolManager;
 import se.chalmers.group7.core.tools.move.MoveTool;
 
+/** factory responsible for constructing workspaces with accompanying tools. */
 // can access all the package private methods to construct tools
 public class WorkspaceFactory {
   public static Workspace create(int width, int height, Camera camera) {

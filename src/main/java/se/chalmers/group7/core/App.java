@@ -7,6 +7,7 @@ import com.raylib.Raylib.Color;
 import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.AChangeColor;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
+import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.ui.controller.InputManager;
@@ -67,7 +68,15 @@ public class App {
         new BoxBlock(
             new BoxProperties().setColor(LIGHTGRAY).setBorderColor(BLACK).setPaddingY(12),
             width,
-            59);
+            80);
+
+    // very serious text for POC
+    toolBar.addChild(
+        new TextBoxBlock(
+            new BoxProperties().setColor(RAYWHITE).setBorderColor(BLACK).setPaddingY(10),
+            80,
+            80,
+            "Hehehaw"));
 
     int colorPalettePadding = 12;
     BoxBlock colorPalette =

@@ -17,6 +17,7 @@ import se.chalmers.group7.core.rendering.overlays.LayerGuideRenderer;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
 import se.chalmers.group7.core.tools.Tool;
 import se.chalmers.group7.core.ui.controller.Input;
+import se.chalmers.group7.core.workspace.Workspace;
 
 public class MoveTool implements Tool {
   private enum TransformType {
@@ -33,8 +34,8 @@ public class MoveTool implements Tool {
   private TransformType transformType;
   private LayerTransform initialTransform;
 
-  private final ResizingHelper resizingHelper = new ResizingHelper();
-  private final MovingHelper movingHelper = new MovingHelper();
+  private final ResizingHelper resizingHelper;
+  private final MovingHelper movingHelper;
 
   private final LayerGuideRenderer guideOverlay;
   private final AlignmentGuideRenderer alignmentOverlay;
@@ -42,13 +43,17 @@ public class MoveTool implements Tool {
 
   private boolean snappingEnabled = true;
 
-  public MoveTool(LayerManager layerManager, OperationManager operationManager, Camera camera) {
+  public MoveTool(
+      Workspace workspace, LayerManager layerManager, OperationManager operationManager) {
     this.layerManager = layerManager;
-    this.camera = camera;
+    this.camera = workspace.getCamera();
     this.operationManager = operationManager;
     this.guideOverlay = new LayerGuideRenderer(this.layerManager);
     this.alignmentOverlay = new AlignmentGuideRenderer();
     this.screenOverlay = new CompositeScreenOverlay(List.of(guideOverlay, alignmentOverlay));
+
+    this.movingHelper = new MovingHelper(workspace);
+    this.resizingHelper = new ResizingHelper(workspace);
   }
 
   @Override
@@ -82,7 +87,7 @@ public class MoveTool implements Tool {
 
     Layer activeLayer = layerManager.getLayer(activeLayerIndex);
 
-    movingHelper.selectLayer(camera, activeLayer, x, y);
+    movingHelper.selectLayer(activeLayer, x, y);
 
     LayerUtils.Handle nearestHandle =
         LayerUtils.getNearestHandle(activeLayer, camera, worldVector.x(), worldVector.y());
@@ -116,7 +121,7 @@ public class MoveTool implements Tool {
 
     switch (transformType) {
       case MOVE:
-        movingHelper.move(camera, layerManager.getLayers(), x, y, snappingEnabled);
+        movingHelper.move(x, y, snappingEnabled);
         alignmentOverlay.setLines(movingHelper.getOverlayLines());
         break;
       case RESIZE:

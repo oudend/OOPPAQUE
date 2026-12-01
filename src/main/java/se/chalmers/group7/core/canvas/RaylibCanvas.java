@@ -24,6 +24,16 @@ public class RaylibCanvas implements Canvas {
     return canvas;
   }
 
+  public static RaylibCanvas fromImage(Image image) {
+    ImageFlipVertical(image);
+    Texture texture = LoadTextureFromImage(image);
+
+    RaylibCanvas canvas = fromTexture(texture);
+    UnloadTexture(texture);
+
+    return canvas;
+  }
+
   @Override
   public Texture getTexture() {
     return renderTexture.texture();

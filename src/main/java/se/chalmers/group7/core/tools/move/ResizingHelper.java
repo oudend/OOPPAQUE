@@ -10,13 +10,19 @@ import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerTransform;
 import se.chalmers.group7.core.layers.LayerUtils;
 import se.chalmers.group7.core.rendering.Camera;
+import se.chalmers.group7.core.workspace.Workspace;
 
 class ResizingHelper {
   private LayerTransform initialTransform;
   private LayerUtils.Handle activeHandle;
+  private Workspace workspace;
   private Layer activeLayer;
 
   private List<AlignmentLine> overlayLines = new ArrayList<>();
+
+  public ResizingHelper(Workspace workspace) {
+    this.workspace = workspace;
+  }
 
   void selectLayer(Layer layer, LayerUtils.Handle handle) {
     activeLayer = layer;
@@ -32,6 +38,7 @@ class ResizingHelper {
     if (snappingEnabled)
       mouseWorld =
           snapPointToLayerLines(
+              workspace,
               camera,
               layers.stream().filter(l -> l != activeLayer).toList(),
               overlayLines,

@@ -3,6 +3,7 @@ package se.chalmers.group7.core.layers;
 import static com.raylib.Colors.BLANK;
 import static com.raylib.Raylib.*;
 import static se.chalmers.group7.core.operations.utils.TextureDiffUtil.writePixels;
+// import static se.chalmers.group7.core.operations.utils.TextureDiffUtil.writePixels;
 
 import com.raylib.Raylib;
 import se.chalmers.group7.core.canvas.Canvas;

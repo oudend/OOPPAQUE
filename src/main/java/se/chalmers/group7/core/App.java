@@ -61,7 +61,7 @@ public class App {
             height - 59);
 
     CanvasBlock canvas = new CanvasBlock(width - 40, height - 99, workspace);
-    canvas.addAction(new ACanvasInput(canvas, workspace));
+    canvas.addAction(new ACanvasInput(canvas));
     canvasBox.addChild(canvas);
 
     BoxBlock colorPalette =

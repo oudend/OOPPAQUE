@@ -70,7 +70,7 @@ public class StrategyRegistry<T, C> {
    * @return Strategy registered for the given type or its nearest registered superclass.
    * @throws IllegalArgumentException If no compatible strategy is registered.
    */
-  private Strategy<T, C> getStrategy(Class<?> type) {
+  protected Strategy<T, C> getStrategy(Class<?> type) {
     if (cachedStrategies.containsKey(type)) return cachedStrategies.get(type);
 
     Class<?> currentType = type;

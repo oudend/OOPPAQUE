@@ -3,9 +3,9 @@ package se.chalmers.group7.core.elements.CanvasBlock;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import com.raylib.Raylib;
 import com.raylib.Raylib.RenderTexture;
 import java.util.ArrayList;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.operations.OperationManager;
@@ -15,7 +15,6 @@ import se.chalmers.group7.core.rendering.SquarePatternRenderer;
 import se.chalmers.group7.core.tools.*;
 import se.chalmers.group7.core.tools.move.MoveTool;
 import se.chalmers.group7.core.ui.controller.Input;
-import se.chalmers.group7.core.ui.model.LayoutBlock;
 
 public class CanvasBlock extends LayoutBlock {
   private final RenderTexture compositeTexture;
@@ -104,19 +103,6 @@ public class CanvasBlock extends LayoutBlock {
     }
   }
 
-  public void draw(int xPos, int yPos) {
-    Raylib.Rectangle srcRect =
-        new Raylib.Rectangle().x(0.0f).y(0.0f).width((float) width).height((float) -height);
-
-    DrawTextureRec(compositeTexture.texture(), srcRect, new Vector2().x(xPos).y(yPos), WHITE);
-
-    camera.zoomAt(
-        width / 2f,
-        height / 2f,
-        Math.clamp(
-            camera.getZoom() + GetMouseWheelMove() * 0.1f * camera.getZoom(), 0.2f, 1000.0f));
-  }
-
   public void prepareComposite() {
     layerRenderer.render(camera, toolManager.getActiveLayerPreview());
 
@@ -137,5 +123,13 @@ public class CanvasBlock extends LayoutBlock {
     toolManager.renderOverlay(camera);
 
     EndTextureMode();
+  }
+
+  RenderTexture getCompositeTexture() {
+    return compositeTexture;
+  }
+
+  Camera getCamera() {
+    return camera;
   }
 }

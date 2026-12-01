@@ -3,6 +3,8 @@ package se.chalmers.group7.core.ui.model;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+
 public class LayoutLayer extends LayoutBlock {
   int xPos;
   int yPos;

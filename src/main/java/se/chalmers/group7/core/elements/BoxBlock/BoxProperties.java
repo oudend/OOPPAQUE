@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.ui.model;
+package se.chalmers.group7.core.elements.BoxBlock;
 
 import static com.raylib.Colors.BLANK;
 

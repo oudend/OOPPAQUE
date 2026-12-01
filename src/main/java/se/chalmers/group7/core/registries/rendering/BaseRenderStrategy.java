@@ -1,6 +1,6 @@
 package se.chalmers.group7.core.registries.rendering;
 
-import se.chalmers.group7.core.ui.model.LayoutBlock;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 
 /**
  * Provides a base implementation of {@link RenderStrategy} that extracts the rendering position

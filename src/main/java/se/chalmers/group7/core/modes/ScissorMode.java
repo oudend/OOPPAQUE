@@ -4,28 +4,64 @@ import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
 
+/**
+ * ScissorMode-stack for recursively beginning ScissorMode. See Raylib-documentation on ScissorMode.
+ */
 public abstract class ScissorMode {
+  /**
+   * A context wrapper with the parameters to {@link Raylib::BeginScissorMode}.
+   *
+   * @param x Global X-position
+   * @param y Global Y-position
+   * @param width Width of the draw-area
+   * @param height Height of the draw-area
+   */
   private record ScissorModeContext(int x, int y, int width, int height) {}
 
+  /** ModeStack for ScissorMode, using {@link ScissorModeContext} as its context-type. */
   private static final ModeStack<ScissorModeContext> modeStack =
       new ModeStack<>(ScissorMode::beginWrapper, Raylib::EndScissorMode);
 
+  /**
+   * Begin scissor mode (define screen area for following drawing). The draw-area is cropped to fit
+   * inside any previously un-ended calls of {@link ScissorMode::begin}.
+   *
+   * @param x Global X-position.
+   * @param y Global Y-position.
+   * @param width Desired width of the draw-area.
+   * @param height Desired height of the draw-area.
+   */
   public static void begin(int x, int y, int width, int height) {
     ScissorModeContext current = modeStack.peek();
 
-    int newX = Math.min(Math.max(x, current.x()), current.x() + current.width());
-    int newY = Math.min(Math.max(y, current.y()), current.y() + current.height());
-    int newWidth = Math.min(width, (current.x() + current.width()) - newX);
-    int newHeight = Math.min(height, (current.y() + current.height()) - newY);
+    if (current == null) {
+      modeStack.begin(new ScissorModeContext(x, y, width, height));
+      return;
+    }
+
+    // Crop new ScissorMode draw-area to fit inside current draw-area.
+    int newX = Math.max(x, current.x());
+    int newY = Math.max(y, current.y());
+    int newWidth = Math.max(0, Math.min(x + width, current.x() + current.width()) - newX);
+    int newHeight = Math.max(0, Math.min(y + height, current.y() + current.height()) - newY);
 
     ScissorModeContext newContext = new ScissorModeContext(newX, newY, newWidth, newHeight);
     modeStack.begin(newContext);
   }
 
+  /**
+   * If there are more ScissorMode-calls in the stack, end the current ScissorMode and enter the
+   * ScissorMode of the topmost element. Otherwise, end scissor mode.
+   */
   public static void end() {
     modeStack.end();
   }
 
+  /**
+   * Wrapper for using {@link Raylib::BeginScissorMode} with {@link ScissorModeContext}.
+   *
+   * @param context Parameters to use.
+   */
   private static void beginWrapper(ScissorModeContext context) {
     BeginScissorMode(context.x(), context.y(), context.width(), context.height());
   }

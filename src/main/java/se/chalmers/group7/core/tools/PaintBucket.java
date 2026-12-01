@@ -1,6 +1,5 @@
 package se.chalmers.group7.core.tools;
 
-import static com.raylib.Raylib.ColorAlpha;
 import static com.raylib.Raylib.UpdateTexture;
 
 import com.raylib.Raylib;
@@ -49,19 +48,26 @@ public class PaintBucket implements Tool, ColorAdjustable {
     int canvasWidth = canvas.getWidth();
     int canvasHeight = canvas.getHeight();
 
+    int startX = (int) layerCoords.x();
+    int startY = (canvasHeight - 1) - (int) layerCoords.y();
+
+    // prevents the program from crashing when clicking outside the layer
+    if (startX < 0 || startX >= canvasWidth || startY < 0 || startY >= canvasHeight) {
+      return;
+    }
+
     byte[] filledPixels =
         floodFill(
             canvas.readPixels(),
             canvasWidth,
             canvasHeight,
-            (int) layerCoords.x(),
-            (canvasHeight - 1) - (int) layerCoords.y(),
+            startX,
+            startY,
             colorSetting.getValue());
 
     // create a new canvas with the filled pixels, and apply the operation
     Canvas fillCanvas = new RaylibCanvas(canvasWidth, canvasHeight);
-    try (BytePointer ptr =
-        new BytePointer(filledPixels)) { // pls explain how this works (copied from TextureDiffUtil)
+    try (BytePointer ptr = new BytePointer(filledPixels)) {
       UpdateTexture(fillCanvas.getTexture(), ptr);
     }
 

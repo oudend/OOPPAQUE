@@ -18,6 +18,14 @@ public class Camera {
     this(x, y, 1.0f);
   }
 
+  public static Camera fromData(CameraData data) {
+    return new Camera(data.x(), data.y(), data.zoom());
+  }
+
+  public CameraData getData() {
+    return new CameraData(x, y, zoom);
+  }
+
   public Camera() {
     this(0, 0, 1);
   }

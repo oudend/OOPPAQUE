@@ -8,15 +8,20 @@ import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.*;
 import se.chalmers.group7.core.workspace.Workspace;
+import se.chalmers.group7.core.workspace.WorkspaceData;
+import se.chalmers.group7.core.workspace.WorkspaceFactory;
 import se.chalmers.group7.core.workspace.WorkspaceRenderer;
 
 public class CanvasBlock extends LayoutBlock {
-  private final WorkspaceRenderer renderer;
+  private WorkspaceRenderer renderer;
+  private Workspace workspace;
 
   public CanvasBlock(int width, int height, Workspace workspace) {
     this.actions = new ArrayList<>();
     this.width = width;
     this.height = height;
+
+    this.workspace = workspace;
     this.renderer = new WorkspaceRenderer(workspace, width, height);
 
     // this feels a little cheaty but it's
@@ -51,5 +56,16 @@ public class CanvasBlock extends LayoutBlock {
 
   WorkspaceRenderer getRenderer() {
     return renderer;
+  }
+
+  public Workspace getWorkspace() {
+    return workspace;
+  }
+
+  public void setWorkspaceData(WorkspaceData data) {
+    workspace = WorkspaceFactory.fromData(data);
+    renderer = new WorkspaceRenderer(workspace, width, height);
+
+    render();
   }
 }

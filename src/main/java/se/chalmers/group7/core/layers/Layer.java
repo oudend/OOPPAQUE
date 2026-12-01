@@ -27,6 +27,8 @@ public interface Layer {
 
   void setLayerTransform(LayerTransform layerTransform);
 
+  LayerData getData();
+
   LayerTransform getLayerTransform();
 
   LayerSettings getLayerSettings();

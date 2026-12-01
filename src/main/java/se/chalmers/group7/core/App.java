@@ -37,8 +37,6 @@ public class App {
     int workspaceWidth = 1920; // width - 40;//1920;F
     int workspaceHeight = 1080; // height-99;//
 
-    // supply camera externally and give the camera width - 40, height - 99.
-    // change code that uses camera.viewportWidth and viewportHeight to use the workspace instead.
     workspace = WorkspaceFactory.create(workspaceWidth, workspaceHeight, new Camera(0, 0, 0.5f));
 
     SetTargetFPS(60);

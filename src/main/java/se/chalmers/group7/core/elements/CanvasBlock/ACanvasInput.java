@@ -15,15 +15,31 @@ import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.ui.model.Action;
 import se.chalmers.group7.core.workspace.Workspace;
 
+/**
+ * handles inputs for a canvas by modifying a workspace.
+ *
+ * @see CanvasBlock
+ * @see Workspace
+ */
 public class ACanvasInput implements Action {
   private final CanvasBlock canvas;
   private final Workspace workspace;
 
+  /**
+   * @param canvas the accompanying canvas whose actions this class is attached to.
+   * @param workspace the workspace model to modify.
+   * @see CanvasBlock
+   * @see Workspace
+   */
   public ACanvasInput(CanvasBlock canvas, Workspace workspace) {
     this.canvas = canvas;
     this.workspace = workspace;
   }
 
+  /**
+   * opens a dialog for selecting a save location and saves the current workspace rendered to a png
+   * at that location.
+   */
   private void saveFile() {
     Texture render = canvas.getWorkspaceRender();
 
@@ -52,6 +68,12 @@ public class ACanvasInput implements Action {
     UnloadImage(image);
   }
 
+  /**
+   * opens a dialog for adding an image and adds it to the workspace as a PixelLayer.
+   *
+   * @see PixelLayer
+   * @see Workspace
+   */
   private void addImage() {
     FileDialog dialog = new FileDialog((Frame) null, "Select Image", FileDialog.LOAD);
 
@@ -74,6 +96,45 @@ public class ACanvasInput implements Action {
     }
   }
 
+  /**
+   * modifies the zoom of the camera by the given delta and zooms around the center of the canvas.
+   * Ensures reasonable minimum and maximum zoom values.
+   *
+   * @param delta the negative/positive delta value to modify the zoom value of the camera by.
+   */
+  private void modifyZoom(float delta) {
+    Camera camera = workspace.getCamera();
+
+    // base zoom level required to contain entire workspace
+    float baseZoom =
+        Math.min(
+            (float) canvas.getWidth() / (float) workspace.getWidth(),
+            (float) canvas.getHeight() / (float) workspace.getHeight());
+
+    float minZoom = baseZoom / 5f; // enough to zoom out 5 times from the base zoom level.
+    // could potentially be configurable in the future but I find 5f to be a sensible default.
+
+    // perfect zoom to contain at least exactly 1 pixel in the canvas, accounting for aspect ratio
+    float maxZoom = Math.min(canvas.getWidth(), canvas.getHeight());
+
+    camera.zoomAt(
+        (canvas.getWidth()) / 2f,
+        (canvas.getHeight()) / 2f,
+        Math.clamp( // multiplied by camera.getZoom() so the zoom appears linear visually.
+            camera.getZoom() + delta * 0.1f * camera.getZoom(), minZoom, maxZoom));
+
+    canvas
+        .render(); // right now this is the only way to update the screen, it is not happening on an
+    // interval.
+    // but rather every time the input changes, it works for now at least.
+
+    // the reason it is not happening on an interval is because raylib does not support nested
+    // rendering to textures so the rendering needs to be handled outside of the canvas:s draw()
+    // function. In the future this will probably be fixed by introducing a stack based api for
+    // texture handling and so this is just a temporary solution.
+  }
+
+  @Override
   public void executeAction(Input input) {
     if (input.keyCodes().contains(KEY_A)) {
       workspace.selectTool("brush");
@@ -117,17 +178,6 @@ public class ACanvasInput implements Action {
       workspace.redo();
     }
 
-    Camera camera = workspace.getCamera();
-
-    camera.zoomAt(
-        (canvas.getWidth()) / 2f,
-        (canvas.getHeight()) / 2f,
-        Math.clamp(
-            camera.getZoom() + GetMouseWheelMove() * 0.1f * camera.getZoom(), 0.2f, 1000.0f));
-
-    canvas
-        .render(); // right now this is the only way to update the screen, it is not happening on an
-    // interval.
-    // but rather every time the input changes, it works for now at least.
+    modifyZoom(GetMouseWheelMoveV().y() + GetMouseWheelMoveV().x());
   }
 }

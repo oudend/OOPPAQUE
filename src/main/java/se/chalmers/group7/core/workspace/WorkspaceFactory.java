@@ -35,4 +35,22 @@ public class WorkspaceFactory {
 
     return ws;
   }
+
+  public static Workspace fromData(WorkspaceData data) {
+    Workspace ws = Workspace.fromData(data); // , camera);
+
+    LayerManager layers = ws.getLayerManager();
+    OperationManager ops = ws.getOperationManager();
+    Camera cam = ws.getCamera();
+    ToolManager tools = ws.getToolManager();
+
+    // temporarily the tools depend globally on the camera
+    tools.addTool(new Brush(ops, layers, cam, BLACK), "brush");
+    tools.addTool(new Eraser(ops, layers, cam), "eraser");
+    tools.addTool(new PanningTool(cam, ops), "pan");
+    tools.addTool(new MoveTool(ws, layers, ops), "move");
+    tools.setActive("brush");
+
+    return ws;
+  }
 }

@@ -31,6 +31,11 @@ public class Workspace {
     this.camera = camera;
   }
 
+  /**
+   * creates a workspace from the given data. Used by {@link #fromData(WorkspaceData)}
+   *
+   * @param data the data of the workspace
+   */
   private Workspace(WorkspaceData data) {
     this.width = data.width();
     this.height = data.height();
@@ -39,10 +44,23 @@ public class Workspace {
     layerManager.setActiveLayer(data.activeLayerIndex());
   }
 
+  /**
+   * creates a new workspace with the given data.
+   *
+   * @param data to create workspace from.
+   * @return the workspace that was created from the data.
+   * @see WorkspaceData
+   */
   public static Workspace fromData(WorkspaceData data) {
     return new Workspace(data);
   }
 
+  /**
+   * creates a snapshot of the current workspace:s data.
+   *
+   * @return the current data of the workspace.
+   * @see WorkspaceData
+   */
   // this data should not be able to mutate the Workspace in any way!
   public WorkspaceData getData() {
     return new WorkspaceData(

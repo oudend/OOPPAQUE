@@ -3,6 +3,7 @@ package se.chalmers.group7.core;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
+import com.raylib.Raylib.Color;
 import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.AChangeColor;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
@@ -49,26 +50,42 @@ public class App {
         new BoxBlock(
             new BoxProperties().setColor(DARKGRAY).setDirection(Direction.column), width, height);
 
+    // contains sidebar + canvasblock
+    BoxBlock mainPanel =
+        new BoxBlock(new BoxProperties().setDirection(Direction.row), width, height - 59);
     BoxBlock canvasBox =
         new BoxBlock(
             new BoxProperties().setBorderSize(5).setBorderColor(GRAY).setMarginY(15).setMarginX(15),
-            width,
+            width - 59,
             height - 59);
 
-    CanvasBlock canvas = new CanvasBlock(width - 40, height - 99, workspace);
+    CanvasBlock canvas = new CanvasBlock(width - (59 + 40), height - 99, workspace);
     canvas.addAction(new ACanvasInput(canvas, workspace));
     canvasBox.addChild(canvas);
 
-    BoxBlock colorPalette =
+    BoxBlock toolBar =
         new BoxBlock(
             new BoxProperties().setColor(LIGHTGRAY).setBorderColor(BLACK).setPaddingY(12),
             width,
             59);
 
+    int colorPalettePadding = 12;
+    BoxBlock colorPalette =
+        new BoxBlock(
+            new BoxProperties()
+                .setColor(LIGHTGRAY)
+                .setBorderColor(BLACK)
+                .setBorderSize(3)
+                .setPaddingY(colorPalettePadding)
+                .setDirection(Direction.column),
+            59,
+            height);
+
     Color[] colors = {
       BLACK, WHITE, RED, GREEN, BLUE, YELLOW, DARKBLUE, DARKGREEN, PURPLE, PINK, ORANGE, BROWN,
       DARKBROWN, RAYWHITE, LIGHTGRAY, GRAY, DARKGRAY
     };
+
     // trust the process
     int colorBlockSize = 35;
     int colorSpacing = (width - (colorBlockSize * colors.length)) / (2 * (colors.length - 1));
@@ -88,9 +105,12 @@ public class App {
       colorPalette.addChild(colorBlock);
     }
 
-    rootBox.addChild(colorPalette);
+    mainPanel.addChild(colorPalette);
+    mainPanel.addChild(canvasBox);
 
-    rootBox.addChild(canvasBox);
+    rootBox.addChild(toolBar);
+
+    rootBox.addChild(mainPanel);
 
     root = rootBox;
     if (debug) {

@@ -33,4 +33,6 @@ public interface Canvas {
       float width,
       float height,
       BlendingMode blendingMode);
+
+  byte[] readPixels();
 }

@@ -10,6 +10,9 @@ import se.chalmers.group7.core.registries.rendering.RenderStrategy;
 public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
   @Override
   public void execute(CanvasBlock canvas, RenderContext context) {
+    Texture texture = canvas.getRenderer().getTexture();
+    if (texture == null) return;
+
     Raylib.Rectangle srcRect =
         new Raylib.Rectangle()
             .x(0.0f)
@@ -18,20 +21,9 @@ public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
             .height((float) -canvas.getHeight());
 
     DrawTextureRec(
-        canvas.getCompositeTexture().texture(),
+        texture,
         srcRect,
-        new Raylib.Vector2().x(context.getContext().xPos()).y(context.getContext().yPos()),
+        new Vector2().x(context.getContext().xPos()).y(context.getContext().yPos()),
         WHITE);
-
-    canvas
-        .getCamera()
-        .zoomAt(
-            canvas.getWidth() / 2f,
-            canvas.getHeight() / 2f,
-            Math.clamp(
-                canvas.getCamera().getZoom()
-                    + GetMouseWheelMove() * 0.1f * canvas.getCamera().getZoom(),
-                0.2f,
-                1000.0f));
   }
 }

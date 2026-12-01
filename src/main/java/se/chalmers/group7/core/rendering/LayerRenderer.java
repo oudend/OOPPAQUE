@@ -5,21 +5,24 @@ import static com.raylib.Raylib.*;
 import static se.chalmers.group7.core.canvas.utils.RaylibBlendModes.applyBlendMode;
 
 import com.raylib.Raylib;
-import java.util.Optional;
+import java.util.List;
 import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.layers.Layer;
-import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.layers.LayerSettings;
 
 public class LayerRenderer {
-  private final LayerManager layerManager;
-  private final Raylib.RenderTexture renderTexture;
-
+  private Raylib.RenderTexture renderTexture;
   private Raylib.RenderTexture intermediateTexture;
 
-  public LayerRenderer(LayerManager layerManager, int width, int height) {
-    this.layerManager = layerManager;
+  public LayerRenderer(int width, int height) {
+    renderTexture = LoadRenderTexture(width, height);
+    intermediateTexture = LoadRenderTexture(width, height);
+  }
+
+  public void resize(int width, int height) {
+    UnloadRenderTexture(renderTexture);
+    UnloadRenderTexture(intermediateTexture);
     renderTexture = LoadRenderTexture(width, height);
     intermediateTexture = LoadRenderTexture(width, height);
   }
@@ -86,8 +89,7 @@ public class LayerRenderer {
     return intermediateTexture.texture();
   }
 
-  private void renderLayerComposite(
-      Layer layer, boolean active, Raylib.Texture compositeTexture, Camera camera) {
+  private void renderLayerComposite(Layer layer, Raylib.Texture compositeTexture, Camera camera) {
     LayerSettings settings = layer.getLayerSettings();
 
     float zoom = camera.getZoom();
@@ -123,55 +125,41 @@ public class LayerRenderer {
     Raylib.DrawTexturePro(compositeTexture, source, destination, origin, layer.getRotation(), tint);
 
     Raylib.EndBlendMode();
-
-    //    if (active) {
-    //      LayerGuideRenderer.render(camera, layer);
-    //      //      RaylibUtils.DrawRectangleLinesPro(destination, origin, layer.getRotation(), 2f,
-    //      // BLACK);
-    //    }
   }
 
-  private void renderLayer(Layer layer, Camera camera, boolean active) {
+  private void renderLayer(Layer layer, Camera camera) {
     Raylib.Texture compositeTexture = layer.getCanvas().getTexture();
 
     BeginTextureMode(renderTexture);
-    renderLayerComposite(layer, active, compositeTexture, camera);
+    renderLayerComposite(layer, compositeTexture, camera);
     EndTextureMode();
   }
 
   private void renderLayer(
-      Layer layer,
-      Camera camera,
-      boolean active,
-      Raylib.Texture previewTexture,
-      BlendingMode previewBlendingMode) {
+      Layer layer, Camera camera, Raylib.Texture previewTexture, BlendingMode previewBlendingMode) {
     Raylib.Texture compositeTexture =
         createLayerComposite(layer, previewTexture, previewBlendingMode);
 
     BeginTextureMode(renderTexture);
-    renderLayerComposite(layer, active, compositeTexture, camera);
+    renderLayerComposite(layer, compositeTexture, camera);
     EndTextureMode();
   }
 
-  public void render(Camera camera, Optional<LayerPreview> layerPreview) {
+  public void render(Camera camera, List<LayerEntry> entries) {
     BeginTextureMode(renderTexture);
     ClearBackground(BLANK);
     EndTextureMode();
 
-    for (int i = 0; i < layerManager.getLayerCount(); i++) {
-      Layer layer = layerManager.getLayer(i);
+    for (LayerEntry entry : entries) {
+      Layer layer = entry.layer();
 
-      boolean active = i == layerManager.getActiveLayerIndex();
-
-      if (active) {
-        if (layerPreview != null && layerPreview.isPresent()) {
-          LayerPreview preview = layerPreview.get();
-          renderLayer(layer, camera, active, preview.texture(), preview.blending());
-          continue;
-        }
+      if (entry.preview().isPresent()) {
+        LayerPreview preview = entry.preview().get();
+        renderLayer(layer, camera, preview.texture(), preview.blending());
+        continue;
       }
 
-      renderLayer(layer, camera, active);
+      renderLayer(layer, camera);
     }
   }
 }

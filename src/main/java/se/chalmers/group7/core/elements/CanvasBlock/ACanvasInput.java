@@ -136,7 +136,7 @@ public class ACanvasInput implements Action {
 
   @Override
   public void executeAction(Input input) {
-    if (input.keyCodes().contains(KEY_A)) {
+    if (IsKeyPressed(KEY_A)) {
       workspace.selectTool("brush");
     } else if (IsKeyPressed(KEY_W)) {
       workspace.selectTool("eraser");
@@ -144,9 +144,9 @@ public class ACanvasInput implements Action {
       workspace.selectTool("pan");
     } else if (IsKeyPressed(KEY_V)) {
       workspace.selectTool("move");
-    } else if (input.keyCodes().contains(KEY_S)) {
+    } else if (IsKeyPressed(KEY_S)) {
       saveFile();
-    } else if (input.keyCodes().contains(KEY_L)) {
+    } else if (IsKeyPressed(KEY_L)) {
       addImage();
     }
 

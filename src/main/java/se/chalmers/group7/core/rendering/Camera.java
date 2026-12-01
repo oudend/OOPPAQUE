@@ -55,7 +55,7 @@ public class Camera {
   }
 
   public void setZoom(float zoom) {
-    this.zoom = Math.max(0.0f, zoom);
+    this.zoom = Math.max(0.001f, zoom);
   }
 
   public Raylib.Vector2 screenToWorld(float screenX, float screenY) {

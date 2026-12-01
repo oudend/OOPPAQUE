@@ -4,139 +4,59 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
-import com.raylib.Raylib.RenderTexture;
 import java.util.ArrayList;
-import se.chalmers.group7.core.layers.LayerManager;
-import se.chalmers.group7.core.layers.PixelLayer;
-import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
-import se.chalmers.group7.core.rendering.LayerRenderer;
-import se.chalmers.group7.core.rendering.SquarePatternRenderer;
 import se.chalmers.group7.core.tools.*;
-import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.ui.model.LayoutBlock;
+import se.chalmers.group7.core.workspace.Workspace;
+import se.chalmers.group7.core.workspace.WorkspaceRenderer;
 
 public class CanvasBlock extends LayoutBlock {
-  private final RenderTexture compositeTexture;
+  private final WorkspaceRenderer renderer;
 
-  private final LayerManager layerManager;
-
-  private final OperationManager operationManager = new OperationManager();
-  private final ToolManager toolManager = new ToolManager();
-
-  private final LayerRenderer layerRenderer;
-
-  private final Camera camera = new Camera();
-
-  private final SquarePatternRenderer transparencyPatternRenderer;
-
-  public CanvasBlock(int width, int height) {
+  public CanvasBlock(int width, int height, Workspace workspace) {
     this.actions = new ArrayList<>();
-
     this.width = width;
     this.height = height;
+    this.renderer = new WorkspaceRenderer(workspace, width, height);
 
-    layerManager = new LayerManager();
+    // this feels a little cheaty but it's
+    Camera camera = workspace.getCamera();
 
-    transparencyPatternRenderer = new SquarePatternRenderer();
+    camera.setX((workspace.getWidth() - width * 2f) * 0.5f);
 
-    //    layerManager.addLayer(getTransparencyLayer());
-    layerManager.addLayer(new PixelLayer(this.width, this.height));
+    camera.setY((workspace.getHeight() - height * 2f) * 0.5f);
 
-    layerManager.addLayer(new PixelLayer(this.width, this.height));
+    // computes the minimum zoom so make sure the entire workspace is in view, regardless of aspect
+    // ratio.
+    float zoom =
+        Math.min(
+            (float) width / (float) workspace.getWidth(),
+            (float) height / (float) workspace.getHeight());
 
-    layerManager.setActiveLayer(0);
+    camera.zoomAt(width / 2f, height / 2f, zoom);
 
-    layerRenderer = new LayerRenderer(layerManager, this.width, this.height);
+    render(); // render immediately so it draws initially without the input handler.
 
-    toolManager.addTool(new Brush(operationManager, layerManager, camera, BLACK), "brush");
-    toolManager.addTool(new Eraser(operationManager, layerManager, camera), "eraser");
-    toolManager.addTool(new PanningTool(camera, operationManager), "pan");
-    toolManager.addTool(new MoveTool(layerManager, operationManager, camera), "move");
-    toolManager.addTool(
-        new PaintBucket(operationManager, layerManager, camera, BLACK), "paintbucket");
-
-    compositeTexture = LoadRenderTexture(width, height);
+    // this renderer needs to be resized when the canvas is resized with this:
+    //    this.renderer.resize(width, height);
   }
 
-  public ToolManager getToolManager() {
-    return toolManager;
+  public void render() {
+    renderer.render();
   }
 
-  public void onInput(Input input) {
-    if (IsKeyDown(KEY_A)) {
-      toolManager.setActive("brush");
-    } else if (IsKeyDown(KEY_W)) {
-      toolManager.setActive("eraser");
-    } else if (IsKeyDown(KEY_M)) {
-      toolManager.setActive("pan");
-    } else if (IsKeyDown(KEY_V)) {
-      toolManager.setActive("move");
-    } else if (IsKeyDown(KEY_P)) {
-      toolManager.setActive("paintbucket");
-    }
-
-    Tool activeTool = toolManager.getActiveTool();
-
-    if (activeTool instanceof Resizable adjustable) {
-      if (IsKeyDown(KEY_UP)) {
-        adjustable.increaseSize(5f);
-      } else if (IsKeyDown(KEY_DOWN)) {
-        adjustable.decreaseSize(5f);
-      }
-    }
-
-    if (activeTool instanceof OpacityAdjustable adjustable) {
-      if (IsKeyDown(KEY_RIGHT)) {
-        adjustable.increaseOpacity(0.05f);
-      } else if (IsKeyDown(KEY_LEFT)) {
-        adjustable.decreaseOpacity(0.05f);
-      }
-    }
-
-    toolManager.onInput(input);
-
-    if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_Z)) {
-      operationManager.undo();
-    }
-
-    if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_Y)) {
-      operationManager.redo();
-    }
+  public Texture getWorkspaceRender() {
+    return renderer.getWorkspaceRender();
   }
 
   public void draw(int xPos, int yPos) {
+    Texture texture = renderer.getTexture();
+    if (texture == null) return;
+
     Raylib.Rectangle srcRect =
         new Raylib.Rectangle().x(0.0f).y(0.0f).width((float) width).height((float) -height);
 
-    DrawTextureRec(compositeTexture.texture(), srcRect, new Vector2().x(xPos).y(yPos), WHITE);
-
-    camera.zoomAt(
-        width / 2f,
-        height / 2f,
-        Math.clamp(
-            camera.getZoom() + GetMouseWheelMove() * 0.1f * camera.getZoom(), 0.2f, 1000.0f));
-  }
-
-  public void prepareComposite() {
-    layerRenderer.render(camera, toolManager.getActiveLayerPreview());
-
-    BeginTextureMode(compositeTexture);
-    ClearBackground(
-        DARKGRAY); // not necessary since the transparent pattern is writing over all pixels
-
-    transparencyPatternRenderer.render(camera, width, height);
-
-    DrawTexturePro(
-        layerRenderer.getTexture(),
-        new Rectangle().x(0).y(0).width(width).height(-height),
-        new Rectangle().x(0).y(0).width(width).height(height),
-        Vector2Zero(),
-        0,
-        WHITE);
-
-    toolManager.renderOverlay(camera);
-
-    EndTextureMode();
+    DrawTextureRec(texture, srcRect, new Vector2().x(xPos).y(yPos), WHITE);
   }
 }

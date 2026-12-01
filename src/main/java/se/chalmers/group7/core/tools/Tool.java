@@ -1,8 +1,10 @@
 package se.chalmers.group7.core.tools;
 
+import java.util.Map;
 import java.util.Optional;
+import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.rendering.LayerPreview;
-import se.chalmers.group7.core.rendering.ScreenOverlay;
+import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
 import se.chalmers.group7.core.ui.controller.Input;
 
 public interface Tool {
@@ -12,7 +14,7 @@ public interface Tool {
 
   void deactivate();
 
-  default Optional<LayerPreview> getLayerPreview() {
+  default Optional<Map<Layer, LayerPreview>> getLayerPreview() {
     return Optional.empty();
   }
 

@@ -3,11 +3,10 @@ package se.chalmers.group7.core.elements.CanvasBlock;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import com.raylib.Raylib;
 import java.util.ArrayList;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.*;
-import se.chalmers.group7.core.ui.model.LayoutBlock;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
@@ -55,14 +54,8 @@ public class CanvasBlock extends LayoutBlock {
     return renderer.getWorkspaceRender();
   }
 
-  public void draw(int xPos, int yPos) {
-    Texture texture = renderer.getTexture();
-    if (texture == null) return;
-
-    Raylib.Rectangle srcRect =
-        new Raylib.Rectangle().x(0.0f).y(0.0f).width((float) width).height((float) -height);
-
-    DrawTextureRec(texture, srcRect, new Vector2().x(xPos).y(yPos), WHITE);
+  WorkspaceRenderer getRenderer() {
+    return renderer;
   }
 
   public Workspace getWorkspace() {

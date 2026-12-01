@@ -8,13 +8,13 @@ import java.io.File;
 import java.io.IOException;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 import se.chalmers.group7.core.elements.CanvasBlock.utils.WorkspaceFile;
+import se.chalmers.group7.core.input.Action;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.OpacityAdjustable;
 import se.chalmers.group7.core.tools.Resizable;
 import se.chalmers.group7.core.tools.Tool;
-import se.chalmers.group7.core.ui.controller.Input;
-import se.chalmers.group7.core.ui.model.Action;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 

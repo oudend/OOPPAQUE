@@ -1,6 +1,7 @@
 package se.chalmers.group7.core.workspace;
 
 import java.util.List;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.operations.OperationManager;
@@ -8,7 +9,6 @@ import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.Tool;
 import se.chalmers.group7.core.tools.ToolManager;
 import se.chalmers.group7.core.tools.ToolOverlaySource;
-import se.chalmers.group7.core.ui.controller.Input;
 
 /** Container storing all the relevant information for a "workspace". */
 public class Workspace {

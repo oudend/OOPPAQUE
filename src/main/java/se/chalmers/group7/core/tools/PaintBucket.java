@@ -68,7 +68,6 @@ public class PaintBucket implements Tool, ColorAdjustable {
     Operation operation =
         new CanvasDrawOperation(canvas, BlendingMode.NORMAL, fillCanvas.getTexture());
     operationManager.addOperation(operation);
-    fillCanvas.dispose();
   }
 
   private byte[] floodFill(
@@ -111,7 +110,7 @@ public class PaintBucket implements Tool, ColorAdjustable {
   }
 
   // returns true for unfilled pixels that should be colored
-  private boolean shouldBeColored(
+  private static boolean shouldBeColored(
       byte[] pixels, boolean[] isColored, int currentPixel, int startPixel) {
     if (!isColored[currentPixel]) {
       // if currentPixel has the same color as startPixel, it should be colored too -> return true

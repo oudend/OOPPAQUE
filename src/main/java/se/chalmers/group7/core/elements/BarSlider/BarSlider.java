@@ -78,7 +78,6 @@ public class BarSlider extends LayoutBlock {
     if (sliderOutline) {
       DrawRectangleLinesEx(new Rectangle().x(xPos).y(yPos).width(width).height(height), 1, WHITE);
     }
-
   }
 
   public float getValue() {

@@ -57,10 +57,10 @@ public class ToolManager implements ToolOverlaySource {
     return getActiveTool().getLayerPreview();
   }
 
-  public void renderOverlay(Camera camera) {
+  public void renderOverlay(Camera camera, int width, int height) {
     Tool activeTool = getActiveTool();
     if (activeTool != null) {
-      activeTool.getScreenOverlay().ifPresent(overlay -> overlay.render(camera));
+      activeTool.getScreenOverlay().ifPresent(overlay -> overlay.render(camera, width, height));
     }
   }
 }

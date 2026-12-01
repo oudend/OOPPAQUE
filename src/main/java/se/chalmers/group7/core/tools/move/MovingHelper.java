@@ -10,9 +10,11 @@ import se.chalmers.group7.core.alignment.AlignmentLine;
 import se.chalmers.group7.core.alignment.AlignmentUtils;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.rendering.Camera;
+import se.chalmers.group7.core.workspace.Workspace;
 
 class MovingHelper {
 
+  private final Workspace workspace;
   private Vector2 dragStartPosition;
   private Vector2 dragStartMouseWorld;
   private Layer activeLayer;
@@ -26,8 +28,12 @@ class MovingHelper {
   private static final float SNAP_PREVIEW_DISTANCE = 15f;
   private static final float SNAP_INTERSECTION_DISTANCE = 7.5f;
 
-  public void selectLayer(Camera camera, Layer layer, int x, int y) {
-    Raylib.Vector2 mouseWorld = camera.screenToWorld(x, y);
+  public MovingHelper(Workspace workspace) {
+    this.workspace = workspace;
+  }
+
+  public void selectLayer(Layer layer, int x, int y) {
+    Raylib.Vector2 mouseWorld = workspace.getCamera().screenToWorld(x, y);
 
     dragStartPosition = new Vector2().x(layer.getX()).y(layer.getY());
     dragStartMouseWorld = mouseWorld;
@@ -36,21 +42,26 @@ class MovingHelper {
   }
 
   private List<MovingUtils.LineMatch> getAllAlignmentMatches(
-      Camera camera, List<Layer> layers, Vector2 mouseIdeal) {
+      Workspace workspace, List<Layer> layers, Vector2 mouseIdeal) {
     List<Layer> comparisonLayers = new ArrayList<>(layers);
     comparisonLayers.remove(activeLayer);
 
-    List<AlignmentLine> comparisonLines = AlignmentUtils.fromLayers(comparisonLayers);
+    List<AlignmentLine> comparisonLines =
+        new ArrayList<>(AlignmentUtils.fromLayers(comparisonLayers));
 
     List<AlignmentLine> workspaceLines =
-        AlignmentUtils.fromRectangle(0, 0, camera.getViewportWidth(), camera.getViewportHeight());
+        AlignmentUtils.fromRectangle(0, 0, workspace.getWidth(), workspace.getHeight());
 
     comparisonLines.addAll(workspaceLines);
 
     return MovingUtils.getAllAlignmentMatches(activeLayer, comparisonLines, mouseIdeal);
   }
 
-  void move(Camera camera, List<Layer> layers, int x, int y, boolean snappingEnabled) {
+  void move(int x, int y, boolean snappingEnabled) {
+    Camera camera = workspace.getCamera();
+
+    List<Layer> layers = workspace.getLayers();
+
     overlayLines.clear();
 
     Raylib.Vector2 mouseWorld = camera.screenToWorld(x, y);
@@ -58,7 +69,7 @@ class MovingHelper {
     Raylib.Vector2 mouseDelta = Vector2Subtract(mouseWorld, dragStartMouseWorld);
     Raylib.Vector2 mouseIdeal = Vector2Add(dragStartPosition, mouseDelta);
 
-    List<MovingUtils.LineMatch> matches = getAllAlignmentMatches(camera, layers, mouseIdeal);
+    List<MovingUtils.LineMatch> matches = getAllAlignmentMatches(workspace, layers, mouseIdeal);
 
     MovingUtils.AlignedLineMatches alignedLineMatches =
         MovingUtils.alignedLineMatches(camera, matches, mouseIdeal);

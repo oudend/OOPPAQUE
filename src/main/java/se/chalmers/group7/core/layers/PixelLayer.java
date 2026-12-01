@@ -29,6 +29,10 @@ public class PixelLayer implements Layer {
     this.layerSettings = new LayerSettings();
   }
 
+  public PixelLayer(Canvas canvas) {
+    this(canvas, 0, 0, canvas.getWidth(), canvas.getHeight(), 0f);
+  }
+
   public PixelLayer(int width, int height) {
     this(new RaylibCanvas(width, height), 0, 0, width, height, 0);
   }

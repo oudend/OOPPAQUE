@@ -8,48 +8,18 @@ public class Camera {
   private float y;
   private float zoom;
 
-  private int viewportWidth;
-  private int viewportHeight;
-
-  public Camera(float x, float y, int viewportWidth, int viewportHeight, float zoom) {
+  public Camera(float x, float y, float zoom) {
     this.x = x;
     this.y = y;
     this.zoom = zoom;
-
-    this.viewportWidth = viewportWidth;
-    this.viewportHeight = viewportHeight;
   }
 
-  public static Camera fromData(CameraData data) {
-    return new Camera(data.x(), data.y(), data.viewportWidth(), data.viewportHeight(), data.zoom());
+  public Camera(float x, float y) {
+    this(x, y, 1.0f);
   }
 
-  public CameraData getData() {
-    return new CameraData(x, y, viewportWidth, viewportHeight, zoom);
-  }
-
-  public int getViewportWidth() {
-    return viewportWidth;
-  }
-
-  public void setViewportWidth(int viewportWidth) {
-    this.viewportWidth = viewportWidth;
-  }
-
-  public int getViewportHeight() {
-    return viewportHeight;
-  }
-
-  public void setViewportHeight(int viewportHeight) {
-    this.viewportHeight = viewportHeight;
-  }
-
-  public Camera(float x, float y, int viewportWidth, int viewportHeight) {
-    this(x, y, viewportWidth, viewportHeight, 1.0f);
-  }
-
-  public Camera(int viewportWidth, int viewportHeight) {
-    this(0, 0, viewportWidth, viewportHeight, 1);
+  public Camera() {
+    this(0, 0, 1);
   }
 
   public float getX() {
@@ -85,7 +55,7 @@ public class Camera {
   }
 
   public void setZoom(float zoom) {
-    this.zoom = Math.max(0.0f, zoom);
+    this.zoom = Math.max(0.001f, zoom);
   }
 
   public Raylib.Vector2 screenToWorld(float screenX, float screenY) {
@@ -120,7 +90,7 @@ public class Camera {
     localX += layer.getWidth() / 2.0f;
     localY += layer.getHeight() / 2.0f;
 
-    // Convert workspace coordinates to texture pixel coordinates.
+    // Convert workspace coordinates to canvas pixel coordinates.
     //    localX *= layer.getCanvas().getWidth() / (float) layer.getWidth();
     //    localY *= layer.getCanvas().getHeight() / (float) layer.getHeight();
 
@@ -128,7 +98,7 @@ public class Camera {
   }
 
   public static Raylib.Vector2 layerCoordinatesToWorld(Layer layer, float layerX, float layerY) {
-    // Convert texture pixel coordinates back to workspace coordinates.
+    // Convert canvas pixel coordinates back to workspace coordinates.
     float localX = layerX; // * (layer.getWidth() / (float) layer.getCanvas().getWidth());
     float localY = layerY; // * (layer.getHeight() / (float) layer.getCanvas().getHeight());
 

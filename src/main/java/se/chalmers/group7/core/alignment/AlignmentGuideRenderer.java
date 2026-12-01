@@ -21,11 +21,10 @@ public class AlignmentGuideRenderer implements ScreenOverlay {
     return lines;
   }
 
-  private void renderLine(Camera camera, AlignmentLine line) {
-    int projectionRadius = Math.max(camera.getViewportWidth(), camera.getViewportHeight());
+  private void renderLine(Camera camera, AlignmentLine line, int width, int height) {
+    int projectionRadius = Math.max(width, height) * 2;
 
-    Raylib.Vector2 c =
-        new Raylib.Vector2().x(camera.getViewportWidth() / 2f).y(camera.getViewportHeight() / 2f);
+    Raylib.Vector2 c = new Raylib.Vector2().x(width / 2f).y(height / 2f);
 
     Raylib.Vector2 l = camera.worldToScreen(line.x(), line.y());
 
@@ -72,11 +71,11 @@ public class AlignmentGuideRenderer implements ScreenOverlay {
   }
 
   @Override
-  public void render(Camera camera) {
+  public void render(Camera camera, int width, int height) {
     if (lines.isEmpty()) return;
 
     for (AlignmentLine line : lines) {
-      renderLine(camera, line);
+      renderLine(camera, line, width, height);
     }
   }
 }

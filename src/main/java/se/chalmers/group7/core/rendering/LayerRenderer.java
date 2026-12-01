@@ -12,13 +12,17 @@ import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerSettings;
 
 public class LayerRenderer {
-  //  private final LayerManager layerManager;
-  private final Raylib.RenderTexture renderTexture;
-
+  private Raylib.RenderTexture renderTexture;
   private Raylib.RenderTexture intermediateTexture;
 
   public LayerRenderer(int width, int height) {
-    //    this.layerManager = layerManager;
+    renderTexture = LoadRenderTexture(width, height);
+    intermediateTexture = LoadRenderTexture(width, height);
+  }
+
+  public void resize(int width, int height) {
+    UnloadRenderTexture(renderTexture);
+    UnloadRenderTexture(intermediateTexture);
     renderTexture = LoadRenderTexture(width, height);
     intermediateTexture = LoadRenderTexture(width, height);
   }

@@ -10,6 +10,7 @@ import se.chalmers.group7.core.tools.ToolManager;
 import se.chalmers.group7.core.tools.ToolOverlaySource;
 import se.chalmers.group7.core.ui.controller.Input;
 
+/** Container storing all the relevant information for a "workspace". */
 public class Workspace {
   private LayerManager layerManager = new LayerManager();
   private ToolManager toolManager = new ToolManager();
@@ -18,10 +19,16 @@ public class Workspace {
   private int width;
   private int height;
 
-  public Workspace(int width, int height) {
+  /**
+   * @param width the width of the workspace.
+   * @param height the height of the workspace.
+   * @param camera the camera of the workspace.
+   * @see Camera
+   */
+  public Workspace(int width, int height, Camera camera) {
     this.width = width;
     this.height = height;
-    camera = new Camera(width, height);
+    this.camera = camera;
   }
 
   private Workspace(WorkspaceData data) {
@@ -73,10 +80,20 @@ public class Workspace {
     return height;
   }
 
+  /**
+   * adds the provided layer to the workspaces layer manager.
+   *
+   * @param layer the layer to add.
+   * @see Layer
+   * @see LayerManager
+   */
   public void addLayer(Layer layer) {
     layerManager.addLayer(layer);
   }
 
+  /**
+   * @return all the layers in the workspace in order of rendering.
+   */
   public List<Layer> getLayers() {
     return layerManager.getLayers();
   }
@@ -85,10 +102,18 @@ public class Workspace {
     return camera;
   }
 
+  /**
+   * selects the tool with id.
+   *
+   * @param id the id of the tool to select.
+   */
   public void selectTool(String id) {
     toolManager.setActive(id);
   }
 
+  /**
+   * @return the active/selected tool.
+   */
   public Tool getActiveTool() {
     return toolManager.getActiveTool();
   }
@@ -101,6 +126,9 @@ public class Workspace {
     operationManager.redo();
   }
 
+  /**
+   * @param input the input to send to the tools.
+   */
   // not very nice since the workspace shouldn't be coupled with Input stuff, but it works for now
   public void handleToolInput(Input input) {
     toolManager.onInput(input);

@@ -5,13 +5,15 @@ import static com.raylib.Raylib.EndScissorMode;
 
 import com.raylib.Raylib;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
-import se.chalmers.group7.core.registries.rendering.BaseRenderStrategy;
+import se.chalmers.group7.core.registries.rendering.DrawContext;
+import se.chalmers.group7.core.registries.rendering.RenderContext;
+import se.chalmers.group7.core.registries.rendering.RenderStrategy;
 
-public class BoxBlockRenderer extends BaseRenderStrategy<BoxBlock> {
+public class BoxBlockRenderer implements RenderStrategy<BoxBlock> {
   @Override
-  public void draw(BoxBlock block, int xPos, int yPos) {
-    int topLeftX = xPos + block.getProperties().getMarginX();
-    int topLeftY = yPos + block.getProperties().getMarginY();
+  public void execute(BoxBlock block, RenderContext context) {
+    int topLeftX = context.getContext().xPos() + block.getProperties().getMarginX();
+    int topLeftY = context.getContext().yPos() + block.getProperties().getMarginY();
     int width = block.getWidth() - 2 * block.getProperties().getMarginX();
     int height = block.getHeight() - 2 * block.getProperties().getMarginY();
 
@@ -42,7 +44,7 @@ public class BoxBlockRenderer extends BaseRenderStrategy<BoxBlock> {
           y,
           Math.min(c.getWidth(), Math.max(0, topLeftX + width - x)),
           Math.min(c.getHeight(), Math.max(0, topLeftY + height - y)));
-      c.draw(x, y);
+      context.executeFromRegistry(c, new DrawContext(x, y));
       EndScissorMode();
 
       position += size;

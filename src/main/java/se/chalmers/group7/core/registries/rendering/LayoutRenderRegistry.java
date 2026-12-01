@@ -1,16 +1,17 @@
 package se.chalmers.group7.core.registries.rendering;
 
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
-import se.chalmers.group7.core.registries.StrategyRegistry;
+import se.chalmers.group7.core.registries.RecursiveRegistry;
 
 /**
  * A specialized strategy registry for rendering layout blocks. Selects rendering strategies based
  * on the runtime type of a {@link LayoutBlock}.
  *
  * @see BaseRenderStrategy
+ * @see DrawContext
  * @see RenderContext
  */
-public class LayoutRenderRegistry extends StrategyRegistry<LayoutBlock, RenderContext> {
+public class LayoutRenderRegistry extends RecursiveRegistry<LayoutBlock, DrawContext> {
   /**
    * Creates a rendering strategy registry with a named logger.
    *

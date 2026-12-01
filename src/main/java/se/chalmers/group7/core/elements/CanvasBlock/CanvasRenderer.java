@@ -5,11 +5,12 @@ import static com.raylib.Raylib.DrawTextureRec;
 import static com.raylib.Raylib.GetMouseWheelMove;
 
 import com.raylib.Raylib;
-import se.chalmers.group7.core.registries.rendering.BaseRenderStrategy;
+import se.chalmers.group7.core.registries.rendering.RenderContext;
+import se.chalmers.group7.core.registries.rendering.RenderStrategy;
 
-public class CanvasRenderer extends BaseRenderStrategy<CanvasBlock> {
+public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
   @Override
-  public void draw(CanvasBlock canvas, int xPos, int yPos) {
+  public void execute(CanvasBlock canvas, RenderContext context) {
     Raylib.Rectangle srcRect =
         new Raylib.Rectangle()
             .x(0.0f)
@@ -20,7 +21,7 @@ public class CanvasRenderer extends BaseRenderStrategy<CanvasBlock> {
     DrawTextureRec(
         canvas.getCompositeTexture().texture(),
         srcRect,
-        new Raylib.Vector2().x(xPos).y(yPos),
+        new Raylib.Vector2().x(context.getContext().xPos()).y(context.getContext().yPos()),
         WHITE);
 
     canvas

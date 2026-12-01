@@ -12,6 +12,7 @@ import se.chalmers.group7.core.layers.LayerUtils;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.workspace.Workspace;
 
+/** utils for resizing of layers. */
 class ResizingUtils {
 
   public static Raylib.Vector2 snapPointToLayerLines(

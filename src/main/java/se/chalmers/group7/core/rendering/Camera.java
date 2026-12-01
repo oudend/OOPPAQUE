@@ -3,25 +3,45 @@ package se.chalmers.group7.core.rendering;
 import com.raylib.Raylib;
 import se.chalmers.group7.core.layers.Layer;
 
+/** class for storing position and zoom. */
 public class Camera {
   private float x;
   private float y;
   private float zoom;
 
+  /**
+   * @param x x position of camera.
+   * @param y y position of camera.
+   * @param zoom zoom of camera.
+   */
   public Camera(float x, float y, float zoom) {
     this.x = x;
     this.y = y;
     this.zoom = zoom;
   }
 
+  /**
+   * @param x x position of camera.
+   * @param y y position of camera.
+   */
   public Camera(float x, float y) {
     this(x, y, 1.0f);
   }
 
+  /**
+   * creates a camera from the given CameraData.
+   *
+   * @param data camera data to create camera from.
+   * @return camera
+   * @see CameraData
+   */
   public static Camera fromData(CameraData data) {
     return new Camera(data.x(), data.y(), data.zoom());
   }
 
+  /**
+   * @return the data of the camera.
+   */
   public CameraData getData() {
     return new CameraData(x, y, zoom);
   }
@@ -66,20 +86,46 @@ public class Camera {
     this.zoom = Math.max(0.001f, zoom);
   }
 
+  /**
+   * @param screenX x position in screen space.
+   * @param screenY y position in screen space.
+   * @return world space vector.
+   */
   public Raylib.Vector2 screenToWorld(float screenX, float screenY) {
     return new Raylib.Vector2().x(x + screenX / zoom).y(y + screenY / zoom);
   }
 
+  /**
+   * @param worldX x position in world space.
+   * @param worldY y position in world space.
+   * @return screen space vector.
+   */
   public Raylib.Vector2 worldToScreen(float worldX, float worldY) {
     return new Raylib.Vector2().x((worldX - x) * zoom).y((worldY - y) * zoom);
   }
 
+  /**
+   * creates a vector with layer coordinates from given screen space coordinates.
+   *
+   * @param layer layer whose coordinate space to use.
+   * @param screenX x position in screen space.
+   * @param screenY y position in screen space.
+   * @return layer space vector.
+   */
   public Raylib.Vector2 screenToLayerCoordinates(Layer layer, float screenX, float screenY) {
     Raylib.Vector2 worldPosition = screenToWorld(screenX, screenY);
 
     return worldToLayerCoordinates(layer, worldPosition.x(), worldPosition.y());
   }
 
+  /**
+   * creates a vector with layer coordinates from given world coordinates.
+   *
+   * @param layer layer whose coordinate space to use.
+   * @param worldX x position in world space.
+   * @param worldY y position in world space.
+   * @return layer space vector.
+   */
   public static Raylib.Vector2 worldToLayerCoordinates(Layer layer, float worldX, float worldY) {
     // Translate into layer-relative coordinates.
     float dx = worldX - layer.getX() - layer.getWidth() / 2.0f;
@@ -105,6 +151,14 @@ public class Camera {
     return new Raylib.Vector2().x(localX).y(localY);
   }
 
+  /**
+   * creates a vector with world coordinates from given layer coordinates.
+   *
+   * @param layer layer whose coordinate space to use.
+   * @param layerX x position in layer space.
+   * @param layerY y position in layer space.
+   * @return world space vector.
+   */
   public static Raylib.Vector2 layerCoordinatesToWorld(Layer layer, float layerX, float layerY) {
     // Convert canvas pixel coordinates back to workspace coordinates.
     float localX = layerX; // * (layer.getWidth() / (float) layer.getCanvas().getWidth());

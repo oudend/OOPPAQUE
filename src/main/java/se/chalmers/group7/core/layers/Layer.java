@@ -2,6 +2,10 @@ package se.chalmers.group7.core.layers;
 
 import se.chalmers.group7.core.canvas.Canvas;
 
+/**
+ * interface for layers which contain a canvas and have their own transformations independently of
+ * canvas dimensions.
+ */
 public interface Layer {
   Canvas getCanvas();
 

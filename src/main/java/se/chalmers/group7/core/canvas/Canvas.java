@@ -11,6 +11,9 @@ public interface Canvas {
 
   void clear();
 
+  /**
+   * @return a new identical but separate canvas instance.
+   */
   Canvas clone();
 
   Raylib.Texture getTexture();

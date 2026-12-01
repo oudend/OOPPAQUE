@@ -7,6 +7,7 @@ import se.chalmers.group7.core.rendering.LayerPreview;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
 import se.chalmers.group7.core.ui.controller.Input;
 
+/** interface for tools. */
 public interface Tool {
   void onInput(Input input);
 

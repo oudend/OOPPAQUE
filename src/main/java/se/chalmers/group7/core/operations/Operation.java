@@ -1,10 +1,16 @@
 package se.chalmers.group7.core.operations;
 
+/**
+ * class for encapsulating information pertaining to doing and undoing any action in the workspace.
+ */
 public abstract class Operation {
 
   private boolean executed;
   private final long timestamp;
 
+  /**
+   * @param executed whether the operation has already been executed or not.
+   */
   public Operation(boolean executed) {
     this.executed = executed;
     this.timestamp = System.currentTimeMillis();

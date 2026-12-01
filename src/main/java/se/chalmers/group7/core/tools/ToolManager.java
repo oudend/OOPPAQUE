@@ -8,6 +8,7 @@ import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.rendering.LayerPreview;
 import se.chalmers.group7.core.ui.controller.Input;
 
+/** manager for handling of tools and tool rendering. */
 public class ToolManager implements ToolOverlaySource {
 
   private String active;
@@ -24,6 +25,11 @@ public class ToolManager implements ToolOverlaySource {
     tools.put(id, tool);
   }
 
+  /**
+   * activates/select tool based on id.
+   *
+   * @param id id of tool to activate
+   */
   public void setActive(String id) {
     if (!tools.containsKey(id)) throw new RuntimeException("tool id not defined");
 
@@ -46,11 +52,6 @@ public class ToolManager implements ToolOverlaySource {
   public void onInput(Input input) {
     getActiveTool().onInput(input);
   }
-
-  //  public Optional<LayerPreview> getActiveLayerPreview() {
-  //    Tool activeTool = getActiveTool();
-  //    return activeTool != null ? activeTool.getLayerPreview() : Optional.empty();
-  //  }
 
   @Override
   public Optional<Map<Layer, LayerPreview>> getLayerPreviews() {

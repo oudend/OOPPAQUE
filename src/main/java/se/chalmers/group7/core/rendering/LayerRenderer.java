@@ -11,6 +11,11 @@ import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerSettings;
 
+/**
+ * renderer class for layers
+ *
+ * @see Layer
+ */
 public class LayerRenderer {
   private Raylib.RenderTexture renderTexture;
   private Raylib.RenderTexture intermediateTexture;
@@ -20,6 +25,12 @@ public class LayerRenderer {
     intermediateTexture = LoadRenderTexture(width, height);
   }
 
+  /**
+   * resizes the renderer to specified dimensions.
+   *
+   * @param width new width.
+   * @param height new height.
+   */
   public void resize(int width, int height) {
     UnloadRenderTexture(renderTexture);
     UnloadRenderTexture(intermediateTexture);
@@ -31,6 +42,13 @@ public class LayerRenderer {
     return renderTexture.texture();
   }
 
+  /**
+   * makes sure the intermediate texture has specified dimensions, if not it creates a new texture
+   * with the right dimensions.
+   *
+   * @param width width of texture.
+   * @param height height of texture.
+   */
   private void ensureIntermediateTexture(int width, int height) {
     if (intermediateTexture.texture().width() == width
         && intermediateTexture.texture().height() == height) {
@@ -42,6 +60,15 @@ public class LayerRenderer {
     intermediateTexture = Raylib.LoadRenderTexture(width, height);
   }
 
+  /**
+   * creates a composite texture for provided layer using preview blending.
+   *
+   * @param layer layer to render.
+   * @param previewTexture texture of preview.
+   * @param previewBlendingMode blend mode of preview on layer.
+   * @return composite texture.
+   * @see Layer
+   */
   private Raylib.Texture createLayerComposite(
       Layer layer, Raylib.Texture previewTexture, BlendingMode previewBlendingMode) {
     Canvas layerCanvas = layer.getCanvas();
@@ -89,6 +116,15 @@ public class LayerRenderer {
     return intermediateTexture.texture();
   }
 
+  /**
+   * renders provided composite texture with layer position.
+   *
+   * @param layer layer to render.
+   * @param compositeTexture layer texture to render.
+   * @param camera camera to render from.
+   * @see Layer
+   * @see Camera
+   */
   private void renderLayerComposite(Layer layer, Raylib.Texture compositeTexture, Camera camera) {
     LayerSettings settings = layer.getLayerSettings();
 
@@ -127,6 +163,14 @@ public class LayerRenderer {
     Raylib.EndBlendMode();
   }
 
+  /**
+   * renders provided layer from provided camera perspective.
+   *
+   * @param layer layer to render
+   * @param camera camera to render from
+   * @see Layer
+   * @see Camera
+   */
   private void renderLayer(Layer layer, Camera camera) {
     Raylib.Texture compositeTexture = layer.getCanvas().getTexture();
 
@@ -135,6 +179,18 @@ public class LayerRenderer {
     EndTextureMode();
   }
 
+  /**
+   * renders provided layer with preview.
+   *
+   * @param layer layer to render.
+   * @param camera camera to render from.
+   * @param previewTexture texture of preview.
+   * @param previewBlendingMode blend mode of preview over layer.
+   * @see Layer
+   * @see Camera
+   * @see Texture
+   * @see BlendingMode
+   */
   private void renderLayer(
       Layer layer, Camera camera, Raylib.Texture previewTexture, BlendingMode previewBlendingMode) {
     Raylib.Texture compositeTexture =
@@ -145,6 +201,12 @@ public class LayerRenderer {
     EndTextureMode();
   }
 
+  /**
+   * @param camera camera to render from.
+   * @param entries layers/previews to render.
+   * @see Camera
+   * @see LayerEntry
+   */
   public void render(Camera camera, List<LayerEntry> entries) {
     BeginTextureMode(renderTexture);
     ClearBackground(BLANK);

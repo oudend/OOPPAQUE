@@ -19,6 +19,7 @@ import se.chalmers.group7.core.tools.Tool;
 import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.workspace.Workspace;
 
+/** tool for transforming layers. */
 public class MoveTool implements Tool {
   private enum TransformType {
     MOVE,

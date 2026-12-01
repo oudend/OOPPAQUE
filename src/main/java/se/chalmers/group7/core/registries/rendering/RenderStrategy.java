@@ -7,7 +7,6 @@ import se.chalmers.group7.core.registries.Strategy;
  * Represents a strategy for rendering a layout block using a rendering context.
  *
  * @param <T> Type of layout block handled by this strategy.
- * @see BaseRenderStrategy
  * @see LayoutRenderRegistry
  */
 @FunctionalInterface

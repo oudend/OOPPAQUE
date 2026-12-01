@@ -5,7 +5,7 @@ import static com.raylib.Raylib.*;
 
 import java.util.ArrayList;
 import java.util.List;
-import se.chalmers.group7.core.ui.model.LayoutLayer;
+import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 
 public class LayoutComposer {
   List<LayoutLayer> layers;

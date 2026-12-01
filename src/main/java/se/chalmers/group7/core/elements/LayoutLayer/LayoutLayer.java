@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.ui.model;
+package se.chalmers.group7.core.elements.LayoutLayer;
 
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
@@ -22,17 +22,11 @@ public class LayoutLayer extends LayoutBlock {
     this.root = root;
   }
 
-  @Override
-  public void draw() {
-    draw(xPos, yPos);
+  RenderTexture getCanvas() {
+    return canvas;
   }
 
-  public void draw(int x, int y) {
-    BeginTextureMode(canvas);
-    root.draw();
-    EndTextureMode();
-
-    Rectangle rect = new Rectangle().x(x).y(y).width(width).height(-height);
-    DrawTextureRec(canvas.texture(), rect, Vector2Zero(), WHITE);
+  LayoutBlock getRoot() {
+    return root;
   }
 }

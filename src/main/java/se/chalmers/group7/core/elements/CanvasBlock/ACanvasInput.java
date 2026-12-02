@@ -188,19 +188,21 @@ public class ACanvasInput implements Action {
 
     Tool activeTool = workspace.getActiveTool();
 
+    float modifier = GetFrameTime();
+
     if (activeTool instanceof Resizable adjustable) {
       if (IsKeyDown(KEY_W)) {
-        adjustable.increaseSize(5f);
+        adjustable.increaseSize(40f * modifier);
       } else if (IsKeyDown(KEY_S)) {
-        adjustable.decreaseSize(5f);
+        adjustable.decreaseSize(40f * modifier);
       }
     }
 
     if (activeTool instanceof OpacityAdjustable adjustable) {
       if (IsKeyDown(KEY_D)) {
-        adjustable.increaseOpacity(0.05f);
+        adjustable.increaseOpacity(0.75f * modifier);
       } else if (IsKeyDown(KEY_A)) {
-        adjustable.decreaseOpacity(0.05f);
+        adjustable.decreaseOpacity(0.75f * modifier);
       }
     }
 

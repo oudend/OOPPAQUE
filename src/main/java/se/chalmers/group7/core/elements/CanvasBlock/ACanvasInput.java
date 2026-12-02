@@ -3,6 +3,7 @@ package se.chalmers.group7.core.elements.CanvasBlock;
 import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
+import com.raylib.Raylib.Texture;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
@@ -15,6 +16,7 @@ import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.OpacityAdjustable;
 import se.chalmers.group7.core.tools.Resizable;
 import se.chalmers.group7.core.tools.Tool;
+import se.chalmers.group7.core.workspace.ToolID;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 
@@ -139,19 +141,19 @@ public class ACanvasInput implements Action {
   public void executeAction(Input input) {
     Workspace workspace = canvas.getWorkspace();
 
-    if (input.keyCodes().contains(KEY_A)) {
-      workspace.selectTool("brush");
+    if (IsKeyPressed(KEY_A)) {
+      workspace.selectTool(ToolID.BRUSH);
     } else if (IsKeyPressed(KEY_W)) {
-      workspace.selectTool("eraser");
+      workspace.selectTool(ToolID.ERASER);
     } else if (IsKeyPressed(KEY_M)) {
-      workspace.selectTool("pan");
+      workspace.selectTool(ToolID.PAN);
     } else if (IsKeyPressed(KEY_V)) {
-      workspace.selectTool("move");
+      workspace.selectTool(ToolID.MOVE);
     } else if (IsKeyPressed(KEY_P)) {
-      workspace.selectTool("paint_bucket");
-    } else if (input.keyCodes().contains(KEY_S)) {
+      workspace.selectTool(ToolID.PAINT_BUCKET);
+    } else if (IsKeyPressed(KEY_S)) {
       saveFile();
-    } else if (input.keyCodes().contains(KEY_U)) {
+    } else if (IsKeyPressed(KEY_U)) {
       addImage();
     } else if (IsKeyPressed(KEY_O)) {
       try {

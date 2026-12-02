@@ -20,6 +20,8 @@ public class LayoutLayer extends LayoutBlock {
 
     this.canvas = LoadRenderTexture(width, height);
     this.root = root;
+
+    //    actions = new ArrayList<>();
   }
 
   RenderTexture getCanvas() {

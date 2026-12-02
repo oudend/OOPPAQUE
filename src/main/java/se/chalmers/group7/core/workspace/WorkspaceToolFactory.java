@@ -1,9 +1,9 @@
 package se.chalmers.group7.core.workspace;
 
 import com.raylib.Raylib;
-import se.chalmers.group7.core.tools.Brush;
-import se.chalmers.group7.core.tools.Eraser;
 import se.chalmers.group7.core.tools.Tool;
+import se.chalmers.group7.core.tools.stroke.Brush;
+import se.chalmers.group7.core.tools.stroke.Eraser;
 
 /**
  * factory for creating tools for a workspace by injecting the dependencies through package-private

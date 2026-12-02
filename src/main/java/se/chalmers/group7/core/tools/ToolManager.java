@@ -3,10 +3,10 @@ package se.chalmers.group7.core.tools;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.rendering.LayerPreview;
-import se.chalmers.group7.core.ui.controller.Input;
 
 /** manager for handling of tools and tool rendering. */
 public class ToolManager implements ToolOverlaySource {

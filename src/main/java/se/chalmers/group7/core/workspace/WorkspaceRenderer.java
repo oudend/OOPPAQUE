@@ -1,7 +1,6 @@
 package se.chalmers.group7.core.workspace;
 
-import static com.raylib.Colors.DARKGRAY;
-import static com.raylib.Colors.WHITE;
+import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
@@ -10,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import se.chalmers.group7.core.layers.Layer;
+import se.chalmers.group7.core.modes.TextureMode;
 import se.chalmers.group7.core.rendering.*;
 import se.chalmers.group7.core.tools.ToolOverlaySource;
 
@@ -109,7 +109,7 @@ public class WorkspaceRenderer {
         workspace.getCamera(),
         getEntries(workspace.getLayers(), source.getLayerPreviews().orElseGet(Map::of)));
 
-    BeginTextureMode(compositeTexture);
+    TextureMode.begin(compositeTexture);
     ClearBackground(DARKGRAY);
 
     transparencyPatternRenderer.render(
@@ -125,6 +125,6 @@ public class WorkspaceRenderer {
 
     source.renderOverlay(workspace.getCamera(), width, height);
 
-    EndTextureMode();
+    TextureMode.end();
   }
 }

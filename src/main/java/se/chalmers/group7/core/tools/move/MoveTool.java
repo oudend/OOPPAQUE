@@ -5,6 +5,7 @@ import static com.raylib.Raylib.*;
 import com.raylib.Raylib;
 import java.util.*;
 import se.chalmers.group7.core.alignment.AlignmentGuideRenderer;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.layers.LayerTransform;
@@ -16,7 +17,6 @@ import se.chalmers.group7.core.rendering.overlays.CompositeScreenOverlay;
 import se.chalmers.group7.core.rendering.overlays.LayerGuideRenderer;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
 import se.chalmers.group7.core.tools.Tool;
-import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.workspace.Workspace;
 
 /** tool for transforming layers. */

@@ -66,6 +66,12 @@ public class Camera {
     this.y = y;
   }
 
+  public void reset() {
+    this.x = 0;
+    this.y = 0;
+    this.zoom = 1;
+  }
+
   public void zoomAt(float screenX, float screenY, float newZoom) {
     // World position underneath the chosen screen point before zooming.
     float worldX = x + screenX / zoom;

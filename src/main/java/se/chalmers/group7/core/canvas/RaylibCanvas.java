@@ -4,6 +4,10 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 import static se.chalmers.group7.core.canvas.utils.RaylibBlendModes.applyBlendMode;
 
+import org.bytedeco.javacpp.BytePointer;
+import se.chalmers.group7.core.modes.BlendMode;
+import se.chalmers.group7.core.modes.TextureMode;
+
 /** canvas. */
 public class RaylibCanvas implements Canvas {
   RenderTexture renderTexture;
@@ -70,9 +74,9 @@ public class RaylibCanvas implements Canvas {
 
   @Override
   public void clear() {
-    BeginTextureMode(renderTexture);
+    TextureMode.begin(renderTexture);
     ClearBackground(BLANK);
-    EndTextureMode();
+    TextureMode.end();
   }
 
   @Override
@@ -87,11 +91,11 @@ public class RaylibCanvas implements Canvas {
 
   @Override
   public void drawCircle(int x, int y, float radius, Color color, BlendingMode blendingMode) {
-    BeginTextureMode(renderTexture);
+    TextureMode.begin(renderTexture);
     applyBlendMode(blendingMode);
     DrawCircleV(new Vector2().x(x).y(y), radius, color);
-    EndBlendMode();
-    EndTextureMode();
+    BlendMode.end();
+    TextureMode.end();
   }
 
   @Override
@@ -103,17 +107,17 @@ public class RaylibCanvas implements Canvas {
       float diameter,
       Color color,
       BlendingMode blendingMode) {
-    BeginTextureMode(renderTexture);
+    TextureMode.begin(renderTexture);
     applyBlendMode(blendingMode);
     DrawLineEx(new Vector2().x(startX).y(startY), new Vector2().x(endX).y(endY), diameter, color);
-    EndBlendMode();
-    EndTextureMode();
+    BlendMode.end();
+    TextureMode.end();
   }
 
   @Override
   public void drawTexture(
       Texture texture, float x, float y, float width, float height, BlendingMode blendingMode) {
-    BeginTextureMode(renderTexture);
+    TextureMode.begin(renderTexture);
     applyBlendMode(blendingMode);
     DrawTexturePro(
         texture,
@@ -122,7 +126,21 @@ public class RaylibCanvas implements Canvas {
         new Vector2().x(0).y(0),
         0,
         WHITE);
-    EndBlendMode();
-    EndTextureMode();
+    BlendMode.end();
+    TextureMode.end();
+  }
+
+  @Override
+  public byte[] readPixels() {
+    Image img = LoadImageFromTexture(renderTexture.texture());
+    if (img.data() == null || img.data().isNull()) {
+      throw new IllegalStateException(
+          "LoadImageFromTexture failed for texture id=" + renderTexture.texture().id());
+    }
+    byte[] pixels =
+        new byte[renderTexture.texture().width() * renderTexture.texture().height() * 4];
+    new BytePointer(img.data()).get(pixels);
+    UnloadImage(img);
+    return pixels;
   }
 }

@@ -1,0 +1,69 @@
+package se.chalmers.group7.core.input;
+
+import static com.raylib.Raylib.*;
+
+import java.util.HashSet;
+import java.util.Set;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlockInput;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
+import se.chalmers.group7.core.registries.input.InputHandlingRegistry;
+
+public class InputManager {
+  Set<Integer> oldKeyCodes = new HashSet<>();
+
+  InputHandlingRegistry registry;
+
+  public InputManager() {
+    registry = new InputHandlingRegistry("INPUT");
+    registerDefaultHandlers();
+  }
+
+  public void evaluateInput(LayoutBlock root) {
+    Input input = getInput();
+    registry.executeR(root, input);
+  }
+
+  private Input getInput() {
+    Set<Integer> keyCodes = new HashSet<>();
+
+    int key = GetKeyPressed();
+    while (key != 0) {
+      keyCodes.add(key);
+      key = GetKeyPressed();
+    }
+    for (int k : oldKeyCodes) {
+      if (IsKeyDown(k)) keyCodes.add(k);
+    }
+    oldKeyCodes = keyCodes;
+
+    Vector2 mouseDelta = GetMouseDelta();
+
+    return new Input(
+        GetMouseX(),
+        GetMouseY(),
+        GetMouseX(),
+        GetMouseY(),
+        keyCodes,
+        mouseDelta.x(),
+        mouseDelta.y(),
+        new mouseButton(
+            IsMouseButtonPressed(MOUSE_BUTTON_LEFT),
+            IsMouseButtonDown(MOUSE_BUTTON_LEFT),
+            IsMouseButtonReleased(MOUSE_BUTTON_LEFT)),
+        new mouseButton(
+            IsMouseButtonPressed(MOUSE_BUTTON_RIGHT),
+            IsMouseButtonDown(MOUSE_BUTTON_RIGHT),
+            IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)),
+        new mouseButton(
+            IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE),
+            IsMouseButtonDown(MOUSE_BUTTON_MIDDLE),
+            IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE)));
+  }
+
+  private void registerDefaultHandlers() {
+    registry.register(LayoutBlock.class, new LayoutBlockInput<>());
+    registry.register(BoxBlock.class, new BoxBlockInput());
+  }
+}

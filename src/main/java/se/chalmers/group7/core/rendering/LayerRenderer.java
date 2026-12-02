@@ -10,6 +10,8 @@ import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerSettings;
+import se.chalmers.group7.core.modes.BlendMode;
+import se.chalmers.group7.core.modes.TextureMode;
 
 /**
  * renderer class for layers
@@ -78,7 +80,7 @@ public class LayerRenderer {
 
     ensureIntermediateTexture(width, height);
 
-    Raylib.BeginTextureMode(intermediateTexture);
+    TextureMode.begin(intermediateTexture);
 
     Raylib.ClearBackground(BLANK);
 
@@ -93,7 +95,7 @@ public class LayerRenderer {
 
     Raylib.DrawTexturePro(layerCanvas.getTexture(), source, destination, origin, 0, WHITE);
 
-    Raylib.EndBlendMode();
+    BlendMode.end();
 
     // Draw preview on top of original layer.
     if (previewTexture != null) {
@@ -108,10 +110,10 @@ public class LayerRenderer {
 
       Raylib.DrawTexturePro(previewTexture, source, destination, origin, 0, WHITE);
 
-      Raylib.EndBlendMode();
+      BlendMode.end();
     }
 
-    Raylib.EndTextureMode();
+    TextureMode.end();
 
     return intermediateTexture.texture();
   }
@@ -160,7 +162,7 @@ public class LayerRenderer {
 
     Raylib.DrawTexturePro(compositeTexture, source, destination, origin, layer.getRotation(), tint);
 
-    Raylib.EndBlendMode();
+    BlendMode.end();
   }
 
   /**
@@ -174,9 +176,9 @@ public class LayerRenderer {
   private void renderLayer(Layer layer, Camera camera) {
     Raylib.Texture compositeTexture = layer.getCanvas().getTexture();
 
-    BeginTextureMode(renderTexture);
+    TextureMode.begin(renderTexture);
     renderLayerComposite(layer, compositeTexture, camera);
-    EndTextureMode();
+    TextureMode.end();
   }
 
   /**
@@ -196,9 +198,9 @@ public class LayerRenderer {
     Raylib.Texture compositeTexture =
         createLayerComposite(layer, previewTexture, previewBlendingMode);
 
-    BeginTextureMode(renderTexture);
+    TextureMode.begin(renderTexture);
     renderLayerComposite(layer, compositeTexture, camera);
-    EndTextureMode();
+    TextureMode.end();
   }
 
   /**
@@ -208,9 +210,9 @@ public class LayerRenderer {
    * @see LayerEntry
    */
   public void render(Camera camera, List<LayerEntry> entries) {
-    BeginTextureMode(renderTexture);
+    TextureMode.begin(renderTexture);
     ClearBackground(BLANK);
-    EndTextureMode();
+    TextureMode.end();
 
     for (LayerEntry entry : entries) {
       Layer layer = entry.layer();

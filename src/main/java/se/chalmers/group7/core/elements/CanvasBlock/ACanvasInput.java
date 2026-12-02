@@ -3,18 +3,20 @@ package se.chalmers.group7.core.elements.CanvasBlock;
 import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
+import com.raylib.Raylib.Texture;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 import se.chalmers.group7.core.elements.CanvasBlock.utils.WorkspaceFile;
+import se.chalmers.group7.core.input.Action;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.OpacityAdjustable;
 import se.chalmers.group7.core.tools.Resizable;
 import se.chalmers.group7.core.tools.Tool;
-import se.chalmers.group7.core.ui.controller.Input;
-import se.chalmers.group7.core.ui.model.Action;
+import se.chalmers.group7.core.workspace.ToolID;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 
@@ -27,13 +29,17 @@ import se.chalmers.group7.core.workspace.WorkspaceData;
 public class ACanvasInput implements Action {
   private final CanvasBlock canvas;
 
+  // for using pan tool by holding space
+  private boolean isSpaceDown = false;
+  private String toolBeforePan = "brush"; // default is brush
+  private String selectedTool = "brush";
+
   /**
    * @param canvas the accompanying canvas whose actions this class is attached to.
-   * @param workspace the workspace model to modify.
    * @see CanvasBlock
    * @see Workspace
    */
-  public ACanvasInput(CanvasBlock canvas, Workspace workspace) {
+  public ACanvasInput(CanvasBlock canvas) {
     this.canvas = canvas;
   }
 
@@ -126,8 +132,7 @@ public class ACanvasInput implements Action {
         Math.clamp( // multiplied by camera.getZoom() so the zoom appears linear visually.
             camera.getZoom() + delta * 0.1f * camera.getZoom(), minZoom, maxZoom));
 
-    canvas
-        .render(); // right now this is the only way to update the screen, it is not happening on an
+    // right now this is the only way to update the screen, it is not happening on an
     // interval.
     // but rather every time the input changes, it works for now at least.
 
@@ -141,52 +146,63 @@ public class ACanvasInput implements Action {
   public void executeAction(Input input) {
     Workspace workspace = canvas.getWorkspace();
 
-    if (input.keyCodes().contains(KEY_A)) {
-      workspace.selectTool("brush");
-    } else if (IsKeyPressed(KEY_W)) {
-      workspace.selectTool("eraser");
-    } else if (IsKeyPressed(KEY_M)) {
-      workspace.selectTool("pan");
-    } else if (IsKeyPressed(KEY_V)) {
-      workspace.selectTool("move");
-    } else if (input.keyCodes().contains(KEY_S)) {
-      saveFile();
-    } else if (input.keyCodes().contains(KEY_U)) {
-      addImage();
-    } else if (IsKeyPressed(KEY_O)) {
-      try {
-        WorkspaceFile.saveWorkspace(workspace.getData());
-      } catch (IOException e) {
-        e.printStackTrace();
-      }
-    } else if (IsKeyPressed(KEY_L)) {
-      try {
-        WorkspaceData data = WorkspaceFile.loadWorkspace();
+    panWithSpace();
 
-        // probably this should be handled by some object that is above both canvas and ACanvasInput
-        // for instance App but App is very WIP anyways.
-        canvas.setWorkspaceData(data);
-      } catch (IOException e) {
-        e.printStackTrace();
-        //        throw new RuntimeException(e);
+    if (!isSpaceDown) {
+      if (IsKeyPressed(KEY_B)) {
+        workspace.selectTool(ToolID.BRUSH);
+      } else if (IsKeyPressed(KEY_E)) {
+        workspace.selectTool(ToolID.ERASER);
+      } else if (IsKeyPressed(KEY_H)) {
+        workspace.selectTool(ToolID.PAN);
+      } else if (IsKeyPressed(KEY_G)) {
+        workspace.selectTool(ToolID.PAINT_BUCKET);
+      } else if (IsKeyPressed(KEY_V)) {
+        workspace.selectTool(ToolID.MOVE);
+      } else if (IsKeyPressed(KEY_R)) {
+        canvas.resetView();
+      } else if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_S)) {
+        saveFile();
+      } else if (IsKeyPressed(KEY_U)) {
+        addImage();
+      } else if (IsKeyPressed(KEY_O)) {
+        try {
+          WorkspaceFile.saveWorkspace(workspace.getData());
+        } catch (IOException e) {
+          e.printStackTrace();
+        }
+      } else if (IsKeyPressed(KEY_L)) {
+        try {
+          WorkspaceData data = WorkspaceFile.loadWorkspace();
+
+          // probably this should be handled by some object that is above both canvas and
+          // ACanvasInput
+          // for instance App but App is very WIP anyways.
+          canvas.setWorkspaceData(data);
+        } catch (IOException e) {
+          e.printStackTrace();
+          //        throw new RuntimeException(e);
+        }
       }
     }
 
     Tool activeTool = workspace.getActiveTool();
 
+    float modifier = GetFrameTime();
+
     if (activeTool instanceof Resizable adjustable) {
-      if (IsKeyDown(KEY_UP)) {
-        adjustable.increaseSize(5f);
-      } else if (IsKeyDown(KEY_DOWN)) {
-        adjustable.decreaseSize(5f);
+      if (IsKeyDown(KEY_W)) {
+        adjustable.increaseSize(40f * modifier);
+      } else if (IsKeyDown(KEY_S)) {
+        adjustable.decreaseSize(40f * modifier);
       }
     }
 
     if (activeTool instanceof OpacityAdjustable adjustable) {
-      if (IsKeyDown(KEY_RIGHT)) {
-        adjustable.increaseOpacity(0.05f);
-      } else if (IsKeyDown(KEY_LEFT)) {
-        adjustable.decreaseOpacity(0.05f);
+      if (IsKeyDown(KEY_D)) {
+        adjustable.increaseOpacity(0.75f * modifier);
+      } else if (IsKeyDown(KEY_A)) {
+        adjustable.decreaseOpacity(0.75f * modifier);
       }
     }
 
@@ -201,5 +217,23 @@ public class ACanvasInput implements Action {
     }
 
     modifyZoom(GetMouseWheelMoveV().y() + GetMouseWheelMoveV().x());
+  }
+
+  private void selectTool(String name) {
+    selectedTool = name;
+    canvas.getWorkspace().selectTool(name);
+  }
+
+  private void panWithSpace() {
+    if (!isSpaceDown && IsKeyPressed(KEY_SPACE)) {
+      isSpaceDown = true;
+      toolBeforePan = selectedTool;
+      canvas.getWorkspace().selectTool("pan");
+    }
+
+    if (isSpaceDown && IsKeyReleased(KEY_SPACE)) {
+      isSpaceDown = false;
+      canvas.getWorkspace().selectTool(toolBeforePan);
+    }
   }
 }

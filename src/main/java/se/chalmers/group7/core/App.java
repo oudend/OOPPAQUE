@@ -64,11 +64,9 @@ public class App {
         new BoxBlock(new BoxProperties().setDirection(Direction.row), width, height - 59);
     BoxBlock canvasBox =
         new BoxBlock(
-            new BoxProperties().setBorderSize(5).setBorderColor(GRAY).setMarginY(15).setMarginX(15),
-            width - 59,
-            height - 59);
+            new BoxProperties().setBorderSize(5).setBorderColor(GRAY), width - 59, height - 70);
 
-    CanvasBlock canvas = new CanvasBlock(width - (59 + 40), height - 99, workspace);
+    CanvasBlock canvas = new CanvasBlock(width, height, workspace);
     canvas.addAction(new ACanvasInput(canvas));
     canvasBox.addChild(canvas);
 
@@ -112,7 +110,7 @@ public class App {
             new BoxProperties()
                 .setColor(LIGHTGRAY)
                 .setBorderColor(BLACK)
-                .setPaddingY(12)
+                .setPaddingY(5)
                 .setPaddingX(12),
             width,
             70);

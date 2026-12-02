@@ -31,6 +31,8 @@ public class BoxBlockRenderer implements RenderStrategy<BoxBlock> {
     topLeftY += border + block.getProperties().getPaddingY();
     height -= 2 * (border + block.getProperties().getPaddingY());
 
+    ScissorMode.begin(topLeftX, topLeftY, width, height);
+
     int position = (block.getProperties().getDirection() == Direction.row) ? topLeftX : topLeftY;
     for (LayoutBlock c : block.getChildren()) {
       int size =
@@ -45,5 +47,7 @@ public class BoxBlockRenderer implements RenderStrategy<BoxBlock> {
 
       position += size;
     }
+
+    ScissorMode.end();
   }
 }

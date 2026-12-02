@@ -25,4 +25,14 @@ public abstract class Mode3D {
   public static void end() {
     modeStack.end();
   }
+
+  /** Use to re-enable the Mode3D after calling disable. */
+  public static void enable() {
+    modeStack.enable();
+  }
+
+  /** Use to temporarily disable the Mode3D. */
+  public static void disable() {
+    modeStack.disable();
+  }
 }

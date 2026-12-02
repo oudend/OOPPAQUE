@@ -25,4 +25,14 @@ public abstract class BlendMode {
   public static void end() {
     modeStack.end();
   }
+
+  /** Use to re-enable the BlendMode after calling disable. */
+  public static void enable() {
+    modeStack.enable();
+  }
+
+  /** Use to temporarily disable the BlendMode. */
+  public static void disable() {
+    modeStack.disable();
+  }
 }

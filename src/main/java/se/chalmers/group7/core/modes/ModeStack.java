@@ -48,6 +48,17 @@ final class ModeStack<T> {
     begin.accept(stack.peek());
   }
 
+  /** Use to re-enable the mode after calling disable. */
+  public void enable() {
+    if (stack.isEmpty()) return;
+    begin.accept(stack.peek());
+  }
+
+  /** Use to temporarily disable the mode. */
+  public void disable() {
+    end.run();
+  }
+
   /**
    * See the context of the topmost item in the stack.
    *

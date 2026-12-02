@@ -126,7 +126,7 @@ public class LayerRenderer {
 
     Raylib.DrawTexturePro(compositeTexture, source, destination, origin, layer.getRotation(), tint);
 
-    Raylib.EndBlendMode();
+    BlendMode.end();
   }
 
   private void renderLayer(Layer layer, Camera camera) {

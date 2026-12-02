@@ -27,4 +27,14 @@ public abstract class TextureMode {
   public static void end() {
     modeStack.end();
   }
+
+  /** Use to re-enable the TextureMode after calling disable. */
+  public static void enable() {
+    modeStack.enable();
+  }
+
+  /** Use to temporarily disable the TextureMode. */
+  public static void disable() {
+    modeStack.disable();
+  }
 }

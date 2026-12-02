@@ -1,7 +1,6 @@
 package se.chalmers.group7.core.workspace;
 
-import static com.raylib.Colors.DARKGRAY;
-import static com.raylib.Colors.WHITE;
+import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;

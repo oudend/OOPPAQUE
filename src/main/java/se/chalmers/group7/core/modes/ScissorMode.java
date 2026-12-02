@@ -65,4 +65,14 @@ public abstract class ScissorMode {
   private static void beginWrapper(ScissorModeContext context) {
     BeginScissorMode(context.x(), context.y(), context.width(), context.height());
   }
+
+  /** Use to re-enable the ScissorMode after calling disable. */
+  public static void enable() {
+    modeStack.enable();
+  }
+
+  /** Use to temporarily disable the ScissorMode. */
+  public static void disable() {
+    modeStack.disable();
+  }
 }

@@ -27,4 +27,14 @@ public abstract class ShaderMode {
   public static void end() {
     modeStack.end();
   }
+
+  /** Use to re-enable the ShaderMode after calling disable. */
+  public static void enable() {
+    modeStack.enable();
+  }
+
+  /** Use to temporarily disable the ShaderMode. */
+  public static void disable() {
+    modeStack.disable();
+  }
 }

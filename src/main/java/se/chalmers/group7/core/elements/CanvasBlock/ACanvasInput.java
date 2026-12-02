@@ -125,8 +125,7 @@ public class ACanvasInput implements Action {
         Math.clamp( // multiplied by camera.getZoom() so the zoom appears linear visually.
             camera.getZoom() + delta * 0.1f * camera.getZoom(), minZoom, maxZoom));
 
-    canvas
-        .render(); // right now this is the only way to update the screen, it is not happening on an
+    // right now this is the only way to update the screen, it is not happening on an
     // interval.
     // but rather every time the input changes, it works for now at least.
 

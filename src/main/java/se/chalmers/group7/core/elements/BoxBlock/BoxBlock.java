@@ -49,6 +49,15 @@ public class BoxBlock extends LayoutBlock {
     return positions;
   }
 
+  @Override
+  public void poll() {
+    super.poll();
+
+    for (LayoutBlock child : children) {
+      child.poll();
+    }
+  }
+
   public void addChild(LayoutBlock child) {
     children.add(child);
   }

@@ -118,6 +118,8 @@ public class App {
     while (!WindowShouldClose()) {
       inputManager.evaluateInput(root);
 
+      root.poll();
+
       if (debug) {
         layoutComposer.drawWithFPS();
       } else {

@@ -3,8 +3,9 @@ package se.chalmers.group7.core.elements.LayoutBlock;
 import java.util.ArrayList;
 import java.util.List;
 import se.chalmers.group7.core.input.Action;
+import se.chalmers.group7.core.observer.Observer;
 
-public abstract class LayoutBlock {
+public abstract class LayoutBlock extends Observer {
   protected int width;
   protected int height;
 

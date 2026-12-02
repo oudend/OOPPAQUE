@@ -34,7 +34,7 @@ public class StrokePreviewOverlay implements ScreenOverlay {
     Color color = WHITE;
 
     if (tool instanceof Resizable adjustable) {
-      radius = adjustable.getSize().getValue() * 0.5f;
+      radius = adjustable.getSize().getValue() * camera.getZoom();
     }
 
     if (tool instanceof OpacityAdjustable adjustable) {

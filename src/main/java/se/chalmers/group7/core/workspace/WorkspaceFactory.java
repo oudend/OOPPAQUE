@@ -21,12 +21,12 @@ public class WorkspaceFactory {
     ToolManager tools = ws.getToolManager();
 
     // temporarily the tools depend globally on the camera
-    tools.addTool(new Brush(ops, layers, cam, BLACK), "brush");
-    tools.addTool(new Eraser(ops, layers, cam), "eraser");
-    tools.addTool(new PanningTool(cam, ops), "pan");
-    tools.addTool(new MoveTool(ws, layers, ops), "move");
-    tools.addTool(new PaintBucket(ops, layers, camera, BLACK), "paint_bucket");
-    tools.setActive("brush");
+    tools.addTool(new Brush(ops, layers, cam, BLACK), ToolID.BRUSH);
+    tools.addTool(new Eraser(ops, layers, cam), ToolID.ERASER);
+    tools.addTool(new PanningTool(cam, ops), ToolID.PAN);
+    tools.addTool(new MoveTool(ws, layers, ops), ToolID.MOVE);
+    tools.addTool(new PaintBucket(ops, layers, camera, BLACK), ToolID.PAINT_BUCKET);
+    tools.setActive(ToolID.BRUSH);
 
     layers.addLayer(new PixelLayer(width, height));
     layers.setActiveLayer(0);

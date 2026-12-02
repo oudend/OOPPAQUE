@@ -1,0 +1,26 @@
+package se.chalmers.group7.core.elements.LayoutLayer;
+
+import static com.raylib.Colors.WHITE;
+import static com.raylib.Raylib.*;
+import static com.raylib.Raylib.Vector2Zero;
+
+import com.raylib.Raylib;
+import se.chalmers.group7.core.registries.rendering.RenderContext;
+import se.chalmers.group7.core.registries.rendering.RenderStrategy;
+
+public class LayerRenderer implements RenderStrategy<LayoutLayer> {
+  @Override
+  public void execute(LayoutLayer layer, RenderContext context) {
+    BeginTextureMode(layer.getCanvas());
+    context.executeFromRegistry(layer.getRoot(), context.getContext());
+    EndTextureMode();
+
+    Raylib.Rectangle rect =
+        new Raylib.Rectangle()
+            .x(layer.xPos)
+            .y(layer.yPos)
+            .width(layer.getWidth())
+            .height(-layer.getHeight());
+    DrawTextureRec(layer.getCanvas().texture(), rect, Vector2Zero(), WHITE);
+  }
+}

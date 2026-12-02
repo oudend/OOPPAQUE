@@ -3,15 +3,21 @@ package se.chalmers.group7.core;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import com.raylib.Raylib.Color;
-
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
+import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
+import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.AChangeColor;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
-import se.chalmers.group7.core.ui.controller.Input;
-import se.chalmers.group7.core.ui.controller.InputManager;
-import se.chalmers.group7.core.ui.model.*;
-import se.chalmers.group7.core.ui.view.LayoutComposer;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
+import se.chalmers.group7.core.input.Action;
+import se.chalmers.group7.core.input.Input;
+import se.chalmers.group7.core.input.InputManager;
+import se.chalmers.group7.core.rendering.Camera;
+import se.chalmers.group7.core.view.LayoutComposer;
+import se.chalmers.group7.core.workspace.Workspace;
+import se.chalmers.group7.core.workspace.WorkspaceFactory;
 
 public class App {
   private final boolean debug;
@@ -23,6 +29,8 @@ public class App {
   private LayoutComposer layoutComposer;
   private LayoutBlock root;
 
+  private final Workspace workspace;
+
   public App(int width, int height, boolean debug) {
     this.debug = debug;
 
@@ -30,6 +38,12 @@ public class App {
     this.height = height;
 
     InitWindow(this.width, this.height, "Demo");
+
+    int workspaceWidth = 1920; // width - 40;//1920;F
+    int workspaceHeight = 1080; // height-99;//
+
+    workspace = WorkspaceFactory.create(workspaceWidth, workspaceHeight, new Camera(0, 0, 0.5f));
+
     SetTargetFPS(60);
 
     initializeLayout();
@@ -48,8 +62,8 @@ public class App {
         width,
         height - 59);
 
-    CanvasBlock canvas = new CanvasBlock(width - 40, height - 99);
-    canvas.addAction(new ACanvasInput(canvas, debug));
+    CanvasBlock canvas = new CanvasBlock(width - 40, height - 99, workspace);
+    canvas.addAction(new ACanvasInput(canvas));
     canvasBox.addChild(canvas);
 
     BoxBlock colorPalette = new BoxBlock(
@@ -74,7 +88,7 @@ public class App {
           colorBlockSize + 2 * colorSpacing,
           colorBlockSize);
 
-      colorBlock.addAction(new AChangeColor(canvas, color));
+      colorBlock.addAction(new AChangeColor(workspace, color));
 
       colorPalette.addChild(colorBlock);
     }
@@ -120,8 +134,7 @@ public class App {
 
   public void run() {
     while (!WindowShouldClose()) {
-      Input input = inputManager.getInput();
-      root.evaluateInput(input);
+      inputManager.evaluateInput(root);
 
       if (debug) {
         layoutComposer.drawWithFPS();

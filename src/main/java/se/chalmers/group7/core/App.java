@@ -67,6 +67,41 @@ public class App {
     canvas.addAction(new ACanvasInput(canvas, workspace));
     canvasBox.addChild(canvas);
 
+    BoxBlock toolBar = buildToolBar();
+
+    BoxBlock colorPalette = buildColorPalette();
+
+    mainPanel.addChild(colorPalette);
+    mainPanel.addChild(canvasBox);
+
+    rootBox.addChild(toolBar);
+
+    rootBox.addChild(mainPanel);
+
+    root = rootBox;
+    if (debug) {
+      root.addAction(
+          new Action() {
+            @Override
+            public void executeAction(Input input) {
+              if (IsKeyDown(KEY_M)) {
+                rlCheckErrors();
+              }
+            }
+          });
+    }
+    LayoutLayer layer = new LayoutLayer(root, 0, 0, width, height);
+
+    layoutComposer = new LayoutComposer();
+    layoutComposer.addLayer(layer);
+  }
+
+  /**
+   * helper method for building toolbar (only for readability)
+   *
+   * @return the toolbar (along w/ tools)
+   */
+  private BoxBlock buildToolBar() {
     BoxBlock toolBar =
         new BoxBlock(
             new BoxProperties()
@@ -113,6 +148,15 @@ public class App {
     toolBar.addChild(brushButton);
     toolBar.addChild(eraserButton);
 
+    return toolBar;
+  }
+
+  /**
+   * helper method for building a color-palette
+   *
+   * @return The color palette (along w/ color-swatches)
+   */
+  private BoxBlock buildColorPalette() {
     int colorPalettePadding = 12;
     BoxBlock colorPalette =
         new BoxBlock(
@@ -145,30 +189,7 @@ public class App {
 
       colorPalette.addChild(colorBlock);
     }
-
-    mainPanel.addChild(colorPalette);
-    mainPanel.addChild(canvasBox);
-
-    rootBox.addChild(toolBar);
-
-    rootBox.addChild(mainPanel);
-
-    root = rootBox;
-    if (debug) {
-      root.addAction(
-          new Action() {
-            @Override
-            public void executeAction(Input input) {
-              if (IsKeyDown(KEY_M)) {
-                rlCheckErrors();
-              }
-            }
-          });
-    }
-    LayoutLayer layer = new LayoutLayer(root, 0, 0, width, height);
-
-    layoutComposer = new LayoutComposer();
-    layoutComposer.addLayer(layer);
+    return colorPalette;
   }
 
   public void run() {

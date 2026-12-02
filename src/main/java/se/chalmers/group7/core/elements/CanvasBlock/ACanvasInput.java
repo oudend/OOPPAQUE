@@ -16,6 +16,7 @@ import se.chalmers.group7.core.tools.Resizable;
 import se.chalmers.group7.core.tools.Tool;
 import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.ui.model.Action;
+import se.chalmers.group7.core.workspace.ToolID;
 import se.chalmers.group7.core.workspace.Workspace;
 
 /**
@@ -148,15 +149,15 @@ public class ACanvasInput implements Action {
   @Override
   public void executeAction(Input input) {
     if (IsKeyPressed(KEY_A)) {
-      workspace.selectTool("brush");
+      workspace.selectTool(ToolID.BRUSH);
     } else if (IsKeyPressed(KEY_W)) {
-      workspace.selectTool("eraser");
+      workspace.selectTool(ToolID.ERASER);
     } else if (IsKeyPressed(KEY_M)) {
-      workspace.selectTool("pan");
+      workspace.selectTool(ToolID.PAN);
     } else if (IsKeyPressed(KEY_V)) {
-      workspace.selectTool("move");
+      workspace.selectTool(ToolID.MOVE);
     } else if (IsKeyPressed(KEY_P)) {
-      workspace.selectTool("paint_bucket");
+      workspace.selectTool(ToolID.PAINT_BUCKET);
     } else if (IsKeyPressed(KEY_S)) {
       saveFile();
     } else if (IsKeyPressed(KEY_L)) {

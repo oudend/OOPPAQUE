@@ -7,7 +7,6 @@ import static com.raylib.Raylib.MOUSE_BUTTON_LEFT;
 
 import com.raylib.Raylib;
 import com.raylib.Raylib.Rectangle;
-import java.util.ArrayList;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.input.Input;
 

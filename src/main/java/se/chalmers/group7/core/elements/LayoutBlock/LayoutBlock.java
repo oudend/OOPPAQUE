@@ -1,7 +1,6 @@
 package se.chalmers.group7.core.elements.LayoutBlock;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import se.chalmers.group7.core.input.Action;
 

@@ -3,24 +3,20 @@ package se.chalmers.group7.core;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import com.raylib.Raylib.Color;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
-import se.chalmers.group7.core.elements.CanvasBlock.AChangeColor;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
+import se.chalmers.group7.core.elements.ColorPalette.ColorPalette;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
-import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
-import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
-import se.chalmers.group7.core.elements.ToolButton.AChangeTool;
+import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.input.InputManager;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.view.LayoutComposer;
-import se.chalmers.group7.core.workspace.ToolID;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
 
@@ -105,103 +101,7 @@ public class App {
    * @return the toolbar (along w/ tools)
    */
   private BoxBlock buildToolBar() {
-    BoxBlock toolBar =
-        new BoxBlock(
-            new BoxProperties()
-                .setColor(LIGHTGRAY)
-                .setBorderColor(BLACK)
-                .setPaddingY(5)
-                .setPaddingX(12),
-            width,
-            70);
-
-    BoxBlock brushButton =
-        new TextBoxBlock(
-            new TextBoxBlockProperties(
-                    new BoxProperties()
-                        .setColor(RAYWHITE)
-                        .setBorderColor(BLACK)
-                        .setBorderSize(2)
-                        .setPaddingY(10)
-                        .setPaddingX(10))
-                .setFontSize(25)
-                .setTextColor(ORANGE),
-            120,
-            60,
-            "Brush");
-
-    brushButton.addAction(new AChangeTool(workspace, ToolID.BRUSH));
-
-    BoxBlock eraserButton =
-        new TextBoxBlock(
-            new TextBoxBlockProperties(
-                    new BoxProperties()
-                        .setColor(RAYWHITE)
-                        .setBorderColor(BLACK)
-                        .setBorderSize(2)
-                        .setPaddingX(10)
-                        .setPaddingY(10))
-                .setFontSize(25)
-                .setTextColor(PINK),
-            120,
-            60,
-            "Eraser");
-    eraserButton.addAction(new AChangeTool(workspace, ToolID.ERASER));
-
-    BoxBlock paintBucketButton =
-        new TextBoxBlock(
-            new TextBoxBlockProperties(
-                    new BoxProperties()
-                        .setColor(RAYWHITE)
-                        .setBorderColor(BLACK)
-                        .setBorderSize(2)
-                        .setPaddingX(10)
-                        .setPaddingY(10))
-                .setFontSize(25)
-                .setTextColor(BLACK),
-            120,
-            60,
-            "Bucket");
-    paintBucketButton.addAction(new AChangeTool(workspace, ToolID.PAINT_BUCKET));
-
-    BoxBlock panButton =
-        new TextBoxBlock(
-            new TextBoxBlockProperties(
-                    new BoxProperties()
-                        .setColor(RAYWHITE)
-                        .setBorderColor(BLACK)
-                        .setBorderSize(2)
-                        .setPaddingX(10)
-                        .setPaddingY(10))
-                .setFontSize(25)
-                .setTextColor(BLACK),
-            120,
-            60,
-            "Pan");
-    panButton.addAction(new AChangeTool(workspace, ToolID.PAN));
-    BoxBlock moveButton =
-        new TextBoxBlock(
-            new TextBoxBlockProperties(
-                    new BoxProperties()
-                        .setColor(RAYWHITE)
-                        .setBorderColor(BLACK)
-                        .setBorderSize(2)
-                        .setPaddingX(10)
-                        .setPaddingY(10))
-                .setFontSize(25)
-                .setTextColor(BLACK),
-            120,
-            60,
-            "Move");
-    moveButton.addAction(new AChangeTool(workspace, ToolID.MOVE));
-
-    toolBar.addChild(brushButton);
-    toolBar.addChild(eraserButton);
-    toolBar.addChild(paintBucketButton);
-    toolBar.addChild(panButton);
-    toolBar.addChild(moveButton);
-
-    return toolBar;
+    return new ToolBar(workspace, width, 70);
   }
 
   /**
@@ -211,38 +111,7 @@ public class App {
    */
   private BoxBlock buildColorPalette() {
     int colorPalettePadding = 12;
-    BoxBlock colorPalette =
-        new BoxBlock(
-            new BoxProperties()
-                .setColor(LIGHTGRAY)
-                .setBorderColor(BLACK)
-                .setBorderSize(3)
-                .setPaddingY(colorPalettePadding)
-                .setDirection(Direction.column),
-            59,
-            height);
-
-    Color[] colors = OopaqueColor.allColors();
-
-    // trust the process
-    int colorBlockSize = (height - 59 - 12) / colors.length;
-    int colorSpacing = (width - (colorBlockSize * colors.length)) / (2 * (colors.length - 1));
-    for (Color color : colors) {
-      LayoutBlock colorBlock =
-          new BoxBlock(
-              new BoxProperties()
-                  .setColor(color)
-                  .setBorderColor(BLACK)
-                  .setBorderSize(5)
-                  .setMarginX(colorSpacing),
-              colorBlockSize + 2 * colorSpacing,
-              colorBlockSize);
-
-      colorBlock.addAction(new AChangeColor(workspace, color));
-
-      colorPalette.addChild(colorBlock);
-    }
-    return colorPalette;
+    return new ColorPalette(workspace, width, height, colorPalettePadding);
   }
 
   public void run() {

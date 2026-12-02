@@ -3,7 +3,6 @@ package se.chalmers.group7.core.elements.CanvasBlock;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import java.util.ArrayList;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.*;
@@ -17,7 +16,6 @@ public class CanvasBlock extends LayoutBlock {
   private Workspace workspace;
 
   public CanvasBlock(int width, int height, Workspace workspace) {
-    this.actions = new ArrayList<>();
     this.width = width;
     this.height = height;
 

@@ -10,13 +10,10 @@ public class BoxBlock extends LayoutBlock {
   BoxProperties properties;
 
   public BoxBlock(BoxProperties properties, int width, int height) {
-    super();
-
     children = new ArrayList<>();
     this.properties = properties;
     this.width = width;
     this.height = height;
-    this.actions = new ArrayList<>();
   }
 
   int getInputPos(Input input) {

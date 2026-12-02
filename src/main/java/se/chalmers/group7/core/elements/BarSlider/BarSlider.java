@@ -7,7 +7,6 @@ import static com.raylib.Raylib.MOUSE_BUTTON_LEFT;
 
 import com.raylib.Raylib;
 import com.raylib.Raylib.Rectangle;
-import java.util.ArrayList;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.input.Input;
 
@@ -39,7 +38,6 @@ public class BarSlider extends LayoutBlock {
     sliderButton = new Rectangle().width(25).height(height);
     this.divide = (float) (width - (int) sliderButton.width()) / (max - min);
     addPosX = (int) ((value - min) * divide);
-    this.actions = new ArrayList<>();
   }
 
   public BarSlider setSliderColor(Raylib.Color sliderColor) {

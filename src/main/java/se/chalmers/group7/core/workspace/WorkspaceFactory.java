@@ -8,6 +8,8 @@ import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.*;
 import se.chalmers.group7.core.tools.move.MoveTool;
+import se.chalmers.group7.core.tools.stroke.Brush;
+import se.chalmers.group7.core.tools.stroke.Eraser;
 
 /** factory responsible for constructing workspaces with accompanying tools. */
 // can access all the package private methods to construct tools

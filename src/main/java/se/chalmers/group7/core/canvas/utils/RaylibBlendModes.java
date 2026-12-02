@@ -31,6 +31,10 @@ public class RaylibBlendModes {
             RL_FUNC_ADD, RL_FUNC_REVERSE_SUBTRACT);
         BlendMode.begin(BLEND_CUSTOM_SEPARATE);
         break;
+      case INVERT:
+        rlSetBlendFactors(RL_ONE, RL_ONE, RL_FUNC_REVERSE_SUBTRACT);
+        BeginBlendMode(BLEND_CUSTOM);
+        break;
     }
   }
 }

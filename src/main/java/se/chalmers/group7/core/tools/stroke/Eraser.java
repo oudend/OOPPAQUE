@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.tools;
+package se.chalmers.group7.core.tools.stroke;
 
 import static com.raylib.Colors.WHITE;
 

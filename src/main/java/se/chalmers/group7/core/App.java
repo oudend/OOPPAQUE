@@ -8,6 +8,8 @@ import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.AChangeColor;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
+import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
+import se.chalmers.group7.core.elements.ToolButton.AChangeTool;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.ui.controller.InputManager;
@@ -66,18 +68,31 @@ public class App {
 
     BoxBlock toolBar =
         new BoxBlock(
-            new BoxProperties().setColor(LIGHTGRAY).setBorderColor(BLACK).setPaddingY(12),
+            new BoxProperties()
+                .setColor(LIGHTGRAY)
+                .setBorderColor(BLACK)
+                .setPaddingY(12)
+                .setPaddingX(12),
             width,
-            80);
+            60);
 
-    // very serious text for POC
-    toolBar.addChild(
+    BoxBlock brushButton =
         new TextBoxBlock(
-            new BoxProperties().setColor(RAYWHITE).setBorderColor(BLACK).setPaddingY(10),
-            80,
-            80,
-            "Hehehaw"));
+            new TextBoxBlockProperties(
+                    new BoxProperties()
+                        .setColor(RAYWHITE)
+                        .setBorderColor(BLACK)
+                        .setPaddingY(10)
+                        .setPaddingX(10))
+                .setFontSize(30)
+                .setTextColor(ORANGE),
+            100,
+            60,
+            "Brush");
 
+    brushButton.addAction(new AChangeTool(workspace, "brush"));
+
+    toolBar.addChild(brushButton);
     int colorPalettePadding = 12;
     BoxBlock colorPalette =
         new BoxBlock(

@@ -18,13 +18,13 @@ public class CanvasDrawOperation extends Operation {
     this.canvas = canvas;
     this.blendingMode = blendingMode;
 
-    byte[] before = readPixels(this.canvas.getTexture());
+    byte[] before = canvas.readPixels();
 
     Canvas canvasClone = this.canvas.clone();
 
     canvasClone.drawTexture(texture, 0, 0, canvas.getWidth(), canvas.getHeight(), blendingMode);
 
-    byte[] after = readPixels(canvasClone.getTexture());
+    byte[] after = canvasClone.readPixels();
 
     this.diff = computeDiff(before, after);
 
@@ -37,13 +37,13 @@ public class CanvasDrawOperation extends Operation {
   public void redo() {
     super.redo();
 
-    applyDiff(canvas.getTexture(), diff);
+    applyDiff(canvas, diff);
   }
 
   @Override
   public void undo() {
     super.undo();
 
-    applyDiff(canvas.getTexture(), diff);
+    applyDiff(canvas, diff);
   }
 }

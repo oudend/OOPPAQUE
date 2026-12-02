@@ -5,10 +5,12 @@ import static com.raylib.Raylib.GetFrameTime;
 
 import com.raylib.Raylib;
 import com.raylib.Raylib.Color;
+import java.util.Map;
 import java.util.Optional;
 import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.operations.CanvasDrawOperation;
@@ -18,7 +20,6 @@ import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.rendering.LayerPreview;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
 import se.chalmers.group7.core.tools.*;
-import se.chalmers.group7.core.ui.controller.Input;
 
 abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   private final OperationManager operationManager;
@@ -127,10 +128,13 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   }
 
   @Override
-  public Optional<LayerPreview> getLayerPreview() {
+  public Optional<Map<Layer, LayerPreview>> getLayerPreview() {
     if (strokeCanvas == null) return Optional.empty();
 
-    return Optional.of(new LayerPreview(strokeCanvas.getTexture(), getBlendingMode()));
+    return Optional.of(
+        Map.of(
+            layerManager.getActiveLayer(),
+            new LayerPreview(strokeCanvas.getTexture(), getBlendingMode())));
   }
 
   @Override

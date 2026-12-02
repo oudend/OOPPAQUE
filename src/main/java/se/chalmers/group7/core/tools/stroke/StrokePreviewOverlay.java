@@ -9,6 +9,7 @@ import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.utils.RaylibBlendModes;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
+import se.chalmers.group7.core.tools.ColorAdjustable;
 import se.chalmers.group7.core.tools.OpacityAdjustable;
 import se.chalmers.group7.core.tools.Resizable;
 import se.chalmers.group7.core.tools.Tool;
@@ -26,21 +27,27 @@ public class StrokePreviewOverlay implements ScreenOverlay {
   }
 
   @Override
-  public void render(Camera camera) {
+  public void render(Camera camera, int width, int height) {
     float radius = 1f;
     float opacity = 1f;
 
+    Color color = WHITE;
+
     if (tool instanceof Resizable adjustable) {
-      radius = adjustable.getSize().getValue();
+      radius = adjustable.getSize().getValue() * 0.5f;
     }
 
     if (tool instanceof OpacityAdjustable adjustable) {
       opacity = adjustable.getOpacity().getValue();
     }
 
+    if (tool instanceof ColorAdjustable adjustable) {
+      color = adjustable.GetColor().getValue();
+    }
+
     RaylibBlendModes.applyBlendMode(BlendingMode.NORMAL);
-    DrawCircleLinesEx(point, radius, 4f, ColorAlpha(BLACK, opacity));
-    DrawCircleLinesEx(point, radius, 2f, ColorAlpha(WHITE, opacity));
+    DrawCircleLinesEx(point, radius, 6f, ColorAlpha(BLACK, opacity));
+    DrawCircleLinesEx(point, radius, 3f, ColorAlpha(color, opacity));
     EndBlendMode();
   }
 }

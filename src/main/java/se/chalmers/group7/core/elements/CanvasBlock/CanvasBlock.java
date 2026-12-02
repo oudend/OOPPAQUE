@@ -24,12 +24,16 @@ public class CanvasBlock extends LayoutBlock {
     this.workspace = workspace;
     this.renderer = new WorkspaceRenderer(workspace, width, height);
 
+    resetView();
+  }
+
+  public void resetView() {
     // this feels a little cheaty but it's
     Camera camera = workspace.getCamera();
 
-    camera.setX((workspace.getWidth() - width * 2f) * 0.5f);
-
-    camera.setY((workspace.getHeight() - height * 2f) * 0.5f);
+    camera.reset();
+    camera.setX((workspace.getWidth() - width) * 0.5f);
+    camera.setY((workspace.getHeight() - height) * 0.5f);
 
     // computes the minimum zoom so make sure the entire workspace is in view, regardless of aspect
     // ratio.

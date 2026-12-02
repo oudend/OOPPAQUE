@@ -1,8 +1,8 @@
 package se.chalmers.group7.core.elements.CanvasBlock;
 
 import com.raylib.Raylib.Color;
+import se.chalmers.group7.core.input.MouseAction;
 import se.chalmers.group7.core.tools.ColorAdjustable;
-import se.chalmers.group7.core.ui.model.MouseAction;
 import se.chalmers.group7.core.workspace.Workspace;
 
 public class AChangeColor extends MouseAction {

@@ -27,6 +27,20 @@ public class LayerManager {
     return List.copyOf(layers);
   }
 
+  public static LayerManager fromLayerData(List<LayerData> data) {
+    LayerManager layerManager = new LayerManager();
+
+    for (LayerData layerData : data) {
+      layerManager.addLayer(PixelLayer.fromData(layerData));
+    }
+
+    return layerManager;
+  }
+
+  public List<LayerData> getLayerData() {
+    return getLayers().stream().map(Layer::getData).toList();
+  }
+
   public void swapLayers(int i, int j) {
     Collections.swap(layers, i, j);
   }

@@ -8,6 +8,7 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
 import se.chalmers.group7.core.elements.ToolButton.AChangeTool;
+import se.chalmers.group7.core.elements.ToolButton.AOnButtonInteraction;
 import se.chalmers.group7.core.elements.ToolButton.ToolButton;
 import se.chalmers.group7.core.tools.PaintBucket;
 import se.chalmers.group7.core.tools.PanningTool;
@@ -42,8 +43,9 @@ public class ToolBar extends BoxBlock {
     toolButtons.add(moveButton());
 
     for (ToolButton t : toolButtons) {
-      // add generic action here
       addChild(t);
+      // Action for updating UI after button was interracted with
+      t.addAction(new AOnButtonInteraction(t, onToolButtonClicked()));
     }
   }
 
@@ -99,9 +101,30 @@ public class ToolBar extends BoxBlock {
     return moveButton;
   }
 
-  public Consumer<BoxBlock> onToolButtonClicked(ToolButton target) {
-    return (BoxBlock t) -> {
-      // handle amazing button-resizing
+  /**
+   * onToolButtonClicked
+   *
+   * <p>Returns a lambda which is meant to be ran whenever a tool is changed using a button
+   *
+   * @return
+   */
+  public Consumer<BoxBlock> onToolButtonClicked() {
+    TextBoxBlockProperties defaultProps = newButtonProps();
+
+    int increasedBorderSize = 5;
+    int defaultBorderSize = defaultProps.getBase().getBorderSize();
+
+    return (BoxBlock target) -> {
+      for (ToolButton t : toolButtons) {
+        // if current tool matches class of clicked button
+        //  -> make border bigger
+        BoxProperties props = t.getProperties();
+        if (t.getAssociatedToolClass() == workspace.getActiveTool().getClass()) {
+          props.setBorderSize(increasedBorderSize);
+        } else {
+          props.setBorderSize(defaultBorderSize);
+        }
+      }
     };
   }
 }

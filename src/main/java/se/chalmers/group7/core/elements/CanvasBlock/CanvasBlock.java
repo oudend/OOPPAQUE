@@ -17,7 +17,6 @@ public class CanvasBlock extends LayoutBlock {
   private Workspace workspace;
 
   public CanvasBlock(int width, int height, Workspace workspace) {
-    this.actions = new ArrayList<>();
     this.width = width;
     this.height = height;
 

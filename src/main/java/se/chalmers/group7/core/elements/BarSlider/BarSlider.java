@@ -39,7 +39,6 @@ public class BarSlider extends LayoutBlock {
     sliderButton = new Rectangle().width(25).height(height);
     this.divide = (float) (width - (int) sliderButton.width()) / (max - min);
     addPosX = (int) ((value - min) * divide);
-    this.actions = new ArrayList<>();
   }
 
   public BarSlider setSliderColor(Raylib.Color sliderColor) {

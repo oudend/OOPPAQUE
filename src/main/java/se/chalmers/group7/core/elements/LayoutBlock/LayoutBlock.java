@@ -1,5 +1,6 @@
 package se.chalmers.group7.core.elements.LayoutBlock;
 
+import java.util.Collections;
 import java.util.List;
 import se.chalmers.group7.core.input.Action;
 
@@ -26,6 +27,7 @@ public abstract class LayoutBlock {
   }
 
   final List<Action> getActions() {
+    if (actions == null) return Collections.emptyList();
     return actions;
   }
 }

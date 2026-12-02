@@ -1,9 +1,7 @@
 package se.chalmers.group7.core.elements.BarSlider;
 
-import static com.raylib.Raylib.*;
-
-import se.chalmers.group7.core.ui.controller.Input;
-import se.chalmers.group7.core.ui.model.Action;
+import se.chalmers.group7.core.input.Action;
+import se.chalmers.group7.core.input.Input;
 
 public class ASliderInput implements Action {
   private final BarSlider slider;

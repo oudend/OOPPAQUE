@@ -1,10 +1,9 @@
 package se.chalmers.group7.core.elements.TextBlock;
 
-import static com.raylib.Raylib.DrawText;
 import static com.raylib.Raylib.MeasureText;
 
 import com.raylib.Raylib.Color;
-import se.chalmers.group7.core.ui.model.LayoutBlock;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 
 /** TextBlock */
 public class TextBlock extends LayoutBlock {
@@ -21,8 +20,8 @@ public class TextBlock extends LayoutBlock {
     this.height = fontSize;
   }
 
-  @Override
-  public void draw(int xPos, int yPos) {
-    DrawText(text, xPos, yPos, fontSize, drawColor);
-  }
+  //  @Override
+  //  public void draw(int xPos, int yPos) {
+  //    DrawText(text, xPos, yPos, fontSize, drawColor);
+  //  }
 }

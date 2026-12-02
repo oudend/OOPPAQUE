@@ -6,18 +6,19 @@ import com.raylib.Raylib;
 import com.raylib.Raylib.Texture;
 import java.awt.*;
 import java.io.File;
-import java.nio.file.Files;
-import org.bytedeco.javacpp.BytePointer;
+import java.io.IOException;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
+import se.chalmers.group7.core.elements.CanvasBlock.utils.WorkspaceFile;
+import se.chalmers.group7.core.input.Action;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.OpacityAdjustable;
 import se.chalmers.group7.core.tools.Resizable;
 import se.chalmers.group7.core.tools.Tool;
-import se.chalmers.group7.core.ui.controller.Input;
-import se.chalmers.group7.core.ui.model.Action;
 import se.chalmers.group7.core.workspace.ToolID;
 import se.chalmers.group7.core.workspace.Workspace;
+import se.chalmers.group7.core.workspace.WorkspaceData;
 
 /**
  * handles inputs for a canvas by modifying a workspace.
@@ -27,17 +28,14 @@ import se.chalmers.group7.core.workspace.Workspace;
  */
 public class ACanvasInput implements Action {
   private final CanvasBlock canvas;
-  private final Workspace workspace;
 
   /**
    * @param canvas the accompanying canvas whose actions this class is attached to.
-   * @param workspace the workspace model to modify.
    * @see CanvasBlock
    * @see Workspace
    */
-  public ACanvasInput(CanvasBlock canvas, Workspace workspace) {
+  public ACanvasInput(CanvasBlock canvas) {
     this.canvas = canvas;
-    this.workspace = workspace;
   }
 
   /**
@@ -90,19 +88,11 @@ public class ACanvasInput implements Action {
 
       File inputFile = new File(directory, filename);
 
-      String name = inputFile.getName();
-      String extension = name.substring(name.lastIndexOf('.'));
-
       System.out.println("Loading image: " + inputFile.getAbsolutePath());
 
-      try {
-        byte[] data = Files.readAllBytes(inputFile.toPath());
-        Raylib.Image image = LoadImageFromMemory(extension, new BytePointer(data), data.length);
+      Raylib.Image image = LoadImage(inputFile.getAbsolutePath());
 
-        workspace.addLayer(new PixelLayer(RaylibCanvas.fromImage(image)));
-      } catch (Exception e) {
-        System.out.println("Unable to read image: " + inputFile.getAbsolutePath());
-      }
+      canvas.getWorkspace().addLayer(new PixelLayer(RaylibCanvas.fromImage(image)));
     } else {
       System.out.println("Image selection cancelled.");
     }
@@ -115,6 +105,8 @@ public class ACanvasInput implements Action {
    * @param delta the negative/positive delta value to modify the zoom value of the camera by.
    */
   private void modifyZoom(float delta) {
+    Workspace workspace = canvas.getWorkspace();
+
     Camera camera = workspace.getCamera();
 
     // base zoom level required to contain entire workspace
@@ -135,8 +127,7 @@ public class ACanvasInput implements Action {
         Math.clamp( // multiplied by camera.getZoom() so the zoom appears linear visually.
             camera.getZoom() + delta * 0.1f * camera.getZoom(), minZoom, maxZoom));
 
-    canvas
-        .render(); // right now this is the only way to update the screen, it is not happening on an
+    // right now this is the only way to update the screen, it is not happening on an
     // interval.
     // but rather every time the input changes, it works for now at least.
 
@@ -148,6 +139,8 @@ public class ACanvasInput implements Action {
 
   @Override
   public void executeAction(Input input) {
+    Workspace workspace = canvas.getWorkspace();
+
     if (IsKeyPressed(KEY_A)) {
       workspace.selectTool(ToolID.BRUSH);
     } else if (IsKeyPressed(KEY_W)) {
@@ -160,8 +153,25 @@ public class ACanvasInput implements Action {
       workspace.selectTool(ToolID.PAINT_BUCKET);
     } else if (IsKeyPressed(KEY_S)) {
       saveFile();
-    } else if (IsKeyPressed(KEY_L)) {
+    } else if (IsKeyPressed(KEY_U)) {
       addImage();
+    } else if (IsKeyPressed(KEY_O)) {
+      try {
+        WorkspaceFile.saveWorkspace(workspace.getData());
+      } catch (IOException e) {
+        e.printStackTrace();
+      }
+    } else if (IsKeyPressed(KEY_L)) {
+      try {
+        WorkspaceData data = WorkspaceFile.loadWorkspace();
+
+        // probably this should be handled by some object that is above both canvas and ACanvasInput
+        // for instance App but App is very WIP anyways.
+        canvas.setWorkspaceData(data);
+      } catch (IOException e) {
+        e.printStackTrace();
+        //        throw new RuntimeException(e);
+      }
     }
 
     Tool activeTool = workspace.getActiveTool();

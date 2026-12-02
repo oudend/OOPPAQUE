@@ -1,6 +1,6 @@
 package se.chalmers.group7.core.elements.ToolButton;
 
-import se.chalmers.group7.core.ui.model.MouseAction;
+import se.chalmers.group7.core.input.MouseAction;
 import se.chalmers.group7.core.workspace.Workspace;
 
 public class AChangeTool extends MouseAction {

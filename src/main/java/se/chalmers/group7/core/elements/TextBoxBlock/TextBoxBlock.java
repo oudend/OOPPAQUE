@@ -1,8 +1,8 @@
 package se.chalmers.group7.core.elements.TextBoxBlock;
 
 import com.raylib.Raylib.Color;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.TextBlock.TextBlock;
-import se.chalmers.group7.core.ui.model.BoxBlock;
 
 public class TextBoxBlock extends BoxBlock {
 

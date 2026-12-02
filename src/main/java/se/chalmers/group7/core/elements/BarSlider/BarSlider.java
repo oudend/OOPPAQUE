@@ -2,27 +2,24 @@ package se.chalmers.group7.core.elements.BarSlider;
 
 import static com.raylib.Colors.BLACK;
 import static com.raylib.Colors.WHITE;
-import static com.raylib.Raylib.DrawRectangle;
-import static com.raylib.Raylib.DrawRectangleLinesEx;
-import static com.raylib.Raylib.DrawRectangleRec;
 import static com.raylib.Raylib.IsMouseButtonDown;
 import static com.raylib.Raylib.MOUSE_BUTTON_LEFT;
 
 import com.raylib.Raylib;
 import com.raylib.Raylib.Rectangle;
 import java.util.ArrayList;
-import se.chalmers.group7.core.ui.controller.Input;
-import se.chalmers.group7.core.ui.model.LayoutBlock;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.input.Input;
 
 public class BarSlider extends LayoutBlock {
   private int topLeftX = 0;
   private int topLeftY = 0;
-  private int addPosX = 0;
+  int addPosX = 0;
 
-  private Raylib.Color sliderColor = BLACK;
-  private Raylib.Color buttonColor = WHITE;
+  Raylib.Color sliderColor = BLACK;
+  Raylib.Color buttonColor = WHITE;
   private Raylib.Color sliderOutlineColor = WHITE;
-  private boolean sliderOutline = false;
+  boolean sliderOutline = false;
 
   private float min = 0;
   private float max = 1;
@@ -30,7 +27,7 @@ public class BarSlider extends LayoutBlock {
 
   private float divide;
 
-  private Rectangle sliderButton;
+  Rectangle sliderButton;
 
   public BarSlider(int width, int height, float min, float max, float value) {
     this.width = width;
@@ -63,21 +60,6 @@ public class BarSlider extends LayoutBlock {
   public BarSlider setSliderOutlineColor(Raylib.Color outlineColor) {
     this.sliderOutlineColor = outlineColor;
     return this;
-  }
-
-  public void draw(int xPos, int yPos) {
-
-    int width = this.width;
-    int height = this.height;
-    // addPosX = Math.clamp((int) xPos, topLeftX, topLeftX + width - (int)
-    // sliderButton.width());
-    int currPos = xPos + addPosX;
-
-    DrawRectangle(xPos, yPos, width, height, sliderColor);
-    DrawRectangleRec(sliderButton.x(currPos).y(yPos), buttonColor);
-    if (sliderOutline) {
-      DrawRectangleLinesEx(new Rectangle().x(xPos).y(yPos).width(width).height(height), 1, WHITE);
-    }
   }
 
   public float getValue() {

@@ -15,6 +15,7 @@ import se.chalmers.group7.core.ui.controller.Input;
 import se.chalmers.group7.core.ui.controller.InputManager;
 import se.chalmers.group7.core.ui.model.*;
 import se.chalmers.group7.core.ui.view.LayoutComposer;
+import se.chalmers.group7.core.workspace.ToolID;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
 
@@ -74,7 +75,7 @@ public class App {
                 .setPaddingY(12)
                 .setPaddingX(12),
             width,
-            60);
+            70);
 
     BoxBlock brushButton =
         new TextBoxBlock(
@@ -82,17 +83,36 @@ public class App {
                     new BoxProperties()
                         .setColor(RAYWHITE)
                         .setBorderColor(BLACK)
+                        .setBorderSize(2)
                         .setPaddingY(10)
                         .setPaddingX(10))
-                .setFontSize(30)
+                .setFontSize(25)
                 .setTextColor(ORANGE),
-            100,
+            120,
             60,
             "Brush");
 
-    brushButton.addAction(new AChangeTool(workspace, "brush"));
+    brushButton.addAction(new AChangeTool(workspace, ToolID.BRUSH));
+
+    BoxBlock eraserButton =
+        new TextBoxBlock(
+            new TextBoxBlockProperties(
+                    new BoxProperties()
+                        .setColor(RAYWHITE)
+                        .setBorderColor(BLACK)
+                        .setBorderSize(2)
+                        .setPaddingX(10)
+                        .setPaddingY(10))
+                .setFontSize(25)
+                .setTextColor(PINK),
+            120,
+            60,
+            "Eraser");
+    eraserButton.addAction(new AChangeTool(workspace, ToolID.ERASER));
 
     toolBar.addChild(brushButton);
+    toolBar.addChild(eraserButton);
+
     int colorPalettePadding = 12;
     BoxBlock colorPalette =
         new BoxBlock(

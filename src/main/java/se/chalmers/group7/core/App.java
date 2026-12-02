@@ -145,8 +145,58 @@ public class App {
             "Eraser");
     eraserButton.addAction(new AChangeTool(workspace, ToolID.ERASER));
 
+    BoxBlock paintBucketButton =
+        new TextBoxBlock(
+            new TextBoxBlockProperties(
+                    new BoxProperties()
+                        .setColor(RAYWHITE)
+                        .setBorderColor(BLACK)
+                        .setBorderSize(2)
+                        .setPaddingX(10)
+                        .setPaddingY(10))
+                .setFontSize(25)
+                .setTextColor(BLACK),
+            120,
+            60,
+            "Bucket");
+    paintBucketButton.addAction(new AChangeTool(workspace, ToolID.PAINT_BUCKET));
+
+    BoxBlock panButton =
+        new TextBoxBlock(
+            new TextBoxBlockProperties(
+                    new BoxProperties()
+                        .setColor(RAYWHITE)
+                        .setBorderColor(BLACK)
+                        .setBorderSize(2)
+                        .setPaddingX(10)
+                        .setPaddingY(10))
+                .setFontSize(25)
+                .setTextColor(BLACK),
+            120,
+            60,
+            "Pan");
+    panButton.addAction(new AChangeTool(workspace, ToolID.PAN));
+    BoxBlock moveButton =
+        new TextBoxBlock(
+            new TextBoxBlockProperties(
+                    new BoxProperties()
+                        .setColor(RAYWHITE)
+                        .setBorderColor(BLACK)
+                        .setBorderSize(2)
+                        .setPaddingX(10)
+                        .setPaddingY(10))
+                .setFontSize(25)
+                .setTextColor(BLACK),
+            120,
+            60,
+            "Move");
+    moveButton.addAction(new AChangeTool(workspace, ToolID.MOVE));
+
     toolBar.addChild(brushButton);
     toolBar.addChild(eraserButton);
+    toolBar.addChild(paintBucketButton);
+    toolBar.addChild(panButton);
+    toolBar.addChild(moveButton);
 
     return toolBar;
   }

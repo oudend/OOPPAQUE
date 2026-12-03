@@ -24,6 +24,10 @@ public class HelpPopup extends LayoutLayer {
             height / 2);
 
     String[] commandsStrings = {
+      "W - Increase drawing radius",
+      "S - Decrease drawing radius",
+      "D - Increase opacity",
+      "A - Decrease opacity",
       "B - Brush",
       "E - Eraser",
       "H - Pan",
@@ -42,6 +46,6 @@ public class HelpPopup extends LayoutLayer {
       TextBlock commandBlock = new TextBlock(command, 24, WHITE);
       popupBlock.addChild(commandBlock);
     }
-    super(popupBlock, -width / 4, height / 4, width, height);
+    super(popupBlock, width / 4, height / 4, width / 2, height / 2);
   }
 }

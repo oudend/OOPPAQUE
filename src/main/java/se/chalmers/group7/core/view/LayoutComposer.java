@@ -8,6 +8,8 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockRenderer;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasRenderer;
+import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
+import se.chalmers.group7.core.elements.ImageBlock.ImageBlockRenderer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayerRenderer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.TextBlock.TextBlock;
@@ -38,5 +40,6 @@ public class LayoutComposer {
     registry.register(CanvasBlock.class, new CanvasRenderer());
     registry.register(LayoutLayer.class, new LayerRenderer());
     registry.register(TextBlock.class, new TextBlockRenderer());
+    registry.register(ImageBlock.class, new ImageBlockRenderer());
   }
 }

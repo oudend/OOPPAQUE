@@ -83,7 +83,7 @@ public class BoxBlock extends LayoutBlock {
     return children.get(index);
   }
 
-  BoxProperties getProperties() {
+  public BoxProperties getProperties() {
     return properties;
   }
 

@@ -43,6 +43,10 @@ public class ToolManager implements ToolOverlaySource {
     return tools.get(active);
   }
 
+  public Iterable<Tool> getTools() {
+    return tools.values();
+  }
+
   public void onInput(Input input) {
     getActiveTool().onInput(input);
   }

@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.tools;
+package se.chalmers.group7.core.tools.stroke;
 
 import static com.raylib.Raylib.ColorAlpha;
 import static com.raylib.Raylib.GetFrameTime;
@@ -18,6 +18,8 @@ import se.chalmers.group7.core.operations.Operation;
 import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.rendering.LayerPreview;
+import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
+import se.chalmers.group7.core.tools.*;
 
 abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   private final OperationManager operationManager;
@@ -35,6 +37,8 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
 
   int previousX = 0;
   int previousY = 0;
+
+  StrokePreviewOverlay overlay = new StrokePreviewOverlay(this);
 
   StrokeTool(
       OperationManager operationManager,
@@ -98,6 +102,8 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   }
 
   public void onPointerMove(int x, int y) {
+    overlay.setMousePosition(new Raylib.Vector2().x(x).y(y));
+
     if (!pointerDown) return;
 
     Layer activeLayer = layerManager.getActiveLayer();
@@ -129,6 +135,11 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
         Map.of(
             layerManager.getActiveLayer(),
             new LayerPreview(strokeCanvas.getTexture(), getBlendingMode())));
+  }
+
+  @Override
+  public Optional<ScreenOverlay> getScreenOverlay() {
+    return Optional.of(overlay);
   }
 
   @Override

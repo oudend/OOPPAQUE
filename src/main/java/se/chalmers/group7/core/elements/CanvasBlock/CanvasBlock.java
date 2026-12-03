@@ -3,7 +3,6 @@ package se.chalmers.group7.core.elements.CanvasBlock;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import java.util.ArrayList;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.*;
@@ -17,19 +16,22 @@ public class CanvasBlock extends LayoutBlock {
   private Workspace workspace;
 
   public CanvasBlock(int width, int height, Workspace workspace) {
-    this.actions = new ArrayList<>();
     this.width = width;
     this.height = height;
 
     this.workspace = workspace;
     this.renderer = new WorkspaceRenderer(workspace, width, height);
 
+    resetView();
+  }
+
+  public void resetView() {
     // this feels a little cheaty but it's
     Camera camera = workspace.getCamera();
 
-    camera.setX((workspace.getWidth() - width * 2f) * 0.5f);
-
-    camera.setY((workspace.getHeight() - height * 2f) * 0.5f);
+    camera.reset();
+    camera.setX((workspace.getWidth() - width) * 0.5f);
+    camera.setY((workspace.getHeight() - height) * 0.5f);
 
     // computes the minimum zoom so make sure the entire workspace is in view, regardless of aspect
     // ratio.

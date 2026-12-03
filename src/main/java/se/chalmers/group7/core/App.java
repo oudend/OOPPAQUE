@@ -9,6 +9,8 @@ import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.ColorPalette.ColorPalette;
+import se.chalmers.group7.core.elements.HelpButton.HelpButton;
+import se.chalmers.group7.core.elements.HelpPopup.HelpPopup;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
@@ -26,6 +28,7 @@ public class App {
 
   private final LayoutManager layoutManager = new LayoutManager();
   private LayoutBlock root;
+  private LayoutLayer popupLayer;
 
   private final Workspace workspace;
 
@@ -58,10 +61,13 @@ public class App {
     BoxBlock canvasBox =
         new BoxBlock(
             new BoxProperties().setBorderSize(5).setBorderColor(GRAY), width - 59, height - 70);
+    BoxBlock topBar = new BoxBlock(new BoxProperties().setDirection(Direction.row), width, 70);
 
     CanvasBlock canvas = new CanvasBlock(width, height, workspace);
     canvas.addAction(new ACanvasInput(canvas));
     canvasBox.addChild(canvas);
+
+    popupLayer = buildHelpPopUp();
 
     BoxBlock toolBar = buildToolBar();
 
@@ -70,8 +76,10 @@ public class App {
     mainPanel.addChild(colorPalette);
     mainPanel.addChild(canvasBox);
 
-    rootBox.addChild(toolBar);
+    topBar.addChild(toolBar);
+    topBar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
 
+    rootBox.addChild(topBar);
     rootBox.addChild(mainPanel);
 
     root = rootBox;
@@ -89,6 +97,16 @@ public class App {
     LayoutLayer layer = new LayoutLayer(root, 0, 0, width, height);
 
     layoutManager.addLayer(layer);
+    // layoutManager.addLayer(popupLayer);
+  }
+
+  /**
+   * helper method for building the Help popup
+   *
+   * @return the modal (along w/ text)
+   */
+  private LayoutLayer buildHelpPopUp() {
+    return new HelpPopup(layoutManager, popupLayer, width, height);
   }
 
   /**
@@ -97,7 +115,7 @@ public class App {
    * @return the toolbar (along w/ tools)
    */
   private BoxBlock buildToolBar() {
-    return new ToolBar(workspace, width, 70);
+    return new ToolBar(workspace, width - 120, 70);
   }
 
   /**

@@ -1,9 +1,6 @@
 package se.chalmers.group7.core.elements.ToolBar;
 
 import static com.raylib.Colors.*;
-import static com.raylib.Colors.ORANGE;
-import static com.raylib.Colors.PINK;
-import static com.raylib.Colors.RAYWHITE;
 
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;

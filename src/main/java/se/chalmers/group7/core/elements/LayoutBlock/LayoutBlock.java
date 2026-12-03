@@ -5,10 +5,10 @@ import java.util.List;
 import se.chalmers.group7.core.input.Action;
 
 public abstract class LayoutBlock {
-  protected int width;
-  protected int height;
+  protected  int width;
+  protected  int height;
 
-  protected List<Action> actions = new ArrayList<>();
+  protected final List<Action> actions = new ArrayList<>();
 
   public void addAction(Action action) {
     actions.add(action);

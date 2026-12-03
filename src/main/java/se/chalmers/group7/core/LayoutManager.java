@@ -20,7 +20,7 @@ public class LayoutManager {
   }
 
   public void update() {
-    inputManager.evaluateInput(layers);
     layoutComposer.draw(layers);
+    inputManager.evaluateInput(layers);
   }
 }

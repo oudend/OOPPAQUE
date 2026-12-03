@@ -25,7 +25,7 @@ public class InputManager {
 
   public void evaluateInput(List<LayoutLayer> layers) {
     Input input = getInput();
-    for (LayoutLayer layer : layers) {
+    for (LayoutLayer layer : layers.reversed()) {
       if (input.xPos() < layer.getXpos()
           | input.xPos() > layer.getXpos() + layer.getWidth()
           | input.yPos() < layer.getYpos()

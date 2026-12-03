@@ -13,15 +13,10 @@ public class AToggleModalLayer extends MouseAction {
     this.layout = layout;
     this.modal = modal;
     this.active = false;
-    System.out.println("add method");
-    System.out.println(layout);
-    System.out.println(modal);
   }
 
   @Override
   public void onMouseLeftDown() {
-    System.err.println("isactive");
-    System.err.println(active);
     if (!active && !this.layout.equals(null)) {
       this.layout.addLayer(modal);
       this.active = true;
@@ -29,6 +24,5 @@ public class AToggleModalLayer extends MouseAction {
       this.layout.removeLayer(modal);
       this.active = false;
     }
-    System.out.println("toggle");
   }
 }

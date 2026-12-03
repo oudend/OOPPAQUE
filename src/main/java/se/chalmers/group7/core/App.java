@@ -10,9 +10,9 @@ import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.ColorPalette.ColorPalette;
 import se.chalmers.group7.core.elements.HelpButton.HelpButton;
+import se.chalmers.group7.core.elements.HelpPopup.HelpPopup;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
-import se.chalmers.group7.core.elements.TextBlock.TextBlock;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
@@ -106,42 +106,12 @@ public class App {
   }
 
   /**
-   * helper method for building the Help popup (only for readability)
+   * helper method for building the Help popup
    *
    * @return the modal (along w/ text)
    */
   private LayoutLayer buildHelpPopUp() {
-    BoxBlock popupBlock =
-        new BoxBlock(
-            new BoxProperties()
-                .setColor(DARKGRAY)
-                .setBorderSize(2)
-                .setBorderColor(WHITE)
-                .setDirection(Direction.column)
-                .setPaddingX(8)
-                .setPaddingY(4),
-            width / 2,
-            height / 2);
-
-    String[] commandsStrings = {
-      "B - Brush",
-      "E - Eraser",
-      "H - Pan",
-      "G - Fill",
-      "V - Move",
-      "R - Reset View",
-      "Ctrl + S - export image",
-      "U - import image",
-      "O - "
-    };
-
-    for (String command : commandsStrings) {
-      TextBlock commandBlock = new TextBlock(command, 20, BLACK);
-      popupBlock.addChild(commandBlock);
-    }
-
-    LayoutLayer popupLayer = new LayoutLayer(popupBlock, -width / 4, height / 4, width, height);
-    return popupLayer;
+    return new HelpPopup(layoutComposer, popupLayer, width, height);
   }
 
   /**

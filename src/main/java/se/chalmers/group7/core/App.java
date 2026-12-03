@@ -6,15 +6,20 @@ import static com.raylib.Raylib.*;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
+import se.chalmers.group7.core.elements.BoxBlock.PropogationStrategy;
 import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.ColorPalette.ColorPalette;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
+import se.chalmers.group7.core.elements.ToolButton.ToolButton;
+import se.chalmers.group7.core.elements.ToolButton.ToolButtonObserver;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.input.InputManager;
+import se.chalmers.group7.core.registries.DefaultStrategy;
+import se.chalmers.group7.core.registries.observation.ObservationRegistry;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.view.LayoutComposer;
 import se.chalmers.group7.core.workspace.Workspace;
@@ -32,6 +37,9 @@ public class App {
 
   private final Workspace workspace;
 
+  private final ObservationRegistry<LayoutBlock> layoutObservation =
+      new ObservationRegistry<>("Layout-Observer");
+
   public App(int width, int height, boolean debug) {
     this.debug = debug;
 
@@ -48,6 +56,12 @@ public class App {
     SetTargetFPS(60);
 
     initializeLayout();
+
+    // should probably be move somewhere else
+    // this is just for a quick example
+    layoutObservation.register(LayoutBlock.class, new DefaultStrategy<>());
+    layoutObservation.register(BoxBlock.class, new PropogationStrategy<>());
+    layoutObservation.register(ToolButton.class, new ToolButtonObserver());
   }
 
   private void initializeLayout() {
@@ -118,7 +132,7 @@ public class App {
     while (!WindowShouldClose()) {
       inputManager.evaluateInput(root);
 
-      root.poll();
+      layoutObservation.executeR(root, null);
 
       if (debug) {
         layoutComposer.drawWithFPS();

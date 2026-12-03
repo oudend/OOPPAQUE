@@ -136,6 +136,10 @@ public class Workspace {
     return toolManager.getActiveTool();
   }
 
+  public Iterable<Tool> getLoadedTools() {
+    return toolManager.getTools();
+  }
+
   public void undo() {
     operationManager.undo();
   }

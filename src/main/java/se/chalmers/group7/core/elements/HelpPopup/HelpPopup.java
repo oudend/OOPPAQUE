@@ -24,6 +24,10 @@ public class HelpPopup extends LayoutLayer {
             height / 2);
 
     String[] commandsStrings = {
+      "W - Increase drawing radius",
+      "S - Decrease drawing radius",
+      "D - Increase opacity",
+      "A - Decrease opacity",
       "B - Brush",
       "E - Eraser",
       "H - Pan",

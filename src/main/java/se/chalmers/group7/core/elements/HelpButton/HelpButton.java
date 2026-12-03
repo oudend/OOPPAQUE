@@ -13,7 +13,11 @@ import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
 public class HelpButton extends BoxBlock {
   public HelpButton(LayoutManager layoutManager, LayoutLayer popUp, int width, int height) {
     super(
-        new BoxProperties().setColor(BLACK).setBorderColor(BLACK).setPaddingY(5).setPaddingX(12),
+        new BoxProperties()
+            .setColor(LIGHTGRAY)
+            .setBorderColor(BLACK)
+            .setPaddingY(5)
+            .setPaddingX(12),
         width,
         height);
 
@@ -24,12 +28,12 @@ public class HelpButton extends BoxBlock {
                         .setColor(RAYWHITE)
                         .setBorderColor(BLACK)
                         .setBorderSize(2)
-                        .setPaddingX(10)
-                        .setPaddingY(10))
+                        .setPaddingX(20)
+                        .setPaddingY(20))
                 .setFontSize(25)
                 .setTextColor(BLACK),
-            120,
-            height - 10,
+            width - 24,
+            height,
             "Help");
     helpButton.addAction(new AToggleModalLayer(layoutManager, popUp));
     addChild(helpButton);

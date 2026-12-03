@@ -111,7 +111,7 @@ public class App {
     LayoutLayer layer = new LayoutLayer(root, 0, 0, width, height);
 
     layoutManager.addLayer(layer);
-    layoutManager.addLayer(popupLayer);
+    //    layoutManager.addLayer(popupLayer);
   }
 
   /**

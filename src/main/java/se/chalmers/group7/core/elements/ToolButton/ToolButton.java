@@ -4,11 +4,14 @@ import com.raylib.Raylib;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
+import se.chalmers.group7.core.observer.Observer;
 import se.chalmers.group7.core.tools.Tool;
 
 public class ToolButton extends BoxBlock {
 
   final Class<? extends Tool> toolClass;
+
+  private final Observer observer = new Observer();
 
   public ToolButton(
       BoxProperties properties,
@@ -29,5 +32,9 @@ public class ToolButton extends BoxBlock {
 
   public String getToolID() {
     return this.toolClass.descriptorString();
+  }
+
+  public Observer getObserver() {
+    return observer;
   }
 }

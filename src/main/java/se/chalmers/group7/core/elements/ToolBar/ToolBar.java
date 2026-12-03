@@ -22,7 +22,7 @@ import se.chalmers.group7.core.workspace.Workspace;
 
 public class ToolBar extends BoxBlock {
 
-  private final ArrayList<ToolButton> toolButtons = new ArrayList<>();
+  final ArrayList<ToolButton> toolButtons = new ArrayList<>();
 
   private final Workspace workspace;
 
@@ -47,6 +47,10 @@ public class ToolBar extends BoxBlock {
     for (ToolButton t : toolButtons) {
       addChild(t);
       // Action for updating UI after button was interracted with
+
+      // tool is not used here even if it's suboptimal because now it just checks every tool button
+      // but it is only a proof of concept.
+      t.getObserver().subscribe(workspace::getActiveTool, tool -> onToolButtonClicked().accept(t));
       t.addAction(new AOnButtonInteraction(t, onToolButtonClicked()));
     }
   }

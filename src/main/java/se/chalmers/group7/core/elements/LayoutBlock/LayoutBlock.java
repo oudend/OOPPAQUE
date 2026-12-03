@@ -8,7 +8,7 @@ public abstract class LayoutBlock {
   protected int width;
   protected int height;
 
-  protected List<Action> actions = new ArrayList<>();
+  protected final List<Action> actions = new ArrayList<>();
 
   public void addAction(Action action) {
     actions.add(action);

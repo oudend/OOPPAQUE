@@ -19,11 +19,9 @@ import se.chalmers.group7.core.elements.ToolButton.ToolButton;
 import se.chalmers.group7.core.elements.ToolButton.ToolButtonObserver;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
-import se.chalmers.group7.core.input.InputManager;
 import se.chalmers.group7.core.registries.DefaultStrategy;
 import se.chalmers.group7.core.registries.observation.ObservationRegistry;
 import se.chalmers.group7.core.rendering.Camera;
-import se.chalmers.group7.core.view.LayoutComposer;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
 
@@ -33,8 +31,7 @@ public class App {
   private final int width;
   private final int height;
 
-  private final InputManager inputManager = new InputManager();
-  private LayoutComposer layoutComposer;
+  private final LayoutManager layoutManager = new LayoutManager();
   private LayoutBlock root;
   private LayoutLayer popupLayer;
 
@@ -68,9 +65,6 @@ public class App {
   }
 
   private void initializeLayout() {
-
-    layoutComposer = new LayoutComposer();
-
     BoxBlock rootBox =
         new BoxBlock(
             new BoxProperties().setColor(DARKGRAY).setDirection(Direction.column), width, height);
@@ -97,7 +91,7 @@ public class App {
     mainPanel.addChild(canvasBox);
 
     topBar.addChild(toolBar);
-    topBar.addChild(new HelpButton(layoutComposer, popupLayer, 120, 70));
+    topBar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
 
     rootBox.addChild(topBar);
     rootBox.addChild(mainPanel);
@@ -115,8 +109,9 @@ public class App {
           });
     }
     LayoutLayer layer = new LayoutLayer(root, 0, 0, width, height);
-    layoutComposer.addLayer(layer);
-    // layoutComposer.addLayer(modalPanelLayer);
+
+    layoutManager.addLayer(layer);
+    layoutManager.addLayer(popupLayer);
   }
 
   /**
@@ -125,7 +120,7 @@ public class App {
    * @return the modal (along w/ text)
    */
   private LayoutLayer buildHelpPopUp() {
-    return new HelpPopup(layoutComposer, popupLayer, width, height);
+    return new HelpPopup(layoutManager, popupLayer, width, height);
   }
 
   /**
@@ -149,15 +144,8 @@ public class App {
 
   public void run() {
     while (!WindowShouldClose()) {
-      inputManager.evaluateInput(root);
-
+      layoutManager.update();
       layoutObservation.executeR(root, null);
-
-      if (debug) {
-        layoutComposer.drawWithFPS();
-      } else {
-        layoutComposer.draw();
-      }
     }
     CloseWindow();
   }

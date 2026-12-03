@@ -1,15 +1,15 @@
 package se.chalmers.group7.core.elements.ModalPanel;
 
+import se.chalmers.group7.core.LayoutManager;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.input.MouseAction;
-import se.chalmers.group7.core.view.LayoutComposer;
 
 public class AToggleModalLayer extends MouseAction {
-  LayoutComposer layout;
+  LayoutManager layout;
   LayoutLayer modal;
   Boolean active;
 
-  public AToggleModalLayer(LayoutComposer layout, LayoutLayer modal) {
+  public AToggleModalLayer(LayoutManager layout, LayoutLayer modal) {
     this.layout = layout;
     this.modal = modal;
     this.active = false;

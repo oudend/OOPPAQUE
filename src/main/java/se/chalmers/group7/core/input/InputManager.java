@@ -3,11 +3,14 @@ package se.chalmers.group7.core.input;
 import static com.raylib.Raylib.*;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockInput;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
+import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
+import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerInput;
 import se.chalmers.group7.core.registries.input.InputHandlingRegistry;
 
 public class InputManager {
@@ -20,9 +23,16 @@ public class InputManager {
     registerDefaultHandlers();
   }
 
-  public void evaluateInput(LayoutBlock root) {
+  public void evaluateInput(List<LayoutLayer> layers) {
     Input input = getInput();
-    registry.executeR(root, input);
+    for (LayoutLayer layer : layers.reversed()) {
+      if (input.xPos() < layer.getXpos()
+          | input.xPos() > layer.getXpos() + layer.getWidth()
+          | input.yPos() < layer.getYpos()
+          | input.yPos() > layer.getYpos() + layer.getHeight()) continue;
+      registry.executeR(layer, input);
+      break;
+    }
   }
 
   private Input getInput() {
@@ -65,5 +75,6 @@ public class InputManager {
   private void registerDefaultHandlers() {
     registry.register(LayoutBlock.class, new LayoutBlockInput<>());
     registry.register(BoxBlock.class, new BoxBlockInput());
+    registry.register(LayoutLayer.class, new LayoutLayerInput());
   }
 }

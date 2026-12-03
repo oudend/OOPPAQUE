@@ -1,22 +1,26 @@
 package se.chalmers.group7.core.elements.ToolButton;
 
-import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
-import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
+import com.raylib.Raylib;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
+import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
+import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
 import se.chalmers.group7.core.tools.Tool;
 
-public class ToolButton extends TextBoxBlock {
+public class ToolButton extends BoxBlock {
 
   final Class<? extends Tool> toolClass;
 
   public ToolButton(
-      TextBoxBlockProperties properties,
+      BoxProperties properties,
       int width,
       int height,
-      String label,
+      Raylib.Image image,
       Class<? extends Tool> toolClass) {
-    super(properties, width, height, label);
+    super(properties, width, height);
 
     this.toolClass = toolClass;
+
+    this.addChild(new ImageBlock(image, properties, width, height));
   }
 
   public Class<? extends Tool> getAssociatedToolClass() {

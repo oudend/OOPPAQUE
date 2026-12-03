@@ -2,11 +2,13 @@ package se.chalmers.group7.core.elements.ToolBar;
 
 import static com.raylib.Colors.*;
 
+import com.raylib.Raylib;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
-import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
 import se.chalmers.group7.core.elements.ToolButton.AChangeTool;
 import se.chalmers.group7.core.elements.ToolButton.AOnButtonInteraction;
 import se.chalmers.group7.core.elements.ToolButton.ToolButton;
@@ -49,22 +51,34 @@ public class ToolBar extends BoxBlock {
     }
   }
 
-  public TextBoxBlockProperties newButtonProps() {
-    return new TextBoxBlockProperties(
-            new BoxProperties()
-                .setColor(RAYWHITE)
-                .setBorderColor(BLACK)
-                .setBorderSize(2)
-                .setPaddingX(10)
-                .setPaddingY(10))
-        .setFontSize(25)
-        .setTextColor(BLACK);
+  public BoxProperties newButtonProps() {
+    return new BoxProperties()
+        .setColor(RAYWHITE)
+        .setBorderColor(BLACK)
+        .setBorderSize(2)
+        .setPaddingX(10)
+        .setPaddingY(10);
+  }
+
+  private Raylib.Image loadImage(String name, String extension) {
+    try (InputStream input = ToolBar.class.getClassLoader().getResourceAsStream(name + extension)) {
+
+      if (input == null) {
+        throw new RuntimeException("Could not find " + name + extension);
+      }
+
+      byte[] imageBytes = input.readAllBytes();
+
+      return Raylib.LoadImageFromMemory(extension, imageBytes, imageBytes.length);
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
   }
 
   private ToolButton brushButton() {
     ToolButton brushButton =
         new ToolButton(
-            newButtonProps().setTextColor(ORANGE), 120, height - 10, "Brush", Brush.class);
+            newButtonProps(), height - 10, height - 10, loadImage("brush", ".png"), Brush.class);
 
     brushButton.addAction(new AChangeTool(workspace, ToolID.BRUSH));
 
@@ -74,28 +88,39 @@ public class ToolBar extends BoxBlock {
   private ToolButton eraserButton() {
     ToolButton eraserButton =
         new ToolButton(
-            newButtonProps().setTextColor(PINK), 120, height - 10, "Eraser", Eraser.class);
+            newButtonProps(), height - 10, height - 10, loadImage("eraser", ".png"), Eraser.class);
     eraserButton.addAction(new AChangeTool(workspace, ToolID.ERASER));
     return eraserButton;
   }
 
   private ToolButton paintBucketButton() {
     ToolButton paintBucketButton =
-        new ToolButton(newButtonProps(), 120, height - 10, "Bucket", PaintBucket.class);
+        new ToolButton(
+            newButtonProps(),
+            height - 10,
+            height - 10,
+            loadImage("bucket", ".png"),
+            PaintBucket.class);
     paintBucketButton.addAction(new AChangeTool(workspace, ToolID.PAINT_BUCKET));
     return paintBucketButton;
   }
 
   private ToolButton panningButton() {
     ToolButton panningButton =
-        new ToolButton(newButtonProps(), 120, height - 10, "Pan", PanningTool.class);
+        new ToolButton(
+            newButtonProps(),
+            height - 10,
+            height - 10,
+            loadImage("panning", ".png"),
+            PanningTool.class);
     panningButton.addAction(new AChangeTool(workspace, ToolID.PAN));
     return panningButton;
   }
 
   private ToolButton moveButton() {
     ToolButton moveButton =
-        new ToolButton(newButtonProps(), 120, height - 10, "Move", MoveTool.class);
+        new ToolButton(
+            newButtonProps(), height - 10, height - 10, loadImage("move", ".png"), MoveTool.class);
     moveButton.addAction(new AChangeTool(workspace, ToolID.MOVE));
 
     return moveButton;
@@ -109,10 +134,10 @@ public class ToolBar extends BoxBlock {
    * @return
    */
   public Consumer<BoxBlock> onToolButtonClicked() {
-    TextBoxBlockProperties defaultProps = newButtonProps();
+    BoxProperties defaultProps = newButtonProps();
 
     int increasedBorderSize = 5;
-    int defaultBorderSize = defaultProps.getBase().getBorderSize();
+    int defaultBorderSize = defaultProps.getBorderSize();
 
     return (BoxBlock target) -> {
       for (ToolButton t : toolButtons) {

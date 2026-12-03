@@ -9,7 +9,6 @@ import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ModalPanel.AToggleModalLayer;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
-import se.chalmers.group7.core.view.LayoutComposer;
 
 public class HelpButton extends BoxBlock {
   public HelpButton(LayoutManager layoutManager, LayoutLayer popUp, int width, int height) {

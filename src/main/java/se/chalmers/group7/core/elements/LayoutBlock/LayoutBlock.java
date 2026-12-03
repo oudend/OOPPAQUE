@@ -5,8 +5,8 @@ import java.util.List;
 import se.chalmers.group7.core.input.Action;
 
 public abstract class LayoutBlock {
-  protected  int width;
-  protected  int height;
+  protected int width;
+  protected int height;
 
   protected final List<Action> actions = new ArrayList<>();
 

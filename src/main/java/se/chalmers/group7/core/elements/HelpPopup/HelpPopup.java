@@ -8,7 +8,6 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.TextBlock.TextBlock;
-import se.chalmers.group7.core.view.LayoutComposer;
 
 public class HelpPopup extends LayoutLayer {
   public HelpPopup(LayoutManager layoutManager, LayoutLayer popUp, int width, int height) {

@@ -1,0 +1,32 @@
+package se.chalmers.group7.core.elements.LayoutBlock;
+
+import java.util.ArrayList;
+import java.util.List;
+import se.chalmers.group7.core.input.Action;
+
+public abstract class LayoutBlock {
+  protected int width;
+  protected int height;
+
+  protected final List<Action> actions = new ArrayList<>();
+
+  public void addAction(Action action) {
+    actions.add(action);
+  }
+
+  public void removeAction(Action action) {
+    actions.remove(action);
+  }
+
+  public int getWidth() {
+    return width;
+  }
+
+  public int getHeight() {
+    return height;
+  }
+
+  final List<Action> getActions() {
+    return actions;
+  }
+}

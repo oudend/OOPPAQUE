@@ -16,7 +16,7 @@ public class LayerGuideRenderer implements ScreenOverlay {
     this.layerManager = layerManager;
   }
 
-  public void render(Camera camera) {
+  public void render(Camera camera, int width, int height) {
     if (layerManager.getLayerCount() == 0) return;
 
     for (int i = 0; i < layerManager.getLayerCount(); i++) {

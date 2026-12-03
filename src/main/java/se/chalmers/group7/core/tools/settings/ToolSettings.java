@@ -42,9 +42,17 @@ public class ToolSettings {
     return getSettingView(key).getValue();
   }
 
-  public <T> SettingKey<T> getSettingKey(SettingKey<T> key) {
-    return getSettingView(key).getKey();
+  public <T> T getSettingValue(SettingKey<T> key, T defaultValue) {
+    Setting<T> setting = getSetting(key).orElse(null);
+
+    if (setting == null) return defaultValue;
+
+    return setting.getView().getValue();
   }
+
+  //  public <T> SettingKey<T> getSettingKey(SettingKey<T> key) {
+  //    return getSettingView(key).getKey();
+  //  }
 
   public <T> SettingView<T> getSettingView(SettingKey<T> key) {
     Setting<T> setting = getSetting(key).orElseThrow();

@@ -11,9 +11,9 @@ public class CompositeScreenOverlay implements ScreenOverlay {
   }
 
   @Override
-  public void render(Camera camera) {
+  public void render(Camera camera, int width, int height) {
     for (ScreenOverlay overlay : overlays) {
-      overlay.render(camera);
+      overlay.render(camera, width, height);
     }
   }
 }

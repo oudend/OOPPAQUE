@@ -2,6 +2,7 @@ package se.chalmers.group7.core.tools.stroke;
 
 import com.raylib.Colors;
 import java.util.List;
+import java.util.Optional;
 import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.operations.OperationManager;
@@ -11,7 +12,7 @@ import se.chalmers.group7.core.tools.settings.GenericSetting;
 import se.chalmers.group7.core.tools.settings.SettingKey;
 import se.chalmers.group7.core.tools.settings.ToolSettings;
 
-public class Brush extends GenericBrush {
+public class Brush extends StrokeTool {
   public static final SettingKey<BlendingMode> BLEND_MODE =
       new SettingKey<>("blend mode", BlendingMode.class);
 
@@ -38,7 +39,7 @@ public class Brush extends GenericBrush {
   }
 
   @Override
-  public ToolSettings getSettings() {
-    return settings;
+  public Optional<ToolSettings> getSettings() {
+    return Optional.of(settings);
   }
 }

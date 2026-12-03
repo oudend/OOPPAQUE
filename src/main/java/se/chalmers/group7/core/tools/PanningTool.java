@@ -2,10 +2,11 @@ package se.chalmers.group7.core.tools;
 
 import static com.raylib.Raylib.GetFrameTime;
 
+import java.util.Optional;
+import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.settings.ToolSettings;
-import se.chalmers.group7.core.ui.controller.Input;
 
 public class PanningTool implements Tool {
 
@@ -97,8 +98,8 @@ public class PanningTool implements Tool {
   }
 
   @Override
-  public ToolSettings getSettings() {
-    return null;
+  public Optional<ToolSettings> getSettings() {
+    return Optional.empty();
   }
 
   @Override

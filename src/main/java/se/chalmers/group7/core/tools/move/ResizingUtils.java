@@ -1,6 +1,7 @@
 package se.chalmers.group7.core.tools.move;
 
 import com.raylib.Raylib;
+import java.util.ArrayList;
 import java.util.List;
 import se.chalmers.group7.core.alignment.AlignmentLine;
 import se.chalmers.group7.core.alignment.AlignmentLineType;
@@ -9,20 +10,22 @@ import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerTransform;
 import se.chalmers.group7.core.layers.LayerUtils;
 import se.chalmers.group7.core.rendering.Camera;
+import se.chalmers.group7.core.workspace.Workspace;
 
 class ResizingUtils {
 
   public static Raylib.Vector2 snapPointToLayerLines(
+      Workspace workspace,
       Camera camera,
       List<Layer> layers,
       List<AlignmentLine> overlayLines,
       Raylib.Vector2 point,
       float screenDistanceThreshold) {
 
-    List<AlignmentLine> alignmentLines = AlignmentUtils.fromLayers(layers);
+    List<AlignmentLine> alignmentLines = new ArrayList<>(AlignmentUtils.fromLayers(layers));
 
     alignmentLines.addAll(
-        AlignmentUtils.fromRectangle(0, 0, camera.getViewportWidth(), camera.getViewportHeight()));
+        AlignmentUtils.fromRectangle(0, 0, workspace.getWidth(), workspace.getHeight()));
 
     Raylib.Vector2 screenPoint = camera.worldToScreen(point.x(), point.y());
 

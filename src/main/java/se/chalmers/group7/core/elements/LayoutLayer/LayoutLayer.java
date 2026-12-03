@@ -31,4 +31,12 @@ public class LayoutLayer extends LayoutBlock {
   LayoutBlock getRoot() {
     return root;
   }
+
+  public int getXpos() {
+    return xPos;
+  }
+
+  public int getYpos() {
+    return yPos;
+  }
 }

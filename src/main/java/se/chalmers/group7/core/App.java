@@ -14,9 +14,7 @@ import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
-import se.chalmers.group7.core.input.InputManager;
 import se.chalmers.group7.core.rendering.Camera;
-import se.chalmers.group7.core.view.LayoutComposer;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
 
@@ -26,8 +24,7 @@ public class App {
   private final int width;
   private final int height;
 
-  private final InputManager inputManager = new InputManager();
-  private LayoutComposer layoutComposer;
+  private final LayoutManager layoutManager = new LayoutManager();
   private LayoutBlock root;
 
   private final Workspace workspace;
@@ -91,8 +88,7 @@ public class App {
     }
     LayoutLayer layer = new LayoutLayer(root, 0, 0, width, height);
 
-    layoutComposer = new LayoutComposer();
-    layoutComposer.addLayer(layer);
+    layoutManager.addLayer(layer);
   }
 
   /**
@@ -116,13 +112,7 @@ public class App {
 
   public void run() {
     while (!WindowShouldClose()) {
-      inputManager.evaluateInput(root);
-
-      if (debug) {
-        layoutComposer.drawWithFPS();
-      } else {
-        layoutComposer.draw();
-      }
+      layoutManager.update();
     }
     CloseWindow();
   }

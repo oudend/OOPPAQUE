@@ -3,7 +3,6 @@ package se.chalmers.group7.core.view;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import java.util.ArrayList;
 import java.util.List;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockRenderer;
@@ -17,41 +16,19 @@ import se.chalmers.group7.core.registries.rendering.DrawContext;
 import se.chalmers.group7.core.registries.rendering.LayoutRenderRegistry;
 
 public class LayoutComposer {
-  private final List<LayoutLayer> layers;
   private final LayoutRenderRegistry registry;
 
   public LayoutComposer() {
-    layers = new ArrayList<>();
     registry = new LayoutRenderRegistry("VIEW");
     registerDefaultRenderers();
   }
 
-  public void addLayer(LayoutLayer layer) {
-    layers.add(layer);
-  }
-
-  public void removeLayer(LayoutLayer layer) {
-    layers.remove(layer);
-  }
-
-  public void draw() {
+  public void draw(List<LayoutLayer> layers) {
     BeginDrawing();
     ClearBackground(WHITE);
     for (LayoutLayer l : layers) {
       registry.executeR(l, new DrawContext(0, 0));
     }
-
-    EndDrawing();
-  }
-
-  public void drawWithFPS() {
-    BeginDrawing();
-    ClearBackground(WHITE);
-    for (LayoutLayer l : layers) {
-      registry.executeR(l, new DrawContext(0, 0));
-    }
-
-    DrawFPS(20, 20);
 
     EndDrawing();
   }

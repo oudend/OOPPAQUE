@@ -5,7 +5,7 @@ import se.chalmers.group7.core.rendering.Camera;
 /**
  * operation for changing transform of camera.
  *
- * @deprecated nobody wanted this :<
+ * @deprecated nobody wanted this {@code :<}
  */
 public class CameraTransformOperation extends Operation {
 

@@ -12,7 +12,19 @@ import se.chalmers.group7.core.elements.CanvasBlock.AChangeColor;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.workspace.Workspace;
 
+/**
+ * Represents a palette of selectable colors from {@link OopaqueColor}. Selecting a color changes
+ * the active color of the associated workspace.
+ */
 public class ColorPalette extends BoxBlock {
+  /**
+   * Constructs a color palette for the given workspace.
+   *
+   * @param workspace The workspace whose active color to control.
+   * @param width The width available for the palette.
+   * @param height The height of the palette.
+   * @param padding The vertical padding of the palette.
+   */
   public ColorPalette(Workspace workspace, int width, int height, int padding) {
     super(
         new BoxProperties()

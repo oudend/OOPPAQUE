@@ -2,6 +2,7 @@ package se.chalmers.group7.core;
 
 import com.raylib.Raylib.Color;
 
+/** Default colors for the programs color-palette. */
 public enum OopaqueColor {
   BLACK(0, 0, 0),
   DARK_BLUE(29, 43, 83),
@@ -23,10 +24,22 @@ public enum OopaqueColor {
 
   private final Color color;
 
+  /**
+   * Initializes a {@link Color} from a given RGB-value, using full opacity.
+   *
+   * @param red
+   * @param green
+   * @param blue
+   */
   OopaqueColor(int red, int green, int blue) {
     this.color = new Color().r((byte) red).g((byte) green).b((byte) blue).a((byte) 255);
   }
 
+  /**
+   * Get all default colors.
+   *
+   * @return An array of the default colors.
+   */
   public static Color[] allColors() {
     OopaqueColor[] values = OopaqueColor.values();
     Color[] palette = new Color[values.length];

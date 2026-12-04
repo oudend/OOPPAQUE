@@ -7,6 +7,7 @@ import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
 import se.chalmers.group7.core.observer.Observer;
 import se.chalmers.group7.core.tools.Tool;
 
+/** A button for changing tools */
 public class ToolButton extends BoxBlock {
 
   final Class<? extends Tool> toolClass;

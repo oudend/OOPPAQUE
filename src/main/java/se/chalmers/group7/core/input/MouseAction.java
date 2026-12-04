@@ -1,7 +1,14 @@
 package se.chalmers.group7.core.input;
 
+/** Action wrapper handling different kinds of mouse clicks. */
 public abstract class MouseAction implements Action {
-  public void executeAction(Input input) {
+  /**
+   * {@inheritDoc}
+   *
+   * @param input {@inheritDoc}
+   */
+  @Override
+  public final void executeAction(Input input) {
     if (input.mouseLeft().down()) {
       onMouseLeftDown();
     }

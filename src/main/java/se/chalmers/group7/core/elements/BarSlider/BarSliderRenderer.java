@@ -6,7 +6,17 @@ import static com.raylib.Raylib.*;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 import se.chalmers.group7.core.registries.rendering.RenderStrategy;
 
+/** Provides the rendering strategy for {@link BarSlider} instances. */
 public class BarSliderRenderer implements RenderStrategy<BarSlider> {
+  /**
+   * {@inheritDoc}
+   *
+   * <p>Renders the slider with its button positioned according to the selected value and an outline
+   * if enabled.
+   *
+   * @param slider The slider to render.
+   * @param context {@inheritDoc}
+   */
   @Override
   public void execute(BarSlider slider, RenderContext context) {
     int width = slider.getWidth();

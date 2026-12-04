@@ -21,8 +21,14 @@ public class LayoutRenderRegistry
     super(name);
   }
 
+  /**
+   * {@inheritDoc}
+   *
+   * @param c The base context.
+   * @return Wrapped {@link RenderContext}.
+   */
   @Override
   protected RenderContext createContext(DrawContext c) {
-    return new RenderContext(c, this::executeR);
+    return new RenderContext(c, this::dispatch);
   }
 }

@@ -8,6 +8,11 @@ import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.ColorAdjustable;
 import se.chalmers.group7.core.tools.ColorSetting;
 
+/**
+ * tool for drawing to a layer.
+ *
+ * @see se.chalmers.group7.core.layers.Layer
+ */
 public class Brush extends StrokeTool implements ColorAdjustable {
 
   public Brush(

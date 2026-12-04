@@ -4,6 +4,7 @@ import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib.*;
 
+/** quick and dirty util class for handling miscellaneous math operations on Raylib types. */
 public class RaylibUtils {
   public static Vector2 rotatePoint(Vector2 point, Vector2 pivot, float angleDeg) {
     float rad = (float) Math.toRadians(angleDeg);

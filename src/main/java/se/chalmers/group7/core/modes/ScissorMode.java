@@ -24,7 +24,7 @@ public abstract class ScissorMode {
 
   /**
    * Begin scissor mode (define screen area for following drawing). The draw-area is cropped to fit
-   * inside any previously un-ended calls of {@link ScissorMode::begin}.
+   * inside any previously un-ended calls of {@code ScissorMode.begin()}.
    *
    * @param x Global X-position.
    * @param y Global Y-position.

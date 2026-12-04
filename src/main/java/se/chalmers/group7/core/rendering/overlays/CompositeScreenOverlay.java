@@ -3,9 +3,14 @@ package se.chalmers.group7.core.rendering.overlays;
 import java.util.List;
 import se.chalmers.group7.core.rendering.Camera;
 
+/** combines provided screen overlays into one that renders them all sequentially. */
 public class CompositeScreenOverlay implements ScreenOverlay {
   List<ScreenOverlay> overlays;
 
+  /**
+   * @param overlays overlays to render.
+   * @see ScreenOverlay
+   */
   public CompositeScreenOverlay(List<ScreenOverlay> overlays) {
     this.overlays = overlays;
   }

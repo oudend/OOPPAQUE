@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 import se.chalmers.group7.core.workspace.WorkspaceSerializer;
 
+/** most likely temporary utility file for saving and loading workspace data. */
 public class WorkspaceFile {
 
   private static final String EXTENSION = ".oopaque";

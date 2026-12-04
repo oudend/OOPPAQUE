@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import se.chalmers.group7.core.canvas.Canvas;
 
+/** manages adding/removing layers, active layer, and layer ordering. */
 public class LayerManager {
   private final List<Layer> layers = new ArrayList<>();
   private int activeLayerIndex = 0;

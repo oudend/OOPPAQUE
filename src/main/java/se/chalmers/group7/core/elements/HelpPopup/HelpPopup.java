@@ -9,8 +9,10 @@ import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.TextBlock.TextBlock;
 
+/** Represents a popup layer displaying the available keyboard shortcuts. */
 public class HelpPopup extends LayoutLayer {
-  private static String[] commandStrings = {
+
+  private static final String[] commandStrings = {
     "W - Increase drawing radius",
     "S - Decrease drawing radius",
     "D - Increase opacity",
@@ -29,8 +31,16 @@ public class HelpPopup extends LayoutLayer {
     "Ctrl + Y - redo changes"
   };
 
-  private static int commandHeight = (24 + 1) * commandStrings.length;
+  private static final int commandHeight = (24 + 1) * commandStrings.length;
 
+  /**
+   * Constructs a help popup centered within the given dimensions.
+   *
+   * @param layoutManager Unused.
+   * @param popUp Unused.
+   * @param width The width of the available area.
+   * @param height The height of the available area.
+   */
   public HelpPopup(LayoutManager layoutManager, LayoutLayer popUp, int width, int height) {
     BoxBlock popupBlock =
         new BoxBlock(

@@ -8,6 +8,7 @@ import java.util.List;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
 
+/** overlay for rendering alignment lines. */
 public class AlignmentGuideRenderer implements ScreenOverlay {
   private List<AlignmentLine> lines = new ArrayList<>();
 
@@ -21,6 +22,14 @@ public class AlignmentGuideRenderer implements ScreenOverlay {
     return lines;
   }
 
+  /**
+   * renders the given alignment line.
+   *
+   * @param camera camera perspective to render from.
+   * @param line line to render.
+   * @param width screen width.
+   * @param height screen height.
+   */
   private void renderLine(Camera camera, AlignmentLine line, int width, int height) {
     int projectionRadius = Math.max(width, height) * 2;
 

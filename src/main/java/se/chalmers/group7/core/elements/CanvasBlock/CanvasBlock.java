@@ -11,6 +11,7 @@ import se.chalmers.group7.core.workspace.WorkspaceData;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
 import se.chalmers.group7.core.workspace.WorkspaceRenderer;
 
+/** main canvas for rendering the current workspace. */
 public class CanvasBlock extends LayoutBlock {
   private WorkspaceRenderer renderer;
   private Workspace workspace;

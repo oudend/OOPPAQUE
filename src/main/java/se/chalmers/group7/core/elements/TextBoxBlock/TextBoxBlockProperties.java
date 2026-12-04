@@ -11,7 +11,7 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
  * <p>Builder pattern for making properties for a textboxblock, uses composition to contain
  * boxproperties for the boxbutton.
  *
- * <p><b> default color is Colors.BLACK, size is 20 (px)
+ * <p><b> default color is Colors.BLACK, size is 20 (px)</b>
  */
 public class TextBoxBlockProperties {
   private final BoxProperties base;

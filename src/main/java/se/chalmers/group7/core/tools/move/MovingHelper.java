@@ -12,6 +12,7 @@ import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.workspace.Workspace;
 
+/** helper for moving of layers with optional alignment. */
 class MovingHelper {
 
   private final Workspace workspace;

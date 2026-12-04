@@ -21,8 +21,14 @@ public class InputHandlingRegistry extends RecursiveRegistry<LayoutBlock, Input,
     super(name);
   }
 
+  /**
+   * {@inheritDoc}
+   *
+   * @param c The base context.
+   * @return Wrapped {@link InputContext}.
+   */
   @Override
   protected InputContext createContext(Input c) {
-    return new InputContext(c, this::executeR);
+    return new InputContext(c, this::dispatch);
   }
 }

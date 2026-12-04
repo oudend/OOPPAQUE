@@ -10,36 +10,41 @@ import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasRenderer;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlockRenderer;
-import se.chalmers.group7.core.elements.LayoutLayer.LayerRenderer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
+import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerRenderer;
 import se.chalmers.group7.core.elements.TextBlock.TextBlock;
 import se.chalmers.group7.core.elements.TextBlock.TextBlockRenderer;
 import se.chalmers.group7.core.registries.rendering.DrawContext;
 import se.chalmers.group7.core.registries.rendering.LayoutRenderRegistry;
 
+/** Draws the UI. */
 public class LayoutComposer {
-  private final LayoutRenderRegistry registry;
+  private final LayoutRenderRegistry renderer;
 
   public LayoutComposer() {
-    registry = new LayoutRenderRegistry("VIEW");
+    renderer = new LayoutRenderRegistry("VIEW");
     registerDefaultRenderers();
   }
 
+  /**
+   * Draws the given layers in ascending order.
+   *
+   * @param layers The layers to draw.
+   */
   public void draw(List<LayoutLayer> layers) {
     BeginDrawing();
-    ClearBackground(WHITE);
+    ClearBackground(BLANK);
     for (LayoutLayer l : layers) {
-      registry.executeR(l, new DrawContext(0, 0));
+      renderer.dispatch(l, new DrawContext(0, 0));
     }
-
     EndDrawing();
   }
 
   private void registerDefaultRenderers() {
-    registry.register(BoxBlock.class, new BoxBlockRenderer());
-    registry.register(CanvasBlock.class, new CanvasRenderer());
-    registry.register(LayoutLayer.class, new LayerRenderer());
-    registry.register(TextBlock.class, new TextBlockRenderer());
-    registry.register(ImageBlock.class, new ImageBlockRenderer());
+    renderer.register(BoxBlock.class, new BoxBlockRenderer());
+    renderer.register(CanvasBlock.class, new CanvasRenderer());
+    renderer.register(LayoutLayer.class, new LayoutLayerRenderer());
+    renderer.register(TextBlock.class, new TextBlockRenderer());
+    renderer.register(ImageBlock.class, new ImageBlockRenderer());
   }
 }

@@ -7,7 +7,17 @@ import se.chalmers.group7.core.registries.rendering.DrawContext;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 import se.chalmers.group7.core.registries.rendering.RenderStrategy;
 
+/** Provides the rendering strategy for {@link ImageBlock} instances. */
 public class ImageBlockRenderer implements RenderStrategy<ImageBlock> {
+  /**
+   * {@inheritDoc}
+   *
+   * <p>Renders the image at the position specified by the rendering context, scaled to the
+   * dimensions returned by the block.
+   *
+   * @param imageBlock The image block to render.
+   * @param renderContext {@inheritDoc}
+   */
   @Override
   public void execute(ImageBlock imageBlock, RenderContext renderContext) {
     DrawContext context = renderContext.getContext();

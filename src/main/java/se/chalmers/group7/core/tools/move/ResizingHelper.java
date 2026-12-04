@@ -12,6 +12,7 @@ import se.chalmers.group7.core.layers.LayerUtils;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.workspace.Workspace;
 
+/** helper for resizing of layers. */
 class ResizingHelper {
   private LayerTransform initialTransform;
   private LayerUtils.Handle activeHandle;

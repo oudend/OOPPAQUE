@@ -17,7 +17,7 @@ public class StrategyRegistry<T, C> {
   private final Logger logger;
 
   /** Stores explicitly registered type-strategy mappings. */
-  private final Map<Class<? extends T>, Strategy<T, C>> registry = new HashMap<>();
+  private final Map<Class<?>, Strategy<T, C>> registry = new HashMap<>();
 
   /**
    * Caches resolved strategies by runtime type, including strategies inherited from registered
@@ -48,6 +48,16 @@ public class StrategyRegistry<T, C> {
   }
 
   /**
+   * Sets a default strategy to use if no explicit strategy is provided for a given type.
+   *
+   * @param strategy Strategy operating on the given type or one of its supertypes.
+   */
+  public void setDefaultStrategy(Strategy<? super T, C> strategy) {
+    registry.put(Object.class, strategy::execute);
+    cachedStrategies.clear();
+  }
+
+  /**
    * Resolves and executes the strategy for the runtime type of the given object.
    *
    * @param t Object to act upon.
@@ -63,7 +73,8 @@ public class StrategyRegistry<T, C> {
    * Resolves the strategy for the given type, using a cached strategy if available.
    *
    * <p>If no strategy is registered for the exact type, traverses its superclass hierarchy until a
-   * registered strategy is found. Caches the resolved strategy for subsequent lookups.
+   * registered strategy is found. Warns about the lack of an explicit strategy, and caches the
+   * resolved strategy for subsequent lookups.
    *
    * @param type Type to resolve a strategy for.
    * @return Strategy registered for the given type or its nearest registered superclass.
@@ -78,6 +89,7 @@ public class StrategyRegistry<T, C> {
       Strategy<T, C> strategy = registry.get(currentType);
 
       if (strategy != null) {
+        // log a warning if the object has no explicitly registered strategy
         if (currentType != type) {
           logger.warning(
               "No operation registered for "

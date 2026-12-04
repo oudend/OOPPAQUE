@@ -8,12 +8,17 @@ import org.bytedeco.javacpp.BytePointer;
 import se.chalmers.group7.core.modes.BlendMode;
 import se.chalmers.group7.core.modes.TextureMode;
 
+/** canvas. */
 public class RaylibCanvas implements Canvas {
   RenderTexture renderTexture;
 
   private final int width;
   private final int height;
 
+  /**
+   * @param width width of the canvas. (pixels per row)
+   * @param height height of the canvas. (pixels per column)
+   */
   public RaylibCanvas(int width, int height) {
     this.width = width;
     this.height = height;
@@ -21,6 +26,12 @@ public class RaylibCanvas implements Canvas {
     renderTexture = LoadRenderTexture(this.width, this.height);
   }
 
+  /**
+   * creates a new canvas from provided texture.
+   *
+   * @param texture texture to create canvas from.
+   * @return canvas
+   */
   public static RaylibCanvas fromTexture(Texture texture) {
     RaylibCanvas canvas = new RaylibCanvas(texture.width(), texture.height());
     canvas.drawTexture(texture, 0, 0, texture.width(), texture.height(), BlendingMode.REPLACE);
@@ -28,6 +39,12 @@ public class RaylibCanvas implements Canvas {
     return canvas;
   }
 
+  /**
+   * creates a new canvas from provided image.
+   *
+   * @param image image to create canvas from.
+   * @return canvas
+   */
   public static RaylibCanvas fromImage(Image image) {
     ImageFlipVertical(image);
     Texture texture = LoadTextureFromImage(image);
@@ -71,26 +88,6 @@ public class RaylibCanvas implements Canvas {
   public int getHeight() {
     return height;
   }
-
-  //  private static void applyBlendMode(BlendingMode blendingMode) {
-  //    switch (blendingMode) {
-  //      case NORMAL:
-  //        BeginBlendMode(BLEND_ALPHA);
-  //        break;
-  //      case REPLACE:
-  //        // 1 * src + 0 * dst = exact copy of src (RGB and Alpha)
-  //        rlSetBlendFactors(RL_ONE, RL_ZERO, RL_FUNC_ADD);
-  //        BeginBlendMode(BLEND_CUSTOM);
-  //        break;
-  //      case LINEAR_SUBTRACTIVE_ERASE:
-  //        rlSetBlendFactorsSeparate(
-  //            RL_ZERO, RL_ONE, // RGB: keep destination RGB unchanged
-  //            RL_ONE, RL_ONE, // Alpha: 1 * dstAlpha - 1 * srcAlpha
-  //            RL_FUNC_ADD, RL_FUNC_REVERSE_SUBTRACT);
-  //        BeginBlendMode(BLEND_CUSTOM_SEPARATE);
-  //        break;
-  //    }
-  //  }
 
   @Override
   public void drawCircle(int x, int y, float radius, Color color, BlendingMode blendingMode) {

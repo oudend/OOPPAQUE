@@ -6,7 +6,6 @@ import static com.raylib.Raylib.*;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
-import se.chalmers.group7.core.elements.BoxBlock.PropagationStrategy;
 import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.ColorPalette.ColorPalette;
@@ -15,11 +14,8 @@ import se.chalmers.group7.core.elements.HelpPopup.HelpPopup;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
-import se.chalmers.group7.core.elements.ToolButton.ToolButton;
-import se.chalmers.group7.core.elements.ToolButton.ToolButtonObserver;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
-import se.chalmers.group7.core.registries.ContextlessRecursiveRegistry;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
@@ -97,6 +93,18 @@ public class App {
             public void executeAction(Input input) {
               if (IsKeyDown(KEY_M)) {
                 rlCheckErrors();
+              }
+            }
+          });
+
+      root.addAction(
+          new Action() {
+            @Override
+            public void executeAction(Input input) {
+              if (IsKeyPressed(KEY_TAB)) {
+                layoutManager.setDebug(true);
+              } else if (IsKeyReleased(KEY_TAB)) {
+                layoutManager.setDebug(false);
               }
             }
           });

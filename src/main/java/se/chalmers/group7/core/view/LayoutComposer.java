@@ -5,6 +5,7 @@ import static com.raylib.Raylib.*;
 
 import java.util.List;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlockDebugRenderer;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockRenderer;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasRenderer;
@@ -46,5 +47,21 @@ public class LayoutComposer {
     renderer.register(LayoutLayer.class, new LayoutLayerRenderer());
     renderer.register(TextBlock.class, new TextBlockRenderer());
     renderer.register(ImageBlock.class, new ImageBlockRenderer());
+  }
+
+  private void registerDebugRenderers() {
+    renderer.register(BoxBlock.class, new BoxBlockDebugRenderer());
+  }
+
+  /**
+   * Switches between using standard or debug renderers.
+   * @param debugEnable
+   */
+  public void setDebug(boolean debugEnable) {
+    if (debugEnable) {
+      registerDebugRenderers();
+    } else {
+      registerDefaultRenderers();
+    }
   }
 }

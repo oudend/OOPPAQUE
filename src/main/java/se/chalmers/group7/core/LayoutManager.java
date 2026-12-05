@@ -2,7 +2,6 @@ package se.chalmers.group7.core;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.PropagationStrategy;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
@@ -20,7 +19,7 @@ public class LayoutManager {
   private final InputManager inputManager = new InputManager();
   private final List<LayoutLayer> layers = new ArrayList<>();
   private final ContextlessRecursiveRegistry<LayoutBlock> layoutObservation =
-          new ContextlessRecursiveRegistry<>("Layout-Observer");
+      new ContextlessRecursiveRegistry<>("Layout-Observer");
 
   public LayoutManager() {
     layoutObservation.register(BoxBlock.class, new PropagationStrategy<>());
@@ -53,5 +52,18 @@ public class LayoutManager {
     for (LayoutLayer layer : layers) {
       layoutObservation.dispatch(layer);
     }
+  }
+
+  /**
+   * Sets the debug states for different internal handlers. For example, by it swaps out some
+   * standard renderers for debug renderers.
+   *
+   * @param debugEnable Enables or disables debug states.
+   */
+  public void setDebug(boolean debugEnable) {
+    layoutComposer.setDebug(debugEnable);
+
+    // not implemented
+    // inputManager.setDebug(debugEnable);
   }
 }

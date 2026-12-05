@@ -36,9 +36,6 @@ public class App {
 
   private final Workspace workspace;
 
-  private final ContextlessRecursiveRegistry<LayoutBlock> layoutObservation =
-      new ContextlessRecursiveRegistry<>("Layout-Observer");
-
   public App(int width, int height, boolean debug) {
     this.debug = debug;
 
@@ -58,8 +55,6 @@ public class App {
 
     // should probably be move somewhere else
     // this is just for a quick example
-    layoutObservation.register(BoxBlock.class, new PropagationStrategy<>());
-    layoutObservation.register(ToolButton.class, new ToolButtonObserver());
   }
 
   private void initializeLayout() {
@@ -143,7 +138,6 @@ public class App {
   public void run() {
     while (!WindowShouldClose()) {
       layoutManager.update();
-      layoutObservation.dispatch(root);
     }
     CloseWindow();
   }

@@ -6,4 +6,8 @@ package se.chalmers.group7.core.registries.rendering;
  * @param xPos Horizontal global rendering position.
  * @param yPos Vertical global rendering position.
  */
-public record DrawContext(int xPos, int yPos) {}
+public record DrawContext(int xPos, int yPos) {
+  public DrawContext() {
+    this(0, 0);
+  }
+}

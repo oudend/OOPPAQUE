@@ -39,6 +39,7 @@ public class App {
     this.height = height;
 
     InitWindow(this.width, this.height, "Demo");
+    SetExitKey(KEY_NULL);
 
     int workspaceWidth = 1920; // width - 40;//1920;F
     int workspaceHeight = 1080; // height-99;//

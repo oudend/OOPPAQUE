@@ -36,7 +36,7 @@ public class LayoutComposer {
     BeginDrawing();
     ClearBackground(BLANK);
     for (LayoutLayer l : layers) {
-      renderer.dispatch(l, new DrawContext(0, 0));
+      renderer.dispatch(l, new DrawContext());
     }
     EndDrawing();
   }
@@ -55,6 +55,7 @@ public class LayoutComposer {
 
   /**
    * Switches between using standard or debug renderers.
+   *
    * @param debugEnable
    */
   public void setDebug(boolean debugEnable) {

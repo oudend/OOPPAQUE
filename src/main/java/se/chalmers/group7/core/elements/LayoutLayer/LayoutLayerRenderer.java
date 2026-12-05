@@ -1,10 +1,10 @@
 package se.chalmers.group7.core.elements.LayoutLayer;
 
 import static com.raylib.Colors.WHITE;
-import static com.raylib.Raylib.*;
+import static com.raylib.Raylib.DrawTextureRec;
 import static com.raylib.Raylib.Vector2;
 
-import com.raylib.Raylib;
+import com.raylib.Raylib.Rectangle;
 import se.chalmers.group7.core.modes.ScissorMode;
 import se.chalmers.group7.core.modes.TextureMode;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
@@ -29,8 +29,7 @@ public class LayoutLayerRenderer implements RenderStrategy<LayoutLayer> {
     ScissorMode.end();
     TextureMode.end();
 
-    Raylib.Rectangle rect =
-        new Raylib.Rectangle().x(0).y(0).width(layer.getWidth()).height(-layer.getHeight());
+    Rectangle rect = new Rectangle().x(0).y(0).width(layer.getWidth()).height(-layer.getHeight());
     DrawTextureRec(
         layer.getCanvas().texture(), rect, new Vector2().x(layer.xPos).y(layer.yPos), WHITE);
   }

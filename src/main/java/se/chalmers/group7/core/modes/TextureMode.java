@@ -1,40 +1,71 @@
 package se.chalmers.group7.core.modes;
 
-import com.raylib.Raylib;
 import com.raylib.Raylib.RenderTexture;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.List;
 
-/**
- * TextureMode-stack for recursively beginning TextureMode. See Raylib-documentation on TextureMode.
- */
 public abstract class TextureMode {
-  /** ModeStack for TextureMode, using {@link RenderTexture} as its context-type. */
-  private static final ModeStack<RenderTexture> modeStack =
-      new ModeStack<>(Raylib::BeginTextureMode, Raylib::EndTextureMode);
-
-  /**
-   * Begin drawing to render texture.
-   *
-   * @param target RenderTexture to draw to.
-   */
-  public static void begin(RenderTexture target) {
-    modeStack.begin(target);
+  private record ModeManagers(
+      BlendModeManager blendMode,
+      Mode2DManager mode2D,
+      Mode3DManager mode3D,
+      ScissorModeManager scissorMode,
+      ShaderModeManager shaderMode) {
+    private ModeManagers() {
+      this(
+          new BlendModeManager(),
+          new Mode2DManager(),
+          new Mode3DManager(),
+          new ScissorModeManager(),
+          new ShaderModeManager());
+    }
   }
 
-  /**
-   * If there are more TextureMode-calls in the stack, end the current TextureMode and enter the
-   * TextureMode of the topmost element. Otherwise, end drawing to render texture.
-   */
+  private static final TextureModeManager textureMode = new TextureModeManager();
+  private static final Deque<ModeManagers> modes = new ArrayDeque<>(List.of(new ModeManagers()));
+
+  public static void begin(RenderTexture texture) {
+    // temporary solution
+    modes.peek().blendMode.disable();
+    modes.peek().mode2D.disable();
+    modes.peek().mode3D.disable();
+    modes.peek().scissorMode.disable();
+    modes.peek().shaderMode.disable();
+
+    textureMode.begin(texture);
+    modes.push(new ModeManagers());
+  }
+
   public static void end() {
-    modeStack.end();
+    textureMode.end();
+    modes.pop();
+
+    // temporary solution
+    modes.peek().blendMode.enable();
+    modes.peek().mode2D.enable();
+    modes.peek().mode3D.enable();
+    modes.peek().scissorMode.enable();
+    modes.peek().shaderMode.enable();
   }
 
-  /** Use to re-enable the TextureMode after calling disable. */
-  public static void enable() {
-    modeStack.enable();
+  static BlendModeManager getBlendMode() {
+    return modes.peek().blendMode();
   }
 
-  /** Use to temporarily disable the TextureMode. */
-  public static void disable() {
-    modeStack.disable();
+  static Mode2DManager getMode2D() {
+    return modes.peek().mode2D();
+  }
+
+  static Mode3DManager getMode3D() {
+    return modes.peek().mode3D();
+  }
+
+  static ScissorModeManager getScissorMode() {
+    return modes.peek().scissorMode();
+  }
+
+  static ShaderModeManager getShaderMode() {
+    return modes.peek().shaderMode();
   }
 }

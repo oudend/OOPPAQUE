@@ -36,7 +36,7 @@ final class ModeStack<T> {
    * @param t Begin-methods parameter/parameter-context.
    */
   public void begin(T t) {
-    end.run();
+    disable();
     begin.accept(t);
     stack.push(t);
   }

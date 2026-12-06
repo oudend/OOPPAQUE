@@ -23,6 +23,7 @@ import se.chalmers.group7.core.registries.ContextlessRecursiveRegistry;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
+import se.chalmers.group7.utils.NativeFileDialogs;
 
 public class App {
   private final boolean debug;
@@ -40,6 +41,8 @@ public class App {
       new ContextlessRecursiveRegistry<>("Layout-Observer");
 
   public App(int width, int height, boolean debug) {
+    NativeFileDialogs.initialize();
+
     this.debug = debug;
 
     this.width = width;
@@ -75,7 +78,8 @@ public class App {
             new BoxProperties().setBorderSize(5).setBorderColor(GRAY), width - 59, height - 70);
     BoxBlock topBar = new BoxBlock(new BoxProperties().setDirection(Direction.row), width, 70);
 
-    CanvasBlock canvas = new CanvasBlock(width, height, workspace);
+    // also needs to account for borderSize * 2, hence the - 10
+    CanvasBlock canvas = new CanvasBlock(width - 59 - 10, height - 70 - 10, workspace);
     canvas.addAction(new ACanvasInput(canvas));
     canvasBox.addChild(canvas);
 
@@ -145,6 +149,7 @@ public class App {
       layoutManager.update();
       layoutObservation.dispatch(root);
     }
+    NativeFileDialogs.dispose();
     CloseWindow();
   }
 }

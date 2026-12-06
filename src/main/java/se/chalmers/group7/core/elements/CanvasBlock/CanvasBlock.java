@@ -31,11 +31,13 @@ public class CanvasBlock extends LayoutBlock {
     Camera camera = workspace.getCamera();
 
     camera.reset();
+    //    Vector2 position = camera.screenToWorld(width*0.5f, height*0.5f);
     camera.setX((workspace.getWidth() - width) * 0.5f);
     camera.setY((workspace.getHeight() - height) * 0.5f);
 
     // computes the minimum zoom so make sure the entire workspace is in view, regardless of aspect
     // ratio.
+
     float zoom =
         Math.min(
             (float) width / (float) workspace.getWidth(),

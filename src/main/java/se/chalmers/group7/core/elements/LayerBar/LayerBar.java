@@ -2,6 +2,7 @@ package se.chalmers.group7.core.elements.LayerBar;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
@@ -33,8 +34,8 @@ public class LayerBar extends BoxBlock {
 
     observer.subscribe(() -> workspace.getLayers(), layer -> rebuild());
     // this should listen to draw operations instead...
-    //        observer.subscribe(() -> workspace.getActiveLayer().getCanvas().readPixels(), t ->
-    // rebuild(), Arrays::equals);
+    observer.subscribe(
+        () -> workspace.getActiveOperation().orElse(null), t -> rebuild(), Objects::equals);
 
     rebuild();
   }

@@ -1,6 +1,7 @@
 package se.chalmers.group7.core.workspace;
 
 import java.util.List;
+import java.util.Optional;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerManager;
@@ -150,6 +151,10 @@ public class Workspace {
 
   public void redo() {
     operationManager.redo();
+  }
+
+  public Optional<OperationManager.ActiveOperation> getActiveOperation() {
+    return operationManager.getActive();
   }
 
   /**

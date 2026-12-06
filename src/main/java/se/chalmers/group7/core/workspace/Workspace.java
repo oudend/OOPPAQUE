@@ -116,6 +116,10 @@ public class Workspace {
     return layerManager.getLayers();
   }
 
+  public Layer getActiveLayer() {
+    return layerManager.getActiveLayer();
+  }
+
   public Camera getCamera() {
     return camera;
   }
@@ -154,5 +158,9 @@ public class Workspace {
   // not very nice since the workspace shouldn't be coupled with Input stuff, but it works for now
   public void handleToolInput(Input input) {
     toolManager.onInput(input);
+  }
+
+  public void selectLayer(int layer) {
+    layerManager.setActiveLayer(layer);
   }
 }

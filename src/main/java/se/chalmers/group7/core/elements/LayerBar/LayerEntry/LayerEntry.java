@@ -1,0 +1,38 @@
+package se.chalmers.group7.core.elements.LayerBar.LayerEntry;
+
+import static com.raylib.Colors.BLACK;
+import static com.raylib.Colors.GRAY;
+
+import com.raylib.Raylib;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
+import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
+import se.chalmers.group7.core.elements.BoxBlock.Direction;
+import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
+import se.chalmers.group7.core.elements.TextBlock.TextBlock;
+import se.chalmers.group7.core.layers.Layer;
+
+public class LayerEntry extends BoxBlock {
+
+  /**
+   * Constructs an empty box block with the given properties and dimensions.
+   *
+   * @param width The total width of the block.
+   * @param height The total height of the block.
+   */
+  public LayerEntry(Layer layer, int width, int height) {
+    super(new BoxProperties().setDirection(Direction.row).setColor(GRAY), width, height);
+
+    Raylib.Image image = Raylib.LoadImageFromTexture(layer.getCanvas().getTexture());
+
+    Raylib.ImageFlipVertical(image);
+
+    int previewSize = Math.min(width, height);
+
+    ImageBlock imageBlock =
+        new ImageBlock(image, new BoxProperties().setMarginX(4), previewSize, previewSize);
+    TextBlock textBlock = new TextBlock("layer", 12, BLACK);
+
+    addChild(imageBlock);
+    addChild(textBlock);
+  }
+}

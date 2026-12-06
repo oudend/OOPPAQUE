@@ -1,0 +1,70 @@
+package se.chalmers.group7.core.elements.LayerBar;
+
+import java.util.ArrayList;
+import java.util.List;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
+import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
+import se.chalmers.group7.core.elements.BoxBlock.Direction;
+import se.chalmers.group7.core.elements.LayerBar.LayerEntry.ASelectLayer;
+import se.chalmers.group7.core.elements.LayerBar.LayerEntry.LayerEntry;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.layers.Layer;
+import se.chalmers.group7.core.observer.Observer;
+import se.chalmers.group7.core.workspace.Workspace;
+
+public class LayerBar extends BoxBlock {
+
+  Workspace workspace;
+
+  private final List<LayoutBlock> children = new ArrayList<>();
+
+  private final Observer observer = new Observer();
+
+  /**
+   * Constructs an empty box block with the given properties and dimensions.
+   *
+   * @param width The total width of the block.
+   * @param height The total height of the block.
+   */
+  public LayerBar(Workspace workspace, int width, int height) {
+    super(new BoxProperties().setDirection(Direction.column), width, height);
+
+    this.workspace = workspace;
+
+    observer.subscribe(() -> workspace.getLayers(), layer -> rebuild());
+    // this should listen to draw operations instead...
+    //        observer.subscribe(() -> workspace.getActiveLayer().getCanvas().readPixels(), t ->
+    // rebuild(), Arrays::equals);
+
+    rebuild();
+  }
+
+  public Observer getObserver() {
+    return observer;
+  }
+
+  private void rebuild() {
+    for (LayoutBlock child : children) {
+      removeChild(child);
+    }
+
+    children.clear();
+
+    List<Layer> layers = workspace.getLayers();
+
+    int layerHeight = 32;
+
+    for (int i = 0; i < layers.size(); i++) {
+
+      Layer layer = layers.get(i);
+
+      LayerEntry layerEntry = new LayerEntry(layer, width, layerHeight);
+
+      layerEntry.addAction(new ASelectLayer(workspace, i));
+
+      addChild(layerEntry);
+
+      children.add(layerEntry);
+    }
+  }
+}

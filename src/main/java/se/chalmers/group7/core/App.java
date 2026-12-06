@@ -12,6 +12,8 @@ import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.ColorPalette.ColorPalette;
 import se.chalmers.group7.core.elements.HelpButton.HelpButton;
 import se.chalmers.group7.core.elements.HelpPopup.HelpPopup;
+import se.chalmers.group7.core.elements.LayerBar.LayerBar;
+import se.chalmers.group7.core.elements.LayerBar.LayerBarObserver;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
@@ -60,6 +62,7 @@ public class App {
     // this is just for a quick example
     layoutObservation.register(BoxBlock.class, new PropagationStrategy<>());
     layoutObservation.register(ToolButton.class, new ToolButtonObserver());
+    layoutObservation.register(LayerBar.class, new LayerBarObserver());
   }
 
   private void initializeLayout() {
@@ -70,12 +73,20 @@ public class App {
     // contains sidebar + canvasblock
     BoxBlock mainPanel =
         new BoxBlock(new BoxProperties().setDirection(Direction.row), width, height - 59);
+
+    int layerBarWidth = 200;
+
     BoxBlock canvasBox =
         new BoxBlock(
-            new BoxProperties().setBorderSize(5).setBorderColor(GRAY), width - 59, height - 70);
+            new BoxProperties().setBorderSize(5).setBorderColor(GRAY),
+            width - 59 - layerBarWidth,
+            height - 70);
+
+    BoxBlock layerBar = new LayerBar(workspace, layerBarWidth, height - 70);
+
     BoxBlock topBar = new BoxBlock(new BoxProperties().setDirection(Direction.row), width, 70);
 
-    CanvasBlock canvas = new CanvasBlock(width, height, workspace);
+    CanvasBlock canvas = new CanvasBlock(width - 59 - layerBarWidth, height - 70, workspace);
     canvas.addAction(new ACanvasInput(canvas));
     canvasBox.addChild(canvas);
 
@@ -87,6 +98,7 @@ public class App {
 
     mainPanel.addChild(colorPalette);
     mainPanel.addChild(canvasBox);
+    mainPanel.addChild(layerBar);
 
     topBar.addChild(toolBar);
     topBar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));

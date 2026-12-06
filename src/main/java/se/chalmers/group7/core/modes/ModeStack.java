@@ -38,7 +38,7 @@ final class ModeStack<T> {
   public void begin(T t) {
     end.run();
     begin.accept(t);
-    stack.add(t);
+    stack.push(t);
   }
 
   /** End mode, and, if it exists, begin mode for the previous recursive mode-call. */
@@ -58,6 +58,7 @@ final class ModeStack<T> {
 
   /** Use to temporarily disable the mode. */
   public void disable() {
+    if (stack.isEmpty()) return;
     end.run();
   }
 

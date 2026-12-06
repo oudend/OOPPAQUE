@@ -6,24 +6,38 @@ import static com.raylib.Raylib.*;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.*;
-import se.chalmers.group7.core.workspace.Workspace;
-import se.chalmers.group7.core.workspace.WorkspaceData;
-import se.chalmers.group7.core.workspace.WorkspaceFactory;
-import se.chalmers.group7.core.workspace.WorkspaceRenderer;
+import se.chalmers.group7.core.workspace.*;
 
 /** main canvas for rendering the current workspace. */
-public class CanvasBlock extends LayoutBlock {
+public class CanvasBlock extends LayoutBlock implements WorkspaceListener {
   private WorkspaceRenderer renderer;
+  private WorkspaceManager manager;
   private Workspace workspace;
 
-  public CanvasBlock(int width, int height, Workspace workspace) {
+  public CanvasBlock(int width, int height, WorkspaceManager workspaceManager) {
     this.width = width;
     this.height = height;
 
+    //    this.workspace = workspace;
+    //    this.renderer = new WorkspaceRenderer(workspace, width, height);
+
+    manager = workspaceManager;
+    workspaceManager.addListener(this);
+    setWorkspace(workspaceManager.getWorkspace());
+
+    resetView();
+  }
+
+  private void setWorkspace(Workspace workspace) {
     this.workspace = workspace;
     this.renderer = new WorkspaceRenderer(workspace, width, height);
 
-    resetView();
+    render();
+  }
+
+  @Override
+  public void onWorkspaceChanged(Workspace oldWorkspace, Workspace newWorkspace) {
+    setWorkspace(newWorkspace);
   }
 
   public void resetView() {
@@ -68,9 +82,6 @@ public class CanvasBlock extends LayoutBlock {
   }
 
   public void setWorkspaceData(WorkspaceData data) {
-    workspace = WorkspaceFactory.fromData(data);
-    renderer = new WorkspaceRenderer(workspace, width, height);
-
-    render();
+    manager.setWorkspace(WorkspaceFactory.fromData(data));
   }
 }

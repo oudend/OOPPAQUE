@@ -23,6 +23,7 @@ import se.chalmers.group7.core.registries.ContextlessRecursiveRegistry;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
+import se.chalmers.group7.core.workspace.WorkspaceManager;
 import se.chalmers.group7.utils.NativeFileDialogs;
 
 public class App {
@@ -35,7 +36,7 @@ public class App {
   private LayoutBlock root;
   private LayoutLayer popupLayer;
 
-  private final Workspace workspace;
+  private final WorkspaceManager workspaceManager;
 
   private final ContextlessRecursiveRegistry<LayoutBlock> layoutObservation =
       new ContextlessRecursiveRegistry<>("Layout-Observer");
@@ -53,7 +54,10 @@ public class App {
     int workspaceWidth = 1920; // width - 40;//1920;F
     int workspaceHeight = 1080; // height-99;//
 
-    workspace = WorkspaceFactory.create(workspaceWidth, workspaceHeight, new Camera(0, 0, 0.5f));
+    Workspace workspace =
+        WorkspaceFactory.create(workspaceWidth, workspaceHeight, new Camera(0, 0, 0.5f));
+
+    workspaceManager = new WorkspaceManager(workspace);
 
     SetTargetFPS(60);
 
@@ -79,7 +83,7 @@ public class App {
     BoxBlock topBar = new BoxBlock(new BoxProperties().setDirection(Direction.row), width, 70);
 
     // also needs to account for borderSize * 2, hence the - 10
-    CanvasBlock canvas = new CanvasBlock(width - 59 - 10, height - 70 - 10, workspace);
+    CanvasBlock canvas = new CanvasBlock(width - 59 - 10, height - 70 - 10, workspaceManager);
     canvas.addAction(new ACanvasInput(canvas));
     canvasBox.addChild(canvas);
 
@@ -130,7 +134,7 @@ public class App {
    * @return the toolbar (along w/ tools)
    */
   private BoxBlock buildToolBar() {
-    return new ToolBar(workspace, width - 120, 70);
+    return new ToolBar(workspaceManager, width - 120, 70);
   }
 
   /**
@@ -140,7 +144,7 @@ public class App {
    */
   private BoxBlock buildColorPalette() {
     int colorPalettePadding = 12;
-    return new ColorPalette(workspace, width, height, colorPalettePadding);
+    return new ColorPalette(workspaceManager, width, height, colorPalettePadding);
   }
 
   /** Start and run the program-loop. */

@@ -4,7 +4,6 @@ import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
 import com.raylib.Raylib.Texture;
-import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -18,7 +17,7 @@ import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.OpacityAdjustable;
 import se.chalmers.group7.core.tools.Resizable;
 import se.chalmers.group7.core.tools.Tool;
-import se.chalmers.group7.core.workspace.ToolID;
+import se.chalmers.group7.core.tools.ToolID;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 import se.chalmers.group7.utils.NativeFileDialogs;

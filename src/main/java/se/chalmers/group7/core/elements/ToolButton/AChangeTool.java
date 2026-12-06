@@ -2,9 +2,11 @@ package se.chalmers.group7.core.elements.ToolButton;
 
 import se.chalmers.group7.core.input.MouseAction;
 import se.chalmers.group7.core.workspace.Workspace;
+import se.chalmers.group7.core.workspace.WorkspaceListener;
+import se.chalmers.group7.core.workspace.WorkspaceManager;
 
 /** Action for changing tool when clicking mouse-left. */
-public class AChangeTool extends MouseAction {
+public class AChangeTool extends MouseAction implements WorkspaceListener {
   Workspace workspace;
   String toolId;
 
@@ -15,8 +17,9 @@ public class AChangeTool extends MouseAction {
    * @param toolId The id of the tool to change to.
    * @see se.chalmers.group7.core.tools.ToolManager ToolManager
    */
-  public AChangeTool(Workspace workspace, String toolId) {
-    this.workspace = workspace;
+  public AChangeTool(WorkspaceManager workspaceManager, String toolId) {
+    this.workspace = workspaceManager.getWorkspace();
+    workspaceManager.addListener(this);
     this.toolId = toolId;
   }
 
@@ -24,5 +27,10 @@ public class AChangeTool extends MouseAction {
   @Override
   public void onMouseLeftDown() {
     workspace.selectTool(toolId);
+  }
+
+  @Override
+  public void onWorkspaceChanged(Workspace oldWorkspace, Workspace newWorkspace) {
+    this.workspace = newWorkspace;
   }
 }

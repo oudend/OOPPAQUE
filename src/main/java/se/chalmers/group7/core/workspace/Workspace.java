@@ -110,6 +110,14 @@ public class Workspace {
     layerManager.addLayer(layer);
   }
 
+  public void removeLayer(Layer layer) {
+    layerManager.removeLayer(layer);
+  }
+
+  public void removeLayer(int layerIndex) {
+    layerManager.removeLayer(layerIndex);
+  }
+
   /**
    * @return all the layers in the workspace in order of rendering.
    */
@@ -117,7 +125,7 @@ public class Workspace {
     return layerManager.getLayers();
   }
 
-  public Layer getActiveLayer() {
+  public Optional<Layer> getActiveLayer() {
     return layerManager.getActiveLayer();
   }
 

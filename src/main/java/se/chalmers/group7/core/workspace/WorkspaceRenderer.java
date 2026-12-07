@@ -11,6 +11,7 @@ import java.util.Optional;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.modes.TextureMode;
 import se.chalmers.group7.core.rendering.*;
+import se.chalmers.group7.core.rendering.overlays.ActiveLayerOverlay;
 import se.chalmers.group7.core.tools.ToolOverlaySource;
 
 /**
@@ -28,6 +29,7 @@ public class WorkspaceRenderer {
   private final SquarePatternRenderer transparencyPatternRenderer;
   private final LayerRenderer layerRenderer;
   private Raylib.RenderTexture compositeTexture;
+  private final ActiveLayerOverlay layerOverlay;
 
   /**
    * @param workspace the workspace to render.
@@ -40,6 +42,7 @@ public class WorkspaceRenderer {
     this.height = height;
     this.transparencyPatternRenderer = new SquarePatternRenderer();
     this.layerRenderer = new LayerRenderer(width, height);
+    this.layerOverlay = new ActiveLayerOverlay(workspace.getLayerManager());
 
     this.workspaceRenderer = new LayerRenderer(workspace.getWidth(), workspace.getHeight());
 
@@ -124,6 +127,8 @@ public class WorkspaceRenderer {
         WHITE);
 
     source.renderOverlay(workspace.getCamera(), width, height);
+
+    this.layerOverlay.render(workspace.getCamera(), width, height);
 
     TextureMode.end();
   }

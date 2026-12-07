@@ -41,9 +41,12 @@ public class PaintBucket implements Tool, ColorAdjustable {
   }
 
   public void onPointerDown(int x, int y) {
-    Layer activeLayer = layerManager.getActiveLayer();
+    if (layerManager.getActiveLayer().isEmpty()) return;
+    if (layerManager.getActiveCanvas().isEmpty()) return;
+
+    Layer activeLayer = layerManager.getActiveLayer().get();
     Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer, x, y);
-    Canvas canvas = layerManager.getActiveCanvas();
+    Canvas canvas = layerManager.getActiveCanvas().get();
 
     int canvasWidth = canvas.getWidth();
     int canvasHeight = canvas.getHeight();

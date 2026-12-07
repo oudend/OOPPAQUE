@@ -87,11 +87,12 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   }
 
   public void onPointerDown(int x, int y) {
+    if (layerManager.getActiveLayer().isEmpty()) return;
+    Layer activeLayer = layerManager.getActiveLayer().get();
+
     if (pointerDown) onPointerUp();
 
     pointerDown = true;
-
-    Layer activeLayer = layerManager.getActiveLayer();
 
     strokeCanvas = new RaylibCanvas(activeLayer.getWidth(), activeLayer.getHeight());
 
@@ -102,11 +103,12 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   }
 
   public void onPointerMove(int x, int y) {
+    if (layerManager.getActiveLayer().isEmpty()) return;
+    Layer activeLayer = layerManager.getActiveLayer().get();
+
     overlay.setMousePosition(new Raylib.Vector2().x(x).y(y));
 
     if (!pointerDown) return;
-
-    Layer activeLayer = layerManager.getActiveLayer();
 
     Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer, x, y);
 
@@ -116,9 +118,11 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   public void onPointerUp() {
     if (!pointerDown) return;
 
+    if (layerManager.getActiveCanvas().isEmpty()) return;
+
     Operation operation =
         new CanvasDrawOperation(
-            layerManager.getActiveCanvas(), getBlendingMode(), strokeCanvas.getTexture());
+            layerManager.getActiveCanvas().get(), getBlendingMode(), strokeCanvas.getTexture());
 
     operationManager.addOperation(operation);
 
@@ -131,10 +135,11 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   public Optional<Map<Layer, LayerPreview>> getLayerPreview() {
     if (strokeCanvas == null) return Optional.empty();
 
+    if (layerManager.getActiveLayer().isEmpty()) return Optional.empty();
+    Layer activeLayer = layerManager.getActiveLayer().get();
+
     return Optional.of(
-        Map.of(
-            layerManager.getActiveLayer(),
-            new LayerPreview(strokeCanvas.getTexture(), getBlendingMode())));
+        Map.of(activeLayer, new LayerPreview(strokeCanvas.getTexture(), getBlendingMode())));
   }
 
   @Override

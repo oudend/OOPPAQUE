@@ -6,8 +6,10 @@ import java.util.Objects;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
+import se.chalmers.group7.core.elements.LayerBar.LayerControls.LayerControls;
 import se.chalmers.group7.core.elements.LayerBar.LayerEntry.ASelectLayer;
 import se.chalmers.group7.core.elements.LayerBar.LayerEntry.LayerEntry;
+import se.chalmers.group7.core.elements.LayerBar.LayerSettings.LayerSettings;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.observer.Observer;
@@ -36,7 +38,8 @@ public class LayerBar extends BoxBlock {
     // this should listen to draw operations instead...
     observer.subscribe(
         () -> workspace.getActiveOperation().orElse(null), t -> rebuild(), Objects::equals);
-    observer.subscribe(() -> workspace.getActiveLayer(), t -> rebuild());
+    observer.subscribe(
+        () -> workspace.getActiveLayer().orElse(null), t -> rebuild(), Objects::equals);
 
     rebuild();
   }
@@ -56,18 +59,29 @@ public class LayerBar extends BoxBlock {
 
     int layerHeight = 32;
 
-    for (int i = 0; i < layers.size(); i++) {
+    if (workspace.getActiveLayer().isPresent()) {
+      Layer activeLayer = workspace.getActiveLayer().get();
 
-      Layer layer = layers.get(i);
+      LayerSettings settings = new LayerSettings(activeLayer.getLayerSettings(), width, 32);
 
-      LayerEntry layerEntry =
-          new LayerEntry(layer, width, layerHeight, layer == workspace.getActiveLayer());
+      addChild(settings);
+      children.add(settings);
 
-      layerEntry.addAction(new ASelectLayer(workspace, i));
+      for (int i = 0; i < layers.size(); i++) {
+        Layer layer = layers.get(i);
 
-      addChild(layerEntry);
+        LayerEntry layerEntry = new LayerEntry(layer, width, layerHeight, layer == activeLayer);
 
-      children.add(layerEntry);
+        layerEntry.addAction(new ASelectLayer(workspace, i));
+
+        addChild(layerEntry);
+        children.add(layerEntry);
+      }
     }
+
+    LayerControls controls = new LayerControls(workspace, width, layerHeight);
+
+    addChild(controls);
+    children.add(controls);
   }
 }

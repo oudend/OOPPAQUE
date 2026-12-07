@@ -89,6 +89,9 @@ public class MoveTool implements Tool {
     Raylib.Vector2 worldVector = camera.screenToWorld(x, y);
     Raylib.Vector2 screenVector = new Raylib.Vector2().x(x).y(y);
 
+    if (layerManager.getActiveLayer().isEmpty()) return;
+    Layer activeLayer = layerManager.getActiveLayer().get();
+
     List<Layer> intersectingLayers =
         LayerUtils.layerIntersection(layerManager.getLayers(), camera, x, y);
 
@@ -103,7 +106,7 @@ public class MoveTool implements Tool {
                 .toArray();
 
         if (indices.length > 0) {
-          int currentPosition = intersectingLayers.indexOf(layerManager.getActiveLayer());
+          int currentPosition = intersectingLayers.indexOf(activeLayer);
           activeLayerIndex =
               layerManager
                   .getLayers()
@@ -114,16 +117,14 @@ public class MoveTool implements Tool {
         // retain the active layer if the press also overlaps it.
 
         LayerUtils.Handle nearestHandle =
-            LayerUtils.getNearestHandle(
-                layerManager.getActiveLayer(), camera, worldVector.x(), worldVector.y());
+            LayerUtils.getNearestHandle(activeLayer, camera, worldVector.x(), worldVector.y());
 
         Raylib.Vector2 handleScreenCoords =
             camera.worldToScreen(nearestHandle.worldCoords().x(), nearestHandle.worldCoords().y());
 
         float handleDistance = Raylib.Vector2Distance(handleScreenCoords, screenVector);
 
-        if (LayerUtils.layerIntersects(
-                layerManager.getActiveLayer(), (int) worldVector.x(), (int) worldVector.y())
+        if (LayerUtils.layerIntersects(activeLayer, (int) worldVector.x(), (int) worldVector.y())
             || handleDistance <= 6f) activeLayerIndex = layerManager.getActiveLayerIndex();
       }
     }
@@ -134,7 +135,7 @@ public class MoveTool implements Tool {
 
     layerManager.setActiveLayer(activeLayerIndex);
 
-    Layer activeLayer = layerManager.getLayer(activeLayerIndex);
+    activeLayer = layerManager.getLayer(activeLayerIndex);
 
     movingHelper.selectLayer(activeLayer, x, y);
 
@@ -168,6 +169,9 @@ public class MoveTool implements Tool {
   public void onPointerMove(int x, int y) {
     if (activeLayerIndex == -1) return;
 
+    if (layerManager.getActiveLayer().isEmpty()) return;
+    Layer activeLayer = layerManager.getActiveLayer().get();
+
     switch (transformType) {
       case MOVE:
         movingHelper.move(x, y, snappingEnabled);
@@ -178,7 +182,7 @@ public class MoveTool implements Tool {
         alignmentOverlay.setLines(resizingHelper.getOverlayLines());
         break;
       case ROTATE:
-        RotationHelper.rotate(camera, layerManager.getActiveLayer(), x, y);
+        RotationHelper.rotate(camera, activeLayer, x, y);
         break;
     }
   }

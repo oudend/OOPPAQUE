@@ -1,6 +1,7 @@
 package se.chalmers.group7.core.modes;
 
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.function.Consumer;
 
 /**
@@ -10,7 +11,7 @@ import java.util.function.Consumer;
  */
 final class ModeStack<T> {
   /** Stack storing each loaded context. */
-  private final Stack<T> stack = new Stack<>();
+  private final Deque<T> stack = new ArrayDeque<>();
 
   /** The begin method to use. */
   private final Consumer<T> begin;
@@ -35,8 +36,9 @@ final class ModeStack<T> {
    * @param t Begin-methods parameter/parameter-context.
    */
   public void begin(T t) {
+    disable();
     begin.accept(t);
-    stack.add(t);
+    stack.push(t);
   }
 
   /** End mode, and, if it exists, begin mode for the previous recursive mode-call. */
@@ -56,6 +58,7 @@ final class ModeStack<T> {
 
   /** Use to temporarily disable the mode. */
   public void disable() {
+    if (stack.isEmpty()) return;
     end.run();
   }
 

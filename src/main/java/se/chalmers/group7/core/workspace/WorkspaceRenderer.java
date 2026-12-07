@@ -126,9 +126,9 @@ public class WorkspaceRenderer {
         0,
         WHITE);
 
-    source.renderOverlay(workspace.getCamera(), width, height);
-
     this.layerOverlay.render(workspace.getCamera(), width, height);
+
+    source.renderOverlay(workspace.getCamera(), width, height);
 
     TextureMode.end();
   }

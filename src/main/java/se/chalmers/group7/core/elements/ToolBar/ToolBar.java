@@ -14,19 +14,21 @@ import se.chalmers.group7.core.elements.ToolButton.AOnButtonInteraction;
 import se.chalmers.group7.core.elements.ToolButton.ToolButton;
 import se.chalmers.group7.core.tools.PaintBucket;
 import se.chalmers.group7.core.tools.PanningTool;
+import se.chalmers.group7.core.tools.ToolID;
 import se.chalmers.group7.core.tools.move.MoveTool;
 import se.chalmers.group7.core.tools.stroke.Brush;
 import se.chalmers.group7.core.tools.stroke.Eraser;
-import se.chalmers.group7.core.workspace.ToolID;
 import se.chalmers.group7.core.workspace.Workspace;
+import se.chalmers.group7.core.workspace.WorkspaceListener;
+import se.chalmers.group7.core.workspace.WorkspaceManager;
 
-public class ToolBar extends BoxBlock {
+public class ToolBar extends BoxBlock implements WorkspaceListener {
 
   final ArrayList<ToolButton> toolButtons = new ArrayList<>();
 
-  private final Workspace workspace;
+  private Workspace workspace;
 
-  public ToolBar(Workspace workspace, int width, int height) {
+  public ToolBar(WorkspaceManager workspaceManager, int width, int height) {
     super(
         new BoxProperties()
             .setColor(LIGHTGRAY)
@@ -36,13 +38,14 @@ public class ToolBar extends BoxBlock {
         width,
         height);
 
-    this.workspace = workspace;
+    this.workspace = workspaceManager.getWorkspace();
+    workspaceManager.addListener(this);
 
-    toolButtons.add(brushButton());
-    toolButtons.add(eraserButton());
-    toolButtons.add(paintBucketButton());
-    toolButtons.add(panningButton());
-    toolButtons.add(moveButton());
+    toolButtons.add(brushButton(workspaceManager));
+    toolButtons.add(eraserButton(workspaceManager));
+    toolButtons.add(paintBucketButton(workspaceManager));
+    toolButtons.add(panningButton(workspaceManager));
+    toolButtons.add(moveButton(workspaceManager));
 
     for (ToolButton t : toolButtons) {
       addChild(t);
@@ -50,8 +53,11 @@ public class ToolBar extends BoxBlock {
 
       // tool is not used here even if it's suboptimal because now it just checks every tool button
       // but it is only a proof of concept.
-      t.getObserver().subscribe(workspace::getActiveTool, tool -> onToolButtonClicked().accept(t));
+      t.getObserver()
+          .subscribe(() -> workspace.getActiveTool(), tool -> onToolButtonClicked().accept(t));
       t.addAction(new AOnButtonInteraction(t, onToolButtonClicked()));
+
+      onToolButtonClicked().accept(t);
     }
   }
 
@@ -83,25 +89,25 @@ public class ToolBar extends BoxBlock {
     }
   }
 
-  private ToolButton brushButton() {
+  private ToolButton brushButton(WorkspaceManager workspaceManager) {
     ToolButton brushButton =
         new ToolButton(
             newButtonProps(), height - 10, height - 10, loadImage("brush", ".png"), Brush.class);
 
-    brushButton.addAction(new AChangeTool(workspace, ToolID.BRUSH));
+    brushButton.addAction(new AChangeTool(workspaceManager, ToolID.BRUSH));
 
     return brushButton;
   }
 
-  private ToolButton eraserButton() {
+  private ToolButton eraserButton(WorkspaceManager workspaceManager) {
     ToolButton eraserButton =
         new ToolButton(
             newButtonProps(), height - 10, height - 10, loadImage("eraser", ".png"), Eraser.class);
-    eraserButton.addAction(new AChangeTool(workspace, ToolID.ERASER));
+    eraserButton.addAction(new AChangeTool(workspaceManager, ToolID.ERASER));
     return eraserButton;
   }
 
-  private ToolButton paintBucketButton() {
+  private ToolButton paintBucketButton(WorkspaceManager workspaceManager) {
     ToolButton paintBucketButton =
         new ToolButton(
             newButtonProps(),
@@ -109,11 +115,11 @@ public class ToolBar extends BoxBlock {
             height - 10,
             loadImage("bucket", ".png"),
             PaintBucket.class);
-    paintBucketButton.addAction(new AChangeTool(workspace, ToolID.PAINT_BUCKET));
+    paintBucketButton.addAction(new AChangeTool(workspaceManager, ToolID.PAINT_BUCKET));
     return paintBucketButton;
   }
 
-  private ToolButton panningButton() {
+  private ToolButton panningButton(WorkspaceManager workspaceManager) {
     ToolButton panningButton =
         new ToolButton(
             newButtonProps(),
@@ -121,15 +127,15 @@ public class ToolBar extends BoxBlock {
             height - 10,
             loadImage("panning", ".png"),
             PanningTool.class);
-    panningButton.addAction(new AChangeTool(workspace, ToolID.PAN));
+    panningButton.addAction(new AChangeTool(workspaceManager, ToolID.PAN));
     return panningButton;
   }
 
-  private ToolButton moveButton() {
+  private ToolButton moveButton(WorkspaceManager workspaceManager) {
     ToolButton moveButton =
         new ToolButton(
             newButtonProps(), height - 10, height - 10, loadImage("move", ".png"), MoveTool.class);
-    moveButton.addAction(new AChangeTool(workspace, ToolID.MOVE));
+    moveButton.addAction(new AChangeTool(workspaceManager, ToolID.MOVE));
 
     return moveButton;
   }
@@ -159,5 +165,10 @@ public class ToolBar extends BoxBlock {
         }
       }
     };
+  }
+
+  @Override
+  public void onWorkspaceChanged(Workspace oldWorkspace, Workspace newWorkspace) {
+    this.workspace = newWorkspace;
   }
 }

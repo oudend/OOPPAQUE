@@ -1,38 +1,23 @@
 package se.chalmers.group7.core.modes;
 
-import com.raylib.Raylib;
-
-/** BlendMode-stack for recursively beginning BlendMode See Raylib-documentation on BlendMode. */
-public abstract class BlendMode {
-  /** ModeStack for BlendMode, using {@link Integer} as its context-type. */
-  private static final ModeStack<Integer> modeStack =
-      new ModeStack<>(Raylib::BeginBlendMode, Raylib::EndBlendMode);
+/** Wrapper for recursively beginning Raylib blending mode within the current rendering target. */
+public final class BlendMode {
+  private BlendMode() {}
 
   /**
    * Begin blending mode (alpha, additive, multiplied, subtract, custom).
    *
-   * @param mode Mode to use.
+   * @param blendMode Mode to use.
    */
-  public static void begin(int mode) {
-    modeStack.begin(mode);
+  public static void begin(int blendMode) {
+    TextureMode.getBlendMode().begin(blendMode);
   }
 
   /**
-   * If there are more BlendMode-calls in the stack, end the current BlendMode and enter the
-   * BlendMode of the topmost element. Otherwise, end blending mode (reset to default: alpha
-   * blending)
+   * End the current blending mode and restore the previous one, if it exists. Otherwise, reset to
+   * default alpha blending.
    */
   public static void end() {
-    modeStack.end();
-  }
-
-  /** Use to re-enable the BlendMode after calling disable. */
-  public static void enable() {
-    modeStack.enable();
-  }
-
-  /** Use to temporarily disable the BlendMode. */
-  public static void disable() {
-    modeStack.disable();
+    TextureMode.getBlendMode().end();
   }
 }

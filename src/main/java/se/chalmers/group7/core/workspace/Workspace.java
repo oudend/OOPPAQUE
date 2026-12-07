@@ -118,6 +118,10 @@ public class Workspace {
     layerManager.removeLayer(layerIndex);
   }
 
+  public void swapLayers(int i, int j) {
+    layerManager.swapLayers(i, j);
+  }
+
   /**
    * @return all the layers in the workspace in order of rendering.
    */
@@ -127,6 +131,10 @@ public class Workspace {
 
   public Optional<Layer> getActiveLayer() {
     return layerManager.getActiveLayer();
+  }
+
+  public int getActiveLayerIndex() {
+    return layerManager.getActiveLayerIndex();
   }
 
   public Camera getCamera() {

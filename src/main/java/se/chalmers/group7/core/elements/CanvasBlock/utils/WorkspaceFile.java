@@ -1,60 +1,37 @@
 package se.chalmers.group7.core.elements.CanvasBlock.utils;
 
-import java.awt.FileDialog;
-import java.awt.Frame;
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 import se.chalmers.group7.core.workspace.WorkspaceSerializer;
+import se.chalmers.group7.utils.NativeFileDialogs;
 
 /** most likely temporary utility file for saving and loading workspace data. */
 public class WorkspaceFile {
 
-  private static final String EXTENSION = ".oopaque";
+  private static final String EXTENSION = "oopaque";
 
   public static void saveWorkspace(WorkspaceData data) throws IOException {
-    FileDialog dialog = new FileDialog((Frame) null, "Save Workspace", FileDialog.SAVE);
+    Path file = NativeFileDialogs.showDialog(NativeFileDialogs.DialogType.SAVE, List.of(EXTENSION));
 
-    dialog.setFile("workspace" + EXTENSION);
-
-    dialog.setFilenameFilter((dir, name) -> name.toLowerCase().endsWith(EXTENSION));
-
-    dialog.setVisible(true);
-
-    if (dialog.getFile() == null) {
+    if (file == null) {
       return;
     }
 
-    String filename = dialog.getFile();
-
-    if (!filename.toLowerCase().endsWith(EXTENSION)) {
-      filename += EXTENSION;
-    }
-
-    File file = new File(dialog.getDirectory(), filename);
-
     byte[] bytes = WorkspaceSerializer.serialize(data);
-
-    Files.write(file.toPath(), bytes);
+    Files.write(file, bytes);
   }
 
   public static WorkspaceData loadWorkspace() throws IOException {
-    FileDialog dialog = new FileDialog((Frame) null, "Open Workspace", FileDialog.LOAD);
+    Path file = NativeFileDialogs.showDialog(NativeFileDialogs.DialogType.OPEN, List.of(EXTENSION));
 
-    dialog.setFile("*" + EXTENSION);
-
-    dialog.setFilenameFilter((dir, name) -> name.toLowerCase().endsWith(EXTENSION));
-
-    dialog.setVisible(true);
-
-    if (dialog.getFile() == null) {
+    if (file == null) {
       return null;
     }
 
-    File file = new File(dialog.getDirectory(), dialog.getFile());
-
-    byte[] bytes = Files.readAllBytes(file.toPath());
+    byte[] bytes = Files.readAllBytes(file);
 
     return WorkspaceSerializer.deserialize(bytes);
   }

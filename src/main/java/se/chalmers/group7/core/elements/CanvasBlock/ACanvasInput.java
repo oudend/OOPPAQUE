@@ -4,9 +4,10 @@ import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
 import com.raylib.Raylib.Texture;
-import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.util.List;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 import se.chalmers.group7.core.elements.CanvasBlock.utils.WorkspaceFile;
 import se.chalmers.group7.core.input.Action;
@@ -16,9 +17,10 @@ import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.OpacityAdjustable;
 import se.chalmers.group7.core.tools.Resizable;
 import se.chalmers.group7.core.tools.Tool;
-import se.chalmers.group7.core.workspace.ToolID;
+import se.chalmers.group7.core.tools.ToolID;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceData;
+import se.chalmers.group7.utils.NativeFileDialogs;
 
 /**
  * handles inputs for a canvas by modifying a workspace.
@@ -51,19 +53,23 @@ public class ACanvasInput implements Action {
     Texture render = canvas.getWorkspaceRender();
 
     Raylib.Image image = LoadImageFromTexture(render);
-
-    FileDialog dialog = new FileDialog((Frame) null, "Save PNG Image", FileDialog.SAVE);
-
-    dialog.setFile("image.png");
-    dialog.setVisible(true);
-
     ImageFlipVertical(image);
 
-    if (dialog.getFile() != null) {
-      String directory = dialog.getDirectory();
-      String filename = dialog.getFile();
+    Path file =
+        NativeFileDialogs.showDialog(NativeFileDialogs.DialogType.SAVE, "image", List.of("png"));
 
-      File outputFile = new File(directory, filename);
+    //    FileDialog dialog = new FileDialog((Frame) null, "Save PNG Image", FileDialog.SAVE);
+
+    //    dialog.setFile("image.png");
+    //    dialog.setVisible(true);
+
+    if (file != null) { // dialog.getFile() != null) {
+      //      String directory = dialog.getDirectory();
+      //      String filename = dialog.getFile();
+      //
+      //      File outputFile = new File(directory, filename);
+
+      File outputFile = file.toFile();
 
       System.out.println("Save to: " + outputFile.getAbsolutePath());
 
@@ -82,16 +88,22 @@ public class ACanvasInput implements Action {
    * @see Workspace
    */
   private void addImage() {
-    FileDialog dialog = new FileDialog((Frame) null, "Select Image", FileDialog.LOAD);
+    //    FileDialog dialog = new FileDialog((Frame) null, "Select Image", FileDialog.LOAD);
 
-    dialog.setFile("*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.qoi;*.tga;*.psd;*.hdr;*.pic");
-    dialog.setVisible(true);
+    Path file =
+        NativeFileDialogs.showDialog(
+            NativeFileDialogs.DialogType.OPEN,
+            "image",
+            List.of("png", "jpg", "jpeg", "bmp", "gif", "qoi", "tga", "psd", "hdr", "pic"));
 
-    if (dialog.getFile() != null) {
-      String directory = dialog.getDirectory();
-      String filename = dialog.getFile();
+    //    dialog.setFile("*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.qoi;*.tga;*.psd;*.hdr;*.pic");
+    //    dialog.setVisible(true);
 
-      File inputFile = new File(directory, filename);
+    if (file != null) {
+      //      String directory = dialog.getDirectory();
+      //      String filename = dialog.getFile();
+
+      File inputFile = file.toFile(); // new File(directory, filename);
 
       System.out.println("Loading image: " + inputFile.getAbsolutePath());
 
@@ -174,6 +186,8 @@ public class ACanvasInput implements Action {
       } else if (IsKeyPressed(KEY_L)) {
         try {
           WorkspaceData data = WorkspaceFile.loadWorkspace();
+
+          if (data == null) throw new IOException("no data loaded");
 
           // probably this should be handled by some object that is above both canvas and
           // ACanvasInput

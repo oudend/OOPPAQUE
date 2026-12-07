@@ -2,6 +2,7 @@ package se.chalmers.group7.core.elements.HelpPopup;
 
 import static com.raylib.Colors.*;
 
+import java.util.Arrays;
 import se.chalmers.group7.core.LayoutManager;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
@@ -28,10 +29,16 @@ public class HelpPopup extends LayoutLayer {
     "O - Save workspace",
     "L - Load workspace",
     "Ctrl + Z - undo changes",
-    "Ctrl + Y - redo changes"
+    "Ctrl + Y - redo changes",
+    "Arrow down/up while hovering layers - layer reordering"
   };
 
-  private static final int commandHeight = (24 + 1) * commandStrings.length;
+  private static final int fontSize = 24;
+
+  private static final int commandHeight = (fontSize + 1) * commandStrings.length;
+
+  private static final int commandWidth =
+      Arrays.stream(commandStrings).mapToInt(String::length).max().orElse(0) * (13);
 
   /**
    * Constructs a help popup centered within the given dimensions.
@@ -51,13 +58,13 @@ public class HelpPopup extends LayoutLayer {
                 .setDirection(Direction.column)
                 .setPaddingX(8)
                 .setPaddingY(4),
-            width / 2,
+            commandWidth,
             commandHeight);
 
     for (String command : commandStrings) {
-      TextBlock commandBlock = new TextBlock(command, 24, WHITE);
+      TextBlock commandBlock = new TextBlock(command, fontSize, WHITE);
       popupBlock.addChild(commandBlock);
     }
-    super(popupBlock, width / 4, height / 4, width / 2, commandHeight);
+    super(popupBlock, width / 4, height / 4, commandWidth, commandHeight);
   }
 }

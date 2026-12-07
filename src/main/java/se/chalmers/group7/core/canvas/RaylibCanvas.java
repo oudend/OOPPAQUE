@@ -3,7 +3,9 @@ package se.chalmers.group7.core.canvas;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 import static se.chalmers.group7.core.canvas.utils.RaylibBlendModes.applyBlendMode;
+import static se.chalmers.group7.core.operations.utils.TextureDiffUtil.writePixels;
 
+import com.raylib.Raylib;
 import org.bytedeco.javacpp.BytePointer;
 import se.chalmers.group7.core.modes.BlendMode;
 import se.chalmers.group7.core.modes.TextureMode;
@@ -24,6 +26,26 @@ public class RaylibCanvas implements Canvas {
     this.height = height;
 
     renderTexture = LoadRenderTexture(this.width, this.height);
+  }
+
+  public CanvasData getData() {
+    return new CanvasData(width, height, readPixels());
+  }
+
+  public static RaylibCanvas fromData(CanvasData data) {
+    Raylib.Image image = GenImageColor(data.width(), data.height(), BLANK);
+
+    Raylib.Texture texture = LoadTextureFromImage(image);
+
+    UnloadImage(image);
+
+    writePixels(texture, data.textureBytes());
+
+    RaylibCanvas canvas = RaylibCanvas.fromTexture(texture);
+
+    UnloadTexture(texture);
+
+    return canvas;
   }
 
   /**

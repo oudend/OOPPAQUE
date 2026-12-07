@@ -6,6 +6,7 @@ import java.util.Objects;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
+import se.chalmers.group7.core.elements.LayerBar.LayerControls.ASwapLayers;
 import se.chalmers.group7.core.elements.LayerBar.LayerControls.LayerControls;
 import se.chalmers.group7.core.elements.LayerBar.LayerEntry.ASelectLayer;
 import se.chalmers.group7.core.elements.LayerBar.LayerEntry.LayerEntry;
@@ -14,8 +15,10 @@ import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.observer.Observer;
 import se.chalmers.group7.core.workspace.Workspace;
+import se.chalmers.group7.core.workspace.WorkspaceListener;
+import se.chalmers.group7.core.workspace.WorkspaceManager;
 
-public class LayerBar extends BoxBlock {
+public class LayerBar extends BoxBlock implements WorkspaceListener {
 
   Workspace workspace;
 
@@ -29,10 +32,11 @@ public class LayerBar extends BoxBlock {
    * @param width The total width of the block.
    * @param height The total height of the block.
    */
-  public LayerBar(Workspace workspace, int width, int height) {
+  public LayerBar(WorkspaceManager workspaceManager, int width, int height) {
     super(new BoxProperties().setDirection(Direction.column), width, height);
 
-    this.workspace = workspace;
+    this.workspace = workspaceManager.getWorkspace();
+    workspaceManager.addListener(this);
 
     observer.subscribe(() -> workspace.getLayers(), layer -> rebuild());
     // this should listen to draw operations instead...
@@ -49,6 +53,8 @@ public class LayerBar extends BoxBlock {
   }
 
   private void rebuild() {
+    actions.clear();
+
     for (LayoutBlock child : children) {
       removeChild(child);
     }
@@ -83,5 +89,13 @@ public class LayerBar extends BoxBlock {
 
     addChild(controls);
     children.add(controls);
+
+    addAction(new ASwapLayers(workspace));
+  }
+
+  @Override
+  public void onWorkspaceChanged(Workspace oldWorkspace, Workspace newWorkspace) {
+    workspace = newWorkspace;
+    rebuild();
   }
 }

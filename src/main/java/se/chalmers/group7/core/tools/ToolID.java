@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.workspace;
+package se.chalmers.group7.core.tools;
 
 /**
  * ToolID

@@ -1,15 +1,12 @@
 package se.chalmers.group7.core.layers;
 
-import static com.raylib.Colors.BLANK;
 import static com.raylib.Raylib.*;
-import static se.chalmers.group7.core.operations.utils.TextureDiffUtil.writePixels;
 
-import com.raylib.Raylib;
 import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 
 public class PixelLayer implements Layer {
-  private Canvas canvas;
+  private RaylibCanvas canvas;
   private int x;
   private int y;
   private int width;
@@ -18,7 +15,13 @@ public class PixelLayer implements Layer {
   private final LayerSettings layerSettings;
 
   public PixelLayer(
-      Canvas canvas, int x, int y, int width, int height, float rotation, LayerSettings settings) {
+      RaylibCanvas canvas,
+      int x,
+      int y,
+      int width,
+      int height,
+      float rotation,
+      LayerSettings settings) {
     this.x = x;
     this.y = y;
     this.width = width;
@@ -29,11 +32,11 @@ public class PixelLayer implements Layer {
     this.layerSettings = settings;
   }
 
-  public PixelLayer(Canvas canvas, int x, int y, int width, int height, float rotation) {
+  public PixelLayer(RaylibCanvas canvas, int x, int y, int width, int height, float rotation) {
     this(canvas, x, y, width, height, rotation, new LayerSettings());
   }
 
-  public PixelLayer(Canvas canvas) {
+  public PixelLayer(RaylibCanvas canvas) {
     this(canvas, 0, 0, canvas.getWidth(), canvas.getHeight(), 0f);
   }
 
@@ -46,7 +49,7 @@ public class PixelLayer implements Layer {
    * @see LayerData
    */
   public LayerData getData() {
-    return new LayerData(LayerTransform.from(this), canvas.readPixels(), layerSettings);
+    return new LayerData(LayerTransform.from(this), layerSettings, canvas.getData());
   }
 
   /**
@@ -55,16 +58,9 @@ public class PixelLayer implements Layer {
    * @see LayerData
    */
   public static PixelLayer fromData(LayerData data) {
-    Raylib.Image image = GenImageColor(data.transform().width(), data.transform().height(), BLANK);
-
-    Raylib.Texture texture = LoadTextureFromImage(image);
-
-    UnloadImage(image);
-
-    writePixels(texture, data.textureBytes());
 
     return new PixelLayer(
-        RaylibCanvas.fromTexture(texture),
+        RaylibCanvas.fromData(data.canvasData()),
         data.transform().x(),
         data.transform().y(),
         data.transform().width(),

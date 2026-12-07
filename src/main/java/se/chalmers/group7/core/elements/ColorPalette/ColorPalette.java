@@ -10,7 +10,7 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.CanvasBlock.AChangeColor;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
-import se.chalmers.group7.core.workspace.Workspace;
+import se.chalmers.group7.core.workspace.WorkspaceManager;
 
 /**
  * Represents a palette of selectable colors from {@link OopaqueColor}. Selecting a color changes
@@ -25,7 +25,7 @@ public class ColorPalette extends BoxBlock {
    * @param height The height of the palette.
    * @param padding The vertical padding of the palette.
    */
-  public ColorPalette(Workspace workspace, int width, int height, int padding) {
+  public ColorPalette(WorkspaceManager workspaceManager, int width, int height, int padding) {
     super(
         new BoxProperties()
             .setColor(LIGHTGRAY)
@@ -52,7 +52,7 @@ public class ColorPalette extends BoxBlock {
               colorBlockSize + 2 * colorSpacing,
               colorBlockSize);
 
-      colorBlock.addAction(new AChangeColor(workspace, color));
+      colorBlock.addAction(new AChangeColor(workspaceManager, color));
 
       addChild(colorBlock);
     }

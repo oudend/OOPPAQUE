@@ -4,7 +4,6 @@ import static com.raylib.Colors.WHITE;
 import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
-import se.chalmers.group7.core.modes.ScissorMode;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 import se.chalmers.group7.core.registries.rendering.RenderStrategy;
 
@@ -21,9 +20,7 @@ public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
    */
   @Override
   public void execute(CanvasBlock canvas, RenderContext context) {
-    ScissorMode.disable();
     canvas.render();
-    ScissorMode.enable();
     Texture texture = canvas.getRenderer().getTexture();
     if (texture == null) return;
 

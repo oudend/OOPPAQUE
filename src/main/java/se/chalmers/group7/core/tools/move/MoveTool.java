@@ -112,9 +112,19 @@ public class MoveTool implements Tool {
         }
       } else {
         // retain the active layer if the press also overlaps it.
+
+        LayerUtils.Handle nearestHandle =
+            LayerUtils.getNearestHandle(
+                layerManager.getActiveLayer(), camera, worldVector.x(), worldVector.y());
+
+        Raylib.Vector2 handleScreenCoords =
+            camera.worldToScreen(nearestHandle.worldCoords().x(), nearestHandle.worldCoords().y());
+
+        float handleDistance = Raylib.Vector2Distance(handleScreenCoords, screenVector);
+
         if (LayerUtils.layerIntersects(
-            layerManager.getActiveLayer(), (int) worldVector.x(), (int) worldVector.y()))
-          activeLayerIndex = layerManager.getActiveLayerIndex();
+                layerManager.getActiveLayer(), (int) worldVector.x(), (int) worldVector.y())
+            || handleDistance <= 6f) activeLayerIndex = layerManager.getActiveLayerIndex();
       }
     }
 

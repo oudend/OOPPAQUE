@@ -36,6 +36,7 @@ public class LayerBar extends BoxBlock {
     // this should listen to draw operations instead...
     observer.subscribe(
         () -> workspace.getActiveOperation().orElse(null), t -> rebuild(), Objects::equals);
+    observer.subscribe(() -> workspace.getActiveLayer(), t -> rebuild());
 
     rebuild();
   }
@@ -59,7 +60,8 @@ public class LayerBar extends BoxBlock {
 
       Layer layer = layers.get(i);
 
-      LayerEntry layerEntry = new LayerEntry(layer, width, layerHeight);
+      LayerEntry layerEntry =
+          new LayerEntry(layer, width, layerHeight, layer == workspace.getActiveLayer());
 
       layerEntry.addAction(new ASelectLayer(workspace, i));
 

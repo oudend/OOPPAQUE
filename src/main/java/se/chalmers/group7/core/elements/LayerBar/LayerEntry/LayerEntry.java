@@ -1,7 +1,6 @@
 package se.chalmers.group7.core.elements.LayerBar.LayerEntry;
 
-import static com.raylib.Colors.BLACK;
-import static com.raylib.Colors.GRAY;
+import static com.raylib.Colors.*;
 
 import com.raylib.Raylib;
 import java.awt.*;
@@ -20,8 +19,15 @@ public class LayerEntry extends BoxBlock {
    * @param width The total width of the block.
    * @param height The total height of the block.
    */
-  public LayerEntry(Layer layer, int width, int height) {
-    super(new BoxProperties().setDirection(Direction.row).setColor(GRAY), width, height);
+  public LayerEntry(Layer layer, int width, int height, boolean active) {
+    super(
+        new BoxProperties()
+            .setDirection(Direction.row)
+            .setColor(GRAY)
+            .setBorderColor(BLUE)
+            .setBorderSize(active ? 4 : 0),
+        width,
+        height);
 
     int previewSize = Math.min(width, height);
 

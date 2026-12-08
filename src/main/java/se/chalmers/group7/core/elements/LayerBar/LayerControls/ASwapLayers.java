@@ -19,14 +19,10 @@ public class ASwapLayers implements Action {
 
     int index = workspace.getActiveLayerIndex();
 
-    if (Raylib.IsKeyPressed(Raylib.KEY_UP)) {
-      if (index <= 0) return;
-      workspace.swapLayers(index, index - 1);
-      workspace.selectLayer(index - 1);
-    } else if (Raylib.IsKeyPressed(Raylib.KEY_DOWN)) {
-      if (index >= workspace.getLayers().size() - 1) return;
-      workspace.swapLayers(index, index + 1);
-      workspace.selectLayer(index + 1);
+    if (Raylib.IsKeyPressed(Raylib.KEY_DOWN)) {
+      LayerControlsUtils.swapDown(workspace);
+    } else if (Raylib.IsKeyPressed(Raylib.KEY_UP)) {
+      LayerControlsUtils.swapUp(workspace);
     }
   }
 }

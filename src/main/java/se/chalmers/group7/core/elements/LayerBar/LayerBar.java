@@ -64,28 +64,40 @@ public class LayerBar extends BoxBlock implements WorkspaceListener {
     List<Layer> layers = workspace.getLayers();
 
     int layerHeight = 32;
+    int controlsHeight = 32;
+
+    // Calculate available height for the layers
+    int layersHeight = height - controlsHeight;
+
+    // Create the layers container
+    BoxBlock layersContainer =
+        new BoxBlock(new BoxProperties().setDirection(Direction.column), width, layersHeight);
 
     if (workspace.getActiveLayer().isPresent()) {
       Layer activeLayer = workspace.getActiveLayer().get();
 
-      LayerSettings settings = new LayerSettings(activeLayer.getLayerSettings(), width, 32);
+      LayerSettings settings =
+          new LayerSettings(activeLayer.getLayerSettings(), width, layerHeight);
 
-      addChild(settings);
-      children.add(settings);
+      layersContainer.addChild(settings);
 
-      for (int i = 0; i < layers.size(); i++) {
+      for (int i = layers.size() - 1; i >= 0; i--) {
         Layer layer = layers.get(i);
 
         LayerEntry layerEntry = new LayerEntry(layer, width, layerHeight, layer == activeLayer);
 
         layerEntry.addAction(new ASelectLayer(workspace, i));
 
-        addChild(layerEntry);
-        children.add(layerEntry);
+        layersContainer.addChild(layerEntry);
       }
     }
 
-    LayerControls controls = new LayerControls(workspace, width, layerHeight);
+    // Add the layers container
+    addChild(layersContainer);
+    children.add(layersContainer);
+
+    // Add controls at the bottom
+    LayerControls controls = new LayerControls(workspace, width, controlsHeight);
 
     addChild(controls);
     children.add(controls);

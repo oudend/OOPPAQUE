@@ -17,6 +17,7 @@ import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.elements.ToolButton.ToolButton;
 import se.chalmers.group7.core.elements.ToolButton.ToolButtonObserver;
+import se.chalmers.group7.core.elements.ToolSettings.ToolSettings;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.registries.ContextlessRecursiveRegistry;
@@ -141,6 +142,9 @@ public class App {
 
     popupLayer = buildHelpPopUp();
 
+    //hard coded 
+    BoxBlock toolSettings = new ToolSettings(workspaceManager, width - 120, height);
+    topbar.addChild(toolSettings);
     topbar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
 
     return topbar;

@@ -39,6 +39,7 @@ public class Observer {
       this.supplier = supplier;
       this.consumer = consumer;
       this.equality = equality;
+      previous = supplier.get();
     }
 
     void poll() {

@@ -145,16 +145,6 @@ public class App {
     return topbar;
   }
 
-  /**
-   * helper method for building a color-palette
-   *
-   * @return The color palette (along w/ color-swatches)
-   */
-  private BoxBlock buildColorPalette() {
-    int colorPalettePadding = 12;
-    return new ColorPalette(workspaceManager, width - 120, height, colorPalettePadding);
-  }
-
   /** Start and run the program-loop. */
   public void run() {
     while (!WindowShouldClose()) {

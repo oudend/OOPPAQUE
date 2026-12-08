@@ -48,9 +48,9 @@ public class ColorPalette extends BoxBlock {
                   .setColor(color)
                   .setBorderColor(BLACK)
                   .setBorderSize(5)
-                  .setMarginX(colorSpacing),
+                  .setMarginX(3),
               colorBlockSize + 2 * colorSpacing,
-              colorBlockSize);
+                  colorBlockSize + 2 * colorSpacing);
 
       colorBlock.addAction(new AChangeColor(workspaceManager, color));
 

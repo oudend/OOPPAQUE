@@ -143,7 +143,7 @@ public class App {
    */
   private BoxBlock buildColorPalette() {
     int colorPalettePadding = 12;
-    return new ColorPalette(workspaceManager, width, height, colorPalettePadding);
+    return new ColorPalette(workspaceManager, width - 120, height, colorPalettePadding);
   }
 
   /** Start and run the program-loop. */

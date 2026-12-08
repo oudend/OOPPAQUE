@@ -32,8 +32,8 @@ public class ColorPalette extends BoxBlock {
             .setBorderColor(BLACK)
             .setBorderSize(3)
             .setPaddingY(padding)
-            .setDirection(Direction.column),
-        59,
+            .setDirection(Direction.row),
+        width,
         height);
 
     Color[] colors = OopaqueColor.allColors();

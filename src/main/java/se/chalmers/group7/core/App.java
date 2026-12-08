@@ -92,10 +92,10 @@ public class App {
     BoxBlock toolBar = buildToolBar();
     BoxBlock colorPalette = buildColorPalette();
 
-    mainPanel.addChild(colorPalette);
+    mainPanel.addChild(toolBar);
     mainPanel.addChild(canvasBox);
 
-    topBar.addChild(toolBar);
+    topBar.addChild(colorPalette);
     topBar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
 
     rootBox.addChild(topBar);
@@ -133,7 +133,7 @@ public class App {
    * @return the toolbar (along w/ tools)
    */
   private BoxBlock buildToolBar() {
-    return new ToolBar(workspaceManager, width - 120, 70);
+    return new ToolBar(workspaceManager, 70, height);
   }
 
   /**

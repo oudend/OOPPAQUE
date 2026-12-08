@@ -70,17 +70,24 @@ public class App {
   }
 
   private void initializeLayout() {
-    BoxBlock rootBox =
+    BoxBlock window =
         new BoxBlock(
             new BoxProperties().setColor(DARKGRAY).setDirection(Direction.column), width, height);
 
-    // contains sidebar + canvasblock
+    BoxBlock topBar = new BoxBlock(new BoxProperties().setDirection(Direction.row), width, 70);
+
     BoxBlock mainPanel =
         new BoxBlock(new BoxProperties().setDirection(Direction.row), width, height - 59);
+
+    BoxBlock toolBar = new ToolBar(workspaceManager, 70, height);
+
     BoxBlock canvasBox =
         new BoxBlock(
-            new BoxProperties().setBorderSize(5).setBorderColor(GRAY), width - 59, height - 70);
-    BoxBlock topBar = new BoxBlock(new BoxProperties().setDirection(Direction.row), width, 70);
+            new BoxProperties().setBorderSize(5).setBorderColor(GRAY), width - 59 - 150, height - 70);
+
+    BoxBlock optionPanel = new BoxBlock(new BoxProperties().setColor(DARKBLUE), 150, height);
+
+    BoxBlock colorPalette = new ColorPalette(workspaceManager, width - 120, height, 12);
 
     // also needs to account for borderSize * 2, hence the - 10
     CanvasBlock canvas = new CanvasBlock(width - 59 - 10, height - 70 - 10, workspaceManager);
@@ -89,19 +96,17 @@ public class App {
 
     popupLayer = buildHelpPopUp();
 
-    BoxBlock toolBar = buildToolBar();
-    BoxBlock colorPalette = buildColorPalette();
-
     mainPanel.addChild(toolBar);
     mainPanel.addChild(canvasBox);
+    mainPanel.addChild(optionPanel);
 
     topBar.addChild(colorPalette);
     topBar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
 
-    rootBox.addChild(topBar);
-    rootBox.addChild(mainPanel);
+    window.addChild(topBar);
+    window.addChild(mainPanel);
 
-    root = rootBox;
+    root = window;
     if (debug) {
       root.addAction(
           new Action() {

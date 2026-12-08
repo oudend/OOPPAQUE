@@ -20,6 +20,10 @@ public class TextBlock extends LayoutBlock {
     this.height = fontSize;
   }
 
+  public void setText(String text) {
+    this.text = text;
+  }
+
   //  @Override
   //  public void draw(int xPos, int yPos) {
   //    DrawText(text, xPos, yPos, fontSize, drawColor);

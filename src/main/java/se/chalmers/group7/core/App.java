@@ -14,6 +14,8 @@ import se.chalmers.group7.core.elements.HelpButton.HelpButton;
 import se.chalmers.group7.core.elements.HelpPopup.HelpPopup;
 import se.chalmers.group7.core.elements.LayerBar.LayerBar;
 import se.chalmers.group7.core.elements.LayerBar.LayerBarObserver;
+import se.chalmers.group7.core.elements.LayerBar.LayerSettings.LayerSettings;
+import se.chalmers.group7.core.elements.LayerBar.LayerSettings.LayerSettingsObserver;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
@@ -53,8 +55,8 @@ public class App {
 
     InitWindow(this.width, this.height, "Demo");
 
-    int workspaceWidth = 1920; // width - 40;//1920;F
-    int workspaceHeight = 1080; // height-99;//
+    int workspaceWidth = 751; // width - 40;//1920;
+    int workspaceHeight = 1200; // height-99;//
 
     Workspace workspace =
         WorkspaceFactory.create(workspaceWidth, workspaceHeight, new Camera(0, 0, 0.5f));
@@ -70,6 +72,7 @@ public class App {
     layoutObservation.register(BoxBlock.class, new PropagationStrategy<>());
     layoutObservation.register(ToolButton.class, new ToolButtonObserver());
     layoutObservation.register(LayerBar.class, new LayerBarObserver());
+    layoutObservation.register(LayerSettings.class, new LayerSettingsObserver());
   }
 
   private void initializeLayout() {

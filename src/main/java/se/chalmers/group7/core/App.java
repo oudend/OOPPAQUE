@@ -115,7 +115,7 @@ public class App {
     BoxBlock canvasBox =
         new BoxBlock(
             new BoxProperties().setBorderSize(5).setBorderColor(GRAY),
-            width - 59 - 250, // - toolBarWidth - optionPanelWidth
+            width - 59 - 210, // - toolBarWidth - optionPanelWidth
             height - 70);
 
     BoxBlock optionPanel = new BoxBlock(new BoxProperties().setColor(DARKBLUE), 210, height);

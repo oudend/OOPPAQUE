@@ -1,4 +1,4 @@
-package se.chalmers.group7;
+package se.chalmers.group7.observer;
 
 import static org.junit.jupiter.api.Assertions.*;
 

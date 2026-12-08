@@ -2,6 +2,7 @@ package se.chalmers.group7.core.elements.TextBlock;
 
 import static com.raylib.Raylib.*;
 
+import com.raylib.Raylib.Vector2;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 import se.chalmers.group7.core.registries.rendering.RenderStrategy;
 
@@ -18,11 +19,12 @@ public class TextBlockRenderer implements RenderStrategy<TextBlock> {
    */
   @Override
   public void execute(TextBlock textBlock, RenderContext renderContext) {
-    DrawText(
+    DrawTextEx(
+        textBlock.textFont,
         textBlock.text,
-        renderContext.getContext().xPos(),
-        renderContext.getContext().yPos(),
+        new Vector2().x(renderContext.getContext().xPos()).y(renderContext.getContext().yPos()),
         textBlock.fontSize,
+        1,
         textBlock.drawColor);
   }
 }

@@ -90,7 +90,6 @@ public class App {
     popupLayer = buildHelpPopUp();
 
     BoxBlock toolBar = buildToolBar();
-
     BoxBlock colorPalette = buildColorPalette();
 
     mainPanel.addChild(colorPalette);

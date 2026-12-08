@@ -114,12 +114,15 @@ public class App {
     BoxBlock canvasBox =
         new BoxBlock(
             new BoxProperties().setBorderSize(5).setBorderColor(GRAY),
-            width - 59 - 150,
+            width - 59 - 250, // - toolBarWidth - optionPanelWidth
             height - 70);
 
-    BoxBlock optionPanel = new BoxBlock(new BoxProperties().setColor(DARKBLUE), 150, height);
+    BoxBlock optionPanel = new BoxBlock(new BoxProperties().setColor(DARKBLUE), 210, height);
 
-    BoxBlock toolBar = new ToolBar(workspaceManager, 70, height);
+    BoxBlock toolBar = new ToolBar(workspaceManager, 59, height);
+
+    BoxBlock colorPalette = new ColorPalette(workspaceManager, 210, 59);
+    optionPanel.addChild(colorPalette);
 
     mainPanel.addChild(toolBar);
     mainPanel.addChild(canvasBox);
@@ -138,8 +141,6 @@ public class App {
 
     popupLayer = buildHelpPopUp();
 
-    BoxBlock colorPalette = new ColorPalette(workspaceManager, width - 120, height, 12);
-    topbar.addChild(colorPalette);
     topbar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
 
     return topbar;

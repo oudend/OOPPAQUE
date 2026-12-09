@@ -9,7 +9,7 @@ import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.BoxBlock.PropagationStrategy;
 import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
-import se.chalmers.group7.core.elements.ColorPalette.ColorPalette;
+import se.chalmers.group7.core.elements.ColorPicker.ColorPicker;
 import se.chalmers.group7.core.elements.HelpButton.HelpButton;
 import se.chalmers.group7.core.elements.HelpPopup.HelpPopup;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
@@ -139,7 +139,7 @@ public class App {
 
     popupLayer = buildHelpPopUp();
 
-    //hard coded 
+    // hard coded
     BoxBlock toolSettings = new ToolSettings(workspaceManager, width - 120, height);
     topbar.addChild(toolSettings);
     topbar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
@@ -148,11 +148,11 @@ public class App {
   }
 
   private BoxBlock buildOptionPanel() {
-    BoxBlock optionPanel = new BoxBlock(new BoxProperties().setColor(DARKBLUE), 210, height);
-    BoxBlock colorPalette = new ColorPalette(workspaceManager, 210, 59);
+    BoxBlock optionPanel = new BoxBlock(new BoxProperties().setColor(DARKBLUE).setDirection(Direction.column), 210, height);
+    BoxBlock colorPicker = new ColorPicker(workspaceManager, 210, 200);
 
-    optionPanel.addChild(colorPalette);
-    return  optionPanel;
+    optionPanel.addChild(colorPicker);
+    return optionPanel;
   }
 
   /** Start and run the program-loop. */

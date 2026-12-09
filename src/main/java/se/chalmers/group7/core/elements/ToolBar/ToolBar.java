@@ -1,6 +1,7 @@
 package se.chalmers.group7.core.elements.ToolBar;
 
 import static com.raylib.Colors.*;
+import static com.raylib.Raylib.ColorBrightness;
 
 import com.raylib.Raylib;
 import java.io.IOException;
@@ -158,8 +159,10 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
         BoxProperties props = t.getProperties();
         if (t.getAssociatedToolClass() == workspace.getActiveTool().getClass()) {
           props.setBorderSize(increasedBorderSize);
+          props.setColor(ColorBrightness(LIGHTGRAY, -0.3f));
         } else {
           props.setBorderSize(defaultBorderSize);
+          props.setColor(LIGHTGRAY);
         }
       }
     };

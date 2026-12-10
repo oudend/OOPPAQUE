@@ -2,8 +2,6 @@ package se.chalmers.group7.core.elements.BarSlider;
 
 import static com.raylib.Colors.BLACK;
 import static com.raylib.Colors.WHITE;
-import static com.raylib.Raylib.IsMouseButtonDown;
-import static com.raylib.Raylib.MOUSE_BUTTON_LEFT;
 
 import com.raylib.Raylib;
 import com.raylib.Raylib.Rectangle;
@@ -31,6 +29,8 @@ public class BarSlider extends LayoutBlock {
   private float value = min;
 
   private float divide;
+
+  boolean active = false;
 
   Rectangle sliderButton;
 
@@ -99,6 +99,15 @@ public class BarSlider extends LayoutBlock {
     return this;
   }
 
+  public void setValue(float value) {
+    this.value = Math.clamp(value, min, max);
+
+    float normalized = (this.value - min) / (max - min);
+
+    addPosX =
+        Math.clamp((int) (topLeftX + normalized * width), 0, width - (int) sliderButton.width());
+  }
+
   /**
    * Returns the currently selected value.
    *
@@ -115,9 +124,13 @@ public class BarSlider extends LayoutBlock {
    * @param input The input relative to the slider.
    */
   public void moveSliderBar(Input input) {
-    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+    if (input.mouseLeft().hold()) {
       addPosX = Math.clamp((int) input.xPos() - topLeftX, 0, width - (int) sliderButton.width());
       value = min + (float) addPosX / divide;
     }
+  }
+
+  public boolean getActive() {
+    return active;
   }
 }

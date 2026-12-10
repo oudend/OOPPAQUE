@@ -19,9 +19,10 @@ public class ColorPicker extends BoxBlock {
   private static final int PREVIEW_HEIGHT = 30;
   private static final int PREVIEW_BORDER = 2;
   private static final int PALETTE_HEIGHT = 50; // 25 px / row
-
   private final ColorWheel colorWheel;
-  private final BoxProperties previewProperties;
+  private final ColorSliders sliders;
+
+  BoxProperties previewProperties;
 
   public ColorPicker(WorkspaceManager workspaceManager, int width, int height) {
     super(
@@ -56,9 +57,11 @@ public class ColorPicker extends BoxBlock {
                 .getSettings()
                 .updateSettingIfExists(CommonStrokeSettings.COLOR, _ -> color);
 
+    observer.subscribe(activeColor, this::colorChanged, ColorPicker::sameRgba);
+
     previewProperties =
         new BoxProperties()
-            .setColor(copyColor(activeColor.get()))
+            .setColor(activeColor.get())
             .setBorderColor(DARKGRAY)
             .setBorderSize(PREVIEW_BORDER);
 
@@ -66,45 +69,30 @@ public class ColorPicker extends BoxBlock {
 
     colorWheel = new ColorWheel(innerWidth, 64, innerWidth - 50f, 0f);
 
-    // 1. Wheel -> Workspace: Push color ONLY when the user is actively using the wheel
-    colorWheel.addAction(input -> {
-      if (colorWheel.isActive()) {
-        Raylib.Color wheelColor = colorWheel.getColor();
+    observer.subscribe(
+        colorWheel::getColor,
+        color -> {
+          if (sameRgb(activeColor.get(), color)) return;
+          color.a(activeColor.get().a());
+          setColor.accept(color);
+        },
+        ColorPicker::sameRgb);
 
-        // Create a defensive copy and preserve alpha
-        Raylib.Color newColor =
-            new Raylib.Color()
-                .r(wheelColor.r())
-                .g(wheelColor.g())
-                .b(wheelColor.b())
-                .a(activeColor.get().a());
+    sliders = new ColorSliders(innerWidth, slidersHeight);
 
-        setColor.accept(newColor);
-      }
-    });
-
-    // 2. Workspace -> Preview & Wheel: Observe workspace changes
-    observer.subscribe(activeColor, this::colorChanged, ColorPicker::sameRgba);
+    observer.subscribe(
+        sliders::getColor,
+        color -> {
+          if (sameRgb(activeColor.get(), color)) return;
+          color.a(activeColor.get().a());
+          setColor.accept(color);
+        },
+        ColorPicker::sameRgb);
 
     addChild(preview);
-    addChild(new ColorSliders(innerWidth, slidersHeight));
+    addChild(sliders);
     addChild(new ColorPalette(workspaceManager, innerWidth, PALETTE_HEIGHT));
     addChild(colorWheel);
-  }
-
-  private void colorChanged(Raylib.Color color) {
-    previewProperties.setColor(color);
-
-    // Only update the wheel from an external source if:
-    // 1. The user is not currently dragging the wheel.
-    // 2. The wheel does not already represent this RGB color (prevents HSV rounding drift).
-    if (!colorWheel.isActive() && !sameRgb(colorWheel.getColor(), color)) {
-      colorWheel.fromColor(color);
-    }
-  }
-
-  private static Raylib.Color copyColor(Raylib.Color c) {
-    return new Raylib.Color().r(c.r()).g(c.g()).b(c.b()).a(c.a());
   }
 
   private static boolean sameRgba(Raylib.Color a, Raylib.Color b) {
@@ -113,5 +101,11 @@ public class ColorPicker extends BoxBlock {
 
   private static boolean sameRgb(Raylib.Color a, Raylib.Color b) {
     return a.r() == b.r() && a.g() == b.g() && a.b() == b.b();
+  }
+
+  private void colorChanged(Raylib.Color color) {
+    previewProperties.setColor(color);
+    colorWheel.fromColor(color);
+    sliders.fromColor(color);
   }
 }

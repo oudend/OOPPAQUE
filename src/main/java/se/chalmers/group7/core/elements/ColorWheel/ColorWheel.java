@@ -84,15 +84,31 @@ public class ColorWheel extends LayoutBlock {
   }
 
   public void fromColor(Color color) {
+    if (this.isActive) {
+      return;
+    }
+
+    if (isCloseRgb(getColor(), color, 1)) {
+      this.color = color;
+      return;
+    }
+
     Vector3 hsv = ColorToHSV(color);
 
-    // Raylib returns hue in degrees; the wheel stores radians.
-    setCurrentAngle((float) Math.toRadians(Math.max(0.001f, hsv.x())));
+    if (hsv.y() > 0.01f && hsv.z() > 0.01f) {
+      setCurrentAngle((float) Math.toRadians(Math.max(0.001f, hsv.x())));
+    }
 
     setSaturation(hsv.y());
     setValue(hsv.z());
 
     this.color = color;
+  }
+
+  private static boolean isCloseRgb(Color a, Color b, int tolerance) {
+    return Math.abs((a.r() & 0xFF) - (b.r() & 0xFF)) <= tolerance
+        && Math.abs((a.g() & 0xFF) - (b.g() & 0xFF)) <= tolerance
+        && Math.abs((a.b() & 0xFF) - (b.b() & 0xFF)) <= tolerance;
   }
 
   private void updateColor() {

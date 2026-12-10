@@ -15,6 +15,13 @@ import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
 public class ColorSliders extends BoxBlock {
   private static final int PADDING = 12;
   private static final int SLIDER_GAP = 15;
+  private final BarSlider RSlider;
+  private final BarSlider GSlider;
+  private final BarSlider BSlider;
+
+  private Raylib.Color color = new Raylib.Color();
+
+  private boolean active = false;
 
   public ColorSliders(int width, int height) {
 
@@ -30,16 +37,44 @@ public class ColorSliders extends BoxBlock {
 
     int ROW_HEIGHT = (height - 2 * 12) / 3;
 
-    addChild(colorSlider("R", width - 15, ROW_HEIGHT));
-    addChild(colorSlider("G", width - 15, ROW_HEIGHT));
-    addChild(colorSlider("B", width - 15, ROW_HEIGHT));
+    RSlider = addColorSlider("R", width - 15, ROW_HEIGHT);
+    GSlider = addColorSlider("G", width - 15, ROW_HEIGHT);
+    BSlider = addColorSlider("B", width - 15, ROW_HEIGHT);
+
+    RSlider.addAction(
+        (input -> {
+          active = input.mouseLeft().hold();
+        }));
+    GSlider.addAction(
+        (input -> {
+          active = active || input.mouseLeft().hold();
+        }));
+    BSlider.addAction(
+        (input -> {
+          active = active || input.mouseLeft().hold();
+        }));
+
+    observer.subscribe(RSlider::getValue, r -> color.r(r.byteValue()));
+    observer.subscribe(GSlider::getValue, g -> color.g(g.byteValue()));
+    observer.subscribe(BSlider::getValue, b -> color.b(b.byteValue()));
+  }
+
+  public Raylib.Color getColor() {
+    return new Raylib.Color()
+        .r((byte) RSlider.getValue())
+        .g((byte) GSlider.getValue())
+        .b((byte) BSlider.getValue());
   }
 
   public void fromColor(Raylib.Color color) {
-    color.r();
+    if (RSlider.getActive() || GSlider.getActive() || BSlider.getActive()) return;
+
+    RSlider.setValue(Byte.toUnsignedInt(color.r()));
+    GSlider.setValue(Byte.toUnsignedInt(color.g()));
+    BSlider.setValue(Byte.toUnsignedInt(color.b()));
   }
 
-  private BoxBlock colorSlider(String label, int width, int height) {
+  private BarSlider addColorSlider(String label, int width, int height) {
     TextBoxBlock row =
         new TextBoxBlock(
             new TextBoxBlockProperties(
@@ -57,6 +92,8 @@ public class ColorSliders extends BoxBlock {
     slider.addAction(new ASliderInput(slider));
     row.addChild(slider);
 
-    return row;
+    addChild(row);
+
+    return slider;
   }
 }

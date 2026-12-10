@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.elements.ColorWheel;
+package se.chalmers.group7.core.elements.ColorPicker.ColorWheel;
 
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;

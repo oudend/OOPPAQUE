@@ -1,6 +1,4 @@
-package se.chalmers.group7.core.elements.ColorWheel;
-
-import static com.raylib.Raylib.*;
+package se.chalmers.group7.core.elements.ColorPicker.ColorWheel;
 
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
 import se.chalmers.group7.core.input.Input;

@@ -26,6 +26,8 @@ public class ColorWheel extends LayoutBlock {
   private float saturation = 1.0f;
   private float value = 1.0f;
 
+  boolean isActive = false;
+
   public ColorWheel(int size, int triangleCount, float innerSize, float currentAngle) {
     this.size = size;
     this.triangleCount = triangleCount;
@@ -78,8 +80,23 @@ public class ColorWheel extends LayoutBlock {
     this.value = Math.clamp(value, 0.0f, 1.0f);
   }
 
+  public void fromColor(Color color) {
+    Vector3 hsv = ColorToHSV(color);
+
+    // Raylib returns hue in degrees; the wheel stores radians.
+    setCurrentAngle((float) Math.toRadians(hsv.x()));
+
+    setSaturation(hsv.y());
+    setValue(hsv.z());
+  }
+
+  public boolean isActive() {
+    return isActive;
+  }
+
   public Color getColor() {
-    return ColorFromHSV(currentAngle, saturation, value);
+    // The wheel stores radians; Raylib expects degrees.
+    return ColorFromHSV((float) Math.toDegrees(currentAngle), saturation, value);
   }
 
   public float getCurrentAngle() {

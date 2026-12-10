@@ -3,6 +3,7 @@ package se.chalmers.group7.core.elements.ColorPicker;
 import static com.raylib.Colors.BLACK;
 import static com.raylib.Colors.LIGHTGRAY;
 
+import com.raylib.Raylib;
 import se.chalmers.group7.core.elements.BarSlider.ASliderInput;
 import se.chalmers.group7.core.elements.BarSlider.BarSlider;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
@@ -32,6 +33,10 @@ public class ColorSliders extends BoxBlock {
     addChild(colorSlider("R", width - 15, ROW_HEIGHT));
     addChild(colorSlider("G", width - 15, ROW_HEIGHT));
     addChild(colorSlider("B", width - 15, ROW_HEIGHT));
+  }
+
+  public void fromColor(Raylib.Color color) {
+    color.r();
   }
 
   private BoxBlock colorSlider(String label, int width, int height) {

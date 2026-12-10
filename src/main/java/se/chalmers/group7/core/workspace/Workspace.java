@@ -136,6 +136,10 @@ public class Workspace {
     return toolManager.getActiveTool();
   }
 
+  public String getActiveToolId() {
+    return toolManager.getActive();
+  }
+
   public Iterable<Tool> getLoadedTools() {
     return toolManager.getTools();
   }

@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
-import se.chalmers.group7.core.elements.ColorWheel.ColorWheel;
+import se.chalmers.group7.core.elements.ColorPicker.ColorWheel.ColorWheel;
 import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
 

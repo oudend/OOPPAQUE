@@ -230,11 +230,6 @@ public class ACanvasInput implements Action {
     modifyZoom(GetMouseWheelMoveV().y() + GetMouseWheelMoveV().x());
   }
 
-  private void selectTool(String name) {
-    selectedTool = name;
-    canvas.getWorkspace().selectTool(name);
-  }
-
   private void panWithSpace() {
     if (!isSpaceDown && IsKeyPressed(KEY_SPACE)) {
       isSpaceDown = true;

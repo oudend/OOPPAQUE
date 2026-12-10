@@ -26,9 +26,7 @@ public class StrokePreviewOverlay implements ScreenOverlay {
 
   @Override
   public void render(Camera camera, int width, int height) {
-    if (tool.getSettings().isEmpty()) return;
-
-    ToolSettings settings = tool.getSettings().get();
+    ToolSettings settings = tool.getSettings();
 
     float radius = settings.getSettingValue(CommonStrokeSettings.SIZE, 1f) * camera.getZoom();
     float opacity = settings.getSettingValue(CommonStrokeSettings.OPACITY, 1f);

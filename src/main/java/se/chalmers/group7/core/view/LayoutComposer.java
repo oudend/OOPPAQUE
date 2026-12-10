@@ -39,6 +39,7 @@ public class LayoutComposer {
     BeginDrawing();
     ClearBackground(BLANK);
     for (LayoutLayer l : layers) {
+      l.poll(); // temporary spot for polling
       renderer.dispatch(l, new DrawContext(0, 0));
     }
     EndDrawing();

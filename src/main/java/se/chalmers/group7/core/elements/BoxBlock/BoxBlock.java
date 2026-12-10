@@ -188,4 +188,12 @@ public class BoxBlock extends LayoutBlock {
   List<LayoutBlock> getChildren() {
     return children;
   }
+
+  @Override
+  public void poll() {
+    super.poll();
+    for (LayoutBlock child : children) {
+      child.poll();
+    }
+  }
 }

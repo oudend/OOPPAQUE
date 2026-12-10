@@ -6,7 +6,6 @@ import com.raylib.Colors;
 import com.raylib.Raylib;
 import java.util.ArrayDeque;
 import java.util.List;
-import java.util.Optional;
 import org.bytedeco.javacpp.BytePointer;
 import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
@@ -135,8 +134,8 @@ public class PaintBucket implements Tool {
   }
 
   @Override
-  public Optional<ToolSettings> getSettings() {
-    return Optional.of(settings);
+  public ToolSettings getSettings() {
+    return settings;
   }
 
   @Override

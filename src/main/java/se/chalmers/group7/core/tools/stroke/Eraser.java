@@ -2,7 +2,6 @@ package se.chalmers.group7.core.tools.stroke;
 
 import com.raylib.Colors;
 import java.util.List;
-import java.util.Optional;
 import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.operations.OperationManager;
@@ -38,7 +37,7 @@ public class Eraser extends StrokeTool {
   }
 
   @Override
-  public Optional<ToolSettings> getSettings() {
-    return Optional.of(settings);
+  public ToolSettings getSettings() {
+    return settings;
   }
 }

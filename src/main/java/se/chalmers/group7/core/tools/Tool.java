@@ -16,9 +16,7 @@ public interface Tool {
 
   void deactivate();
 
-  default Optional<ToolSettings> getSettings() {
-    return Optional.empty();
-  }
+  ToolSettings getSettings();
 
   default Optional<Map<Layer, LayerPreview>> getLayerPreview() {
     return Optional.empty();

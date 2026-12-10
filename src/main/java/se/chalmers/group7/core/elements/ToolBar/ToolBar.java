@@ -56,8 +56,7 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
 
       // tool is not used here even if it's suboptimal because now it just checks every tool button
       // but it is only a proof of concept.
-      t.getObserver()
-          .subscribe(() -> workspace.getActiveTool(), tool -> onToolButtonClicked().accept(t));
+      observer.subscribe(() -> workspace.getActiveTool(), tool -> onToolButtonClicked().accept(t));
       t.addAction(new AOnButtonInteraction(t, onToolButtonClicked()));
 
       onToolButtonClicked().accept(t);

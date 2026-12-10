@@ -8,7 +8,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.Optional;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 import se.chalmers.group7.core.elements.CanvasBlock.utils.WorkspaceFile;
 import se.chalmers.group7.core.input.Action;
@@ -205,25 +204,20 @@ public class ACanvasInput implements Action {
 
     float modifier = GetFrameTime();
 
-    Optional<ToolSettings> Osettings = activeTool.getSettings();
+    ToolSettings settings = activeTool.getSettings();
 
-    if (Osettings.isPresent()) {
+    if (IsKeyDown(KEY_W)) {
+      settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size + 40f * modifier);
+    } else if (IsKeyDown(KEY_S)) {
+      settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size - 40f * modifier);
+    }
 
-      ToolSettings settings = Osettings.get();
-
-      if (IsKeyDown(KEY_W)) {
-        settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size + 40f * modifier);
-      } else if (IsKeyDown(KEY_S)) {
-        settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size - 40f * modifier);
-      }
-
-      if (IsKeyDown(KEY_D)) {
-        settings.updateSettingIfExists(
-            CommonStrokeSettings.OPACITY, opacity -> opacity + 0.75f * modifier);
-      } else if (IsKeyDown(KEY_A)) {
-        settings.updateSettingIfExists(
-            CommonStrokeSettings.OPACITY, opacity -> opacity - 0.75f * modifier);
-      }
+    if (IsKeyDown(KEY_D)) {
+      settings.updateSettingIfExists(
+          CommonStrokeSettings.OPACITY, opacity -> opacity + 0.75f * modifier);
+    } else if (IsKeyDown(KEY_A)) {
+      settings.updateSettingIfExists(
+          CommonStrokeSettings.OPACITY, opacity -> opacity - 0.75f * modifier);
     }
 
     workspace.handleToolInput(input);

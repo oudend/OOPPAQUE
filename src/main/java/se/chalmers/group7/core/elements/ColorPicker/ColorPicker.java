@@ -6,6 +6,7 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.ColorWheel.ColorWheel;
+import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
 
 public class ColorPicker extends BoxBlock {
@@ -33,14 +34,19 @@ public class ColorPicker extends BoxBlock {
 
     int slidersHeight = innerHeight - PREVIEW_HEIGHT - PALETTE_HEIGHT - innerWidth;
 
-    BoxBlock preview =
-        new BoxBlock(
-            new BoxProperties()
-                .setColor(GREEN)
-                .setBorderColor(DARKGRAY)
-                .setBorderSize(PREVIEW_BORDER),
-            innerWidth,
-            PREVIEW_HEIGHT);
+    BoxProperties previewProperties =
+        new BoxProperties().setColor(GREEN).setBorderColor(DARKGRAY).setBorderSize(PREVIEW_BORDER);
+
+    observer.subscribe(
+        () ->
+            workspaceManager
+                .getWorkspace()
+                .getActiveTool()
+                .getSettings()
+                .getSettingValue(CommonStrokeSettings.COLOR, WHITE),
+        previewProperties::setColor);
+
+    BoxBlock preview = new BoxBlock(previewProperties, innerWidth, PREVIEW_HEIGHT);
 
     addChild(preview);
     addChild(new ColorSliders(innerWidth, slidersHeight));

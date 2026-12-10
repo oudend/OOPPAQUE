@@ -17,6 +17,7 @@ import se.chalmers.group7.core.rendering.overlays.CompositeScreenOverlay;
 import se.chalmers.group7.core.rendering.overlays.LayerGuideRenderer;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
 import se.chalmers.group7.core.tools.Tool;
+import se.chalmers.group7.core.tools.settings.ToolSettings;
 import se.chalmers.group7.core.workspace.Workspace;
 
 /** tool for transforming layers. */
@@ -152,6 +153,11 @@ public class MoveTool implements Tool {
     }
 
     reset();
+  }
+
+  @Override
+  public ToolSettings getSettings() {
+    return new ToolSettings(Collections.emptyList());
   }
 
   @Override

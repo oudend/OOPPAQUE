@@ -3,6 +3,7 @@ package se.chalmers.group7.core.elements.LayoutBlock;
 import java.util.ArrayList;
 import java.util.List;
 import se.chalmers.group7.core.input.Action;
+import se.chalmers.group7.core.observer.Observer;
 
 /**
  * Abstract base class for layout blocks.
@@ -15,6 +16,8 @@ import se.chalmers.group7.core.input.Action;
 public abstract class LayoutBlock {
   protected int width;
   protected int height;
+
+  protected Observer observer = new Observer();
 
   protected final List<Action> actions = new ArrayList<>();
 
@@ -53,6 +56,10 @@ public abstract class LayoutBlock {
    */
   public int getHeight() {
     return height;
+  }
+
+  public void poll() {
+    observer.poll();
   }
 
   /**

@@ -14,10 +14,7 @@ import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.rendering.Camera;
-import se.chalmers.group7.core.tools.OpacityAdjustable;
-import se.chalmers.group7.core.tools.Resizable;
-import se.chalmers.group7.core.tools.Tool;
-import se.chalmers.group7.core.tools.ToolID;
+import se.chalmers.group7.core.tools.*;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 import se.chalmers.group7.utils.NativeFileDialogs;
@@ -241,7 +238,7 @@ public class ACanvasInput implements Action {
   private void panWithSpace() {
     if (!isSpaceDown && IsKeyPressed(KEY_SPACE)) {
       isSpaceDown = true;
-      toolBeforePan = selectedTool;
+      toolBeforePan = canvas.getWorkspace().getActiveToolId();
       canvas.getWorkspace().selectTool("pan");
     }
 

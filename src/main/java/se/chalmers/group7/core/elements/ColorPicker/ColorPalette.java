@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.elements.ColorPalette;
+package se.chalmers.group7.core.elements.ColorPicker;
 
 import static com.raylib.Colors.BLACK;
 import static com.raylib.Colors.LIGHTGRAY;
@@ -17,6 +17,11 @@ import se.chalmers.group7.core.workspace.WorkspaceManager;
  * the active color of the associated workspace.
  */
 public class ColorPalette extends BoxBlock {
+  private static final int SWATCH_SIDE = 24;
+  private static final int BORDER_SIZE = 2;
+  private static final int MARGIN_SIZE = 1;
+  private static final int ROW_HEIGHT = (2 * SWATCH_SIDE + BORDER_SIZE) / 2;
+
   /**
    * Constructs a color palette for the given workspace.
    *
@@ -25,36 +30,45 @@ public class ColorPalette extends BoxBlock {
    * @param height The height of the palette.
    * @param padding The vertical padding of the palette.
    */
-  public ColorPalette(WorkspaceManager workspaceManager, int width, int height, int padding) {
+  public ColorPalette(WorkspaceManager workspaceManager, int width, int height) {
     super(
         new BoxProperties()
             .setColor(LIGHTGRAY)
             .setBorderColor(BLACK)
-            .setBorderSize(3)
-            .setPaddingY(padding)
             .setDirection(Direction.column),
-        59,
+        width,
         height);
 
     Color[] colors = OopaqueColor.allColors();
 
-    // trust the process
-    int colorBlockSize = (height - 59 - 12) / colors.length;
-    int colorSpacing = (width - (colorBlockSize * colors.length)) / (2 * (colors.length - 1));
-    for (Color color : colors) {
+    BoxBlock row1 =
+        new BoxBlock(new BoxProperties().setDirection(Direction.row), this.width, ROW_HEIGHT);
+    BoxBlock row2 =
+        new BoxBlock(new BoxProperties().setDirection(Direction.row), this.width, ROW_HEIGHT);
+
+    for (int i = 0; i < colors.length; i++) {
+      Color color = colors[i];
+
       LayoutBlock colorBlock =
           new BoxBlock(
               new BoxProperties()
                   .setColor(color)
                   .setBorderColor(BLACK)
-                  .setBorderSize(5)
-                  .setMarginX(colorSpacing),
-              colorBlockSize + 2 * colorSpacing,
-              colorBlockSize);
-
+                  .setBorderSize(BORDER_SIZE)
+                  .setMarginX(MARGIN_SIZE)
+                  .setMarginY(MARGIN_SIZE),
+              SWATCH_SIDE,
+              SWATCH_SIDE);
       colorBlock.addAction(new AChangeColor(workspaceManager, color));
 
-      addChild(colorBlock);
+      if (i < (colors.length / 2)) {
+        row1.addChild(colorBlock);
+      } else {
+        row2.addChild(colorBlock);
+      }
     }
+
+    addChild(row1);
+    addChild(row2);
   }
 }

@@ -4,10 +4,14 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import java.util.List;
+import se.chalmers.group7.core.elements.BarSlider.BarSlider;
+import se.chalmers.group7.core.elements.BarSlider.BarSliderRenderer;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockRenderer;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasRenderer;
+import se.chalmers.group7.core.elements.ColorPicker.ColorWheel.ColorWheel;
+import se.chalmers.group7.core.elements.ColorPicker.ColorWheel.ColorWheelRenderer;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlockRenderer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
@@ -45,6 +49,8 @@ public class LayoutComposer {
     renderer.register(CanvasBlock.class, new CanvasRenderer());
     renderer.register(LayoutLayer.class, new LayoutLayerRenderer());
     renderer.register(TextBlock.class, new TextBlockRenderer());
+    renderer.register(BarSlider.class, new BarSliderRenderer());
     renderer.register(ImageBlock.class, new ImageBlockRenderer());
+    renderer.register(ColorWheel.class, new ColorWheelRenderer());
   }
 }

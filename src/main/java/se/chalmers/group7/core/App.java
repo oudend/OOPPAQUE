@@ -9,7 +9,7 @@ import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.BoxBlock.PropagationStrategy;
 import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
-import se.chalmers.group7.core.elements.ColorPalette.ColorPalette;
+import se.chalmers.group7.core.elements.ColorPicker.ColorPicker;
 import se.chalmers.group7.core.elements.HelpButton.HelpButton;
 import se.chalmers.group7.core.elements.HelpPopup.HelpPopup;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
@@ -17,6 +17,7 @@ import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.elements.ToolButton.ToolButton;
 import se.chalmers.group7.core.elements.ToolButton.ToolButtonObserver;
+import se.chalmers.group7.core.elements.ToolSettings.ToolSettings;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.registries.ContextlessRecursiveRegistry;
@@ -70,39 +71,17 @@ public class App {
   }
 
   private void initializeLayout() {
-    BoxBlock rootBox =
+    BoxBlock window =
         new BoxBlock(
             new BoxProperties().setColor(DARKGRAY).setDirection(Direction.column), width, height);
 
-    // contains sidebar + canvasblock
-    BoxBlock mainPanel =
-        new BoxBlock(new BoxProperties().setDirection(Direction.row), width, height - 59);
-    BoxBlock canvasBox =
-        new BoxBlock(
-            new BoxProperties().setBorderSize(5).setBorderColor(GRAY), width - 59, height - 70);
-    BoxBlock topBar = new BoxBlock(new BoxProperties().setDirection(Direction.row), width, 70);
+    BoxBlock topbar = buildTopbar();
+    BoxBlock mainPanel = buildMainPanel();
 
-    // also needs to account for borderSize * 2, hence the - 10
-    CanvasBlock canvas = new CanvasBlock(width - 59 - 10, height - 70 - 10, workspaceManager);
-    canvas.addAction(new ACanvasInput(canvas));
-    canvasBox.addChild(canvas);
+    window.addChild(topbar);
+    window.addChild(mainPanel);
 
-    popupLayer = buildHelpPopUp();
-
-    BoxBlock toolBar = buildToolBar();
-
-    BoxBlock colorPalette = buildColorPalette();
-
-    mainPanel.addChild(colorPalette);
-    mainPanel.addChild(canvasBox);
-
-    topBar.addChild(toolBar);
-    topBar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
-
-    rootBox.addChild(topBar);
-    rootBox.addChild(mainPanel);
-
-    root = rootBox;
+    root = window;
     if (debug) {
       root.addAction(
           new Action() {
@@ -128,23 +107,54 @@ public class App {
     return new HelpPopup(layoutManager, popupLayer, width, height);
   }
 
-  /**
-   * helper method for building toolbar (only for readability)
-   *
-   * @return the toolbar (along w/ tools)
-   */
-  private BoxBlock buildToolBar() {
-    return new ToolBar(workspaceManager, width - 120, 70);
+  private BoxBlock buildMainPanel() {
+
+    BoxBlock mainPanel =
+        new BoxBlock(new BoxProperties().setDirection(Direction.row), width, height - 59);
+
+    BoxBlock canvasBox =
+        new BoxBlock(
+            new BoxProperties().setBorderSize(5).setBorderColor(GRAY),
+            width - 59 - 210, // - toolBarWidth - optionPanelWidth
+            height - 70);
+
+    BoxBlock optionPanel = buildOptionPanel();
+
+    BoxBlock toolBar = new ToolBar(workspaceManager, 59, height);
+
+    mainPanel.addChild(toolBar);
+    mainPanel.addChild(canvasBox);
+    mainPanel.addChild(optionPanel);
+
+    // also needs to account for borderSize * 2, hence the - 10
+    CanvasBlock canvas = new CanvasBlock(width - 59 - 10, height - 70 - 10, workspaceManager);
+    canvas.addAction(new ACanvasInput(canvas));
+    canvasBox.addChild(canvas);
+
+    return mainPanel;
   }
 
-  /**
-   * helper method for building a color-palette
-   *
-   * @return The color palette (along w/ color-swatches)
-   */
-  private BoxBlock buildColorPalette() {
-    int colorPalettePadding = 12;
-    return new ColorPalette(workspaceManager, width, height, colorPalettePadding);
+  private BoxBlock buildTopbar() {
+    BoxBlock topbar = new BoxBlock(new BoxProperties().setDirection(Direction.row), width, 70);
+
+    popupLayer = buildHelpPopUp();
+
+    // hard coded
+    BoxBlock toolSettings = new ToolSettings(workspaceManager, width - 120, height);
+    topbar.addChild(toolSettings);
+    topbar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
+
+    return topbar;
+  }
+
+  private BoxBlock buildOptionPanel() {
+    BoxBlock optionPanel =
+        new BoxBlock(
+            new BoxProperties().setColor(DARKBLUE).setDirection(Direction.column), 210, height);
+    BoxBlock colorPicker = new ColorPicker(workspaceManager, 210, 200 + 210);
+
+    optionPanel.addChild(colorPicker);
+    return optionPanel;
   }
 
   /** Start and run the program-loop. */

@@ -1,6 +1,7 @@
 package se.chalmers.group7.core.elements.ToolBar;
 
 import static com.raylib.Colors.*;
+import static com.raylib.Raylib.ColorBrightness;
 
 import com.raylib.Raylib;
 import java.io.IOException;
@@ -9,6 +10,7 @@ import java.util.ArrayList;
 import java.util.function.Consumer;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
+import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.ToolButton.AChangeTool;
 import se.chalmers.group7.core.elements.ToolButton.AOnButtonInteraction;
 import se.chalmers.group7.core.elements.ToolButton.ToolButton;
@@ -33,8 +35,9 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
         new BoxProperties()
             .setColor(LIGHTGRAY)
             .setBorderColor(BLACK)
-            .setPaddingY(5)
-            .setPaddingX(12),
+            .setPaddingY(12)
+            .setPaddingX(5)
+            .setDirection(Direction.column),
         width,
         height);
 
@@ -88,7 +91,7 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
   private ToolButton brushButton(WorkspaceManager workspaceManager) {
     ToolButton brushButton =
         new ToolButton(
-            newButtonProps(), height - 10, height - 10, loadImage("brush", ".png"), Brush.class);
+            newButtonProps(), width - 10, width - 10, loadImage("brush", ".png"), Brush.class);
 
     brushButton.addAction(new AChangeTool(workspaceManager, ToolID.BRUSH));
 
@@ -98,7 +101,7 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
   private ToolButton eraserButton(WorkspaceManager workspaceManager) {
     ToolButton eraserButton =
         new ToolButton(
-            newButtonProps(), height - 10, height - 10, loadImage("eraser", ".png"), Eraser.class);
+            newButtonProps(), width - 10, width - 10, loadImage("eraser", ".png"), Eraser.class);
     eraserButton.addAction(new AChangeTool(workspaceManager, ToolID.ERASER));
     return eraserButton;
   }
@@ -107,8 +110,8 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
     ToolButton paintBucketButton =
         new ToolButton(
             newButtonProps(),
-            height - 10,
-            height - 10,
+            width - 10,
+            width - 10,
             loadImage("bucket", ".png"),
             PaintBucket.class);
     paintBucketButton.addAction(new AChangeTool(workspaceManager, ToolID.PAINT_BUCKET));
@@ -119,8 +122,8 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
     ToolButton panningButton =
         new ToolButton(
             newButtonProps(),
-            height - 10,
-            height - 10,
+            width - 10,
+            width - 10,
             loadImage("panning", ".png"),
             PanningTool.class);
     panningButton.addAction(new AChangeTool(workspaceManager, ToolID.PAN));
@@ -130,7 +133,7 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
   private ToolButton moveButton(WorkspaceManager workspaceManager) {
     ToolButton moveButton =
         new ToolButton(
-            newButtonProps(), height - 10, height - 10, loadImage("move", ".png"), MoveTool.class);
+            newButtonProps(), width - 10, width - 10, loadImage("move", ".png"), MoveTool.class);
     moveButton.addAction(new AChangeTool(workspaceManager, ToolID.MOVE));
 
     return moveButton;
@@ -156,8 +159,10 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
         BoxProperties props = t.getProperties();
         if (t.getAssociatedToolClass() == workspace.getActiveTool().getClass()) {
           props.setBorderSize(increasedBorderSize);
+          props.setColor(ColorBrightness(LIGHTGRAY, -0.3f));
         } else {
           props.setBorderSize(defaultBorderSize);
+          props.setColor(LIGHTGRAY);
         }
       }
     };

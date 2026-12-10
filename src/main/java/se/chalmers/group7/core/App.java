@@ -148,8 +148,10 @@ public class App {
   }
 
   private BoxBlock buildOptionPanel() {
-    BoxBlock optionPanel = new BoxBlock(new BoxProperties().setColor(DARKBLUE).setDirection(Direction.column), 210, height);
-    BoxBlock colorPicker = new ColorPicker(workspaceManager, 210, 200);
+    BoxBlock optionPanel =
+        new BoxBlock(
+            new BoxProperties().setColor(DARKBLUE).setDirection(Direction.column), 210, height);
+    BoxBlock colorPicker = new ColorPicker(workspaceManager, 210, 200 + 210);
 
     optionPanel.addChild(colorPicker);
     return optionPanel;

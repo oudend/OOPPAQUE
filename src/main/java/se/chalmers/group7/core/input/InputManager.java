@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Set;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockInput;
+import se.chalmers.group7.core.elements.ColorWheel.ColorWheel;
+import se.chalmers.group7.core.elements.ColorWheel.ColorWheelInput;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
@@ -82,5 +84,6 @@ public class InputManager {
     registry.register(LayoutBlock.class, new LayoutBlockInput<>());
     registry.register(BoxBlock.class, new BoxBlockInput());
     registry.register(LayoutLayer.class, new LayoutLayerInput());
+    registry.register(ColorWheel.class, new ColorWheelInput());
   }
 }

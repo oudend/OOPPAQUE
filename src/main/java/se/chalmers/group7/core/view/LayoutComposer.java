@@ -10,6 +10,8 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockRenderer;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasRenderer;
+import se.chalmers.group7.core.elements.ColorWheel.ColorWheel;
+import se.chalmers.group7.core.elements.ColorWheel.ColorWheelRenderer;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlockRenderer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
@@ -49,5 +51,6 @@ public class LayoutComposer {
     renderer.register(TextBlock.class, new TextBlockRenderer());
     renderer.register(BarSlider.class, new BarSliderRenderer());
     renderer.register(ImageBlock.class, new ImageBlockRenderer());
+    renderer.register(ColorWheel.class, new ColorWheelRenderer());
   }
 }

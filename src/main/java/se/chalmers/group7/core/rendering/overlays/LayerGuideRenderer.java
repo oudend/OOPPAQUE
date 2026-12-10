@@ -3,15 +3,25 @@ package se.chalmers.group7.core.rendering.overlays;
 import static com.raylib.Colors.*;
 
 import com.raylib.Raylib;
+import se.chalmers.group7.core.alignment.AlignmentLine;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.layers.LayerUtils;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.rendering.utils.RaylibUtils;
 
+/**
+ * screen overlay for rendering layer guide lines (AlignmentLines)
+ *
+ * @see AlignmentLine
+ */
 public class LayerGuideRenderer implements ScreenOverlay {
   private LayerManager layerManager;
 
+  /**
+   * @param layerManager layer manager to use for rendering.
+   * @see LayerManager
+   */
   public LayerGuideRenderer(LayerManager layerManager) {
     this.layerManager = layerManager;
   }
@@ -26,6 +36,15 @@ public class LayerGuideRenderer implements ScreenOverlay {
     }
   }
 
+  /**
+   * renders the provided layer with or without handles.
+   *
+   * @param camera camera perspective to render from.
+   * @param layer layer to render.
+   * @param renderHandles whether to render the handles of the layer.
+   * @see Camera
+   * @see Layer
+   */
   private void renderLayer(Camera camera, Layer layer, boolean renderHandles) {
     float zoom = camera.getZoom();
 

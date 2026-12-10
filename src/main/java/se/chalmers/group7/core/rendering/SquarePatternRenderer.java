@@ -6,12 +6,18 @@ import static com.raylib.Raylib.*;
 import com.raylib.Raylib;
 import se.chalmers.group7.core.modes.TextureMode;
 
+/** handles rendering of square patterns. */
 public class SquarePatternRenderer {
   RenderTexture patternRenderTexture;
   private final int squareSize;
 
   Color approximateColor;
 
+  /**
+   * @param squareSize screen pixel size of squares to render.
+   * @param squareColor the main color of the squares.
+   * @param backgroundColor the alternate color of the squares.
+   */
   public SquarePatternRenderer(int squareSize, Color squareColor, Color backgroundColor) {
     patternRenderTexture = LoadRenderTexture(squareSize * 2, squareSize * 2);
     this.squareSize = squareSize;
@@ -34,6 +40,11 @@ public class SquarePatternRenderer {
     this(10, LIGHTGRAY, WHITE);
   }
 
+  /**
+   * @param camera camera perspective to render from.
+   * @param width width of the pattern.
+   * @param height height of the pattern.
+   */
   public void render(Camera camera, int width, int height) {
     float zoom = camera.getZoom();
 
@@ -80,12 +91,5 @@ public class SquarePatternRenderer {
             .height(finalHeight);
 
     Raylib.DrawTexturePro(patternRenderTexture.texture(), source, destination, origin, 0, WHITE);
-
-    //    DrawRectanglePro(
-    //        destination,
-    //        origin,
-    //        0,
-    //        ColorAlpha(approximateColor, Math.clamp((1.0f / (zoom * squareSize)) * 2.0f, 0.0f,
-    // 1.0f)));
   }
 }

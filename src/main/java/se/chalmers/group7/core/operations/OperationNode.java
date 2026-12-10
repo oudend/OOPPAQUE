@@ -1,6 +1,7 @@
 package se.chalmers.group7.core.operations;
 
-public class OperationNode {
+/** package-private class for storing operations in a linked-list. */
+class OperationNode {
   private final Operation operation;
   private OperationNode previous;
   private OperationNode next;

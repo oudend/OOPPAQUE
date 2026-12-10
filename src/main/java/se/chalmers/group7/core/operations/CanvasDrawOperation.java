@@ -6,12 +6,18 @@ import com.raylib.Raylib;
 import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
 
+/** operation for changing the pixels of a canvas in any way. */
 public class CanvasDrawOperation extends Operation {
   private Canvas canvas;
 
   private BlendingMode blendingMode;
   private final byte[] diff;
 
+  /**
+   * @param canvas canvas to change.
+   * @param blendingMode blend mode for drawing of texture.
+   * @param texture texture to draw on top.
+   */
   public CanvasDrawOperation(Canvas canvas, BlendingMode blendingMode, Raylib.Texture texture) {
     super();
 

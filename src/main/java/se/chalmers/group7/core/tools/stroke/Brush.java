@@ -12,6 +12,11 @@ import se.chalmers.group7.core.tools.settings.GenericSetting;
 import se.chalmers.group7.core.tools.settings.SettingKey;
 import se.chalmers.group7.core.tools.settings.ToolSettings;
 
+/**
+ * tool for drawing to a layer.
+ *
+ * @see se.chalmers.group7.core.layers.Layer
+ */
 public class Brush extends StrokeTool {
   public static final SettingKey<BlendingMode> BLEND_MODE =
       new SettingKey<>("blend mode", BlendingMode.class);

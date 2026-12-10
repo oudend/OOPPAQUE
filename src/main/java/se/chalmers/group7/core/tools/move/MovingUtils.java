@@ -12,6 +12,7 @@ import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerUtils;
 import se.chalmers.group7.core.rendering.Camera;
 
+/** util methods for layer moving. */
 class MovingUtils {
   record MainLine(Layer layer, int index, float angle) {
     public AlignmentLine alignmentLine(Vector2 mouseIdeal) {

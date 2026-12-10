@@ -47,6 +47,7 @@ public class WorkspaceFactory {
     tools.addTool(new Eraser(ops, layers, cam), "eraser");
     tools.addTool(new PanningTool(cam, ops), "pan");
     tools.addTool(new MoveTool(ws, layers, ops), "move");
+    tools.addTool(new PaintBucket(ops, layers, cam), ToolID.PAINT_BUCKET);
     tools.setActive("brush");
 
     return ws;

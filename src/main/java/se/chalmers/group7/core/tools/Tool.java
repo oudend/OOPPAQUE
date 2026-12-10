@@ -8,6 +8,7 @@ import se.chalmers.group7.core.rendering.LayerPreview;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
 import se.chalmers.group7.core.tools.settings.ToolSettings;
 
+/** interface for tools. */
 public interface Tool {
   void onInput(Input input);
 

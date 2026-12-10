@@ -3,9 +3,16 @@ package se.chalmers.group7.core.operations;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * operation for combining operations into one that handles does sequentially and undoes in reverse
+ * order sequentially.
+ */
 public class CompositeOperation extends Operation {
   private List<Operation> operations;
 
+  /**
+   * @param operations operations to combine.
+   */
   public CompositeOperation(Operation[] operations) {
     super();
     this.operations = Arrays.asList(operations);

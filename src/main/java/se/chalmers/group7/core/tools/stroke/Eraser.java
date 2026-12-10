@@ -10,6 +10,11 @@ import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.tools.settings.BoundedFloatSetting;
 import se.chalmers.group7.core.tools.settings.ToolSettings;
 
+/**
+ * tool for erasing from a layer.
+ *
+ * @see se.chalmers.group7.core.layers.Layer
+ */
 public class Eraser extends StrokeTool {
 
   ToolSettings settings =

@@ -4,6 +4,7 @@ import com.raylib.Raylib;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.rendering.Camera;
 
+/** helper for rotation of layers. */
 class RotationHelper {
 
   private static final float SNAP_ANGLE_DEGREES = 90f;

@@ -4,6 +4,7 @@ import com.raylib.Raylib;
 import java.util.List;
 import se.chalmers.group7.core.rendering.Camera;
 
+/** Utilities for layers. */
 public class LayerUtils {
   public enum HandleType {
     ROTATION,

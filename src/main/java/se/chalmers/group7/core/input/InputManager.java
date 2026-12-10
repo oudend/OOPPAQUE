@@ -7,12 +7,15 @@ import java.util.List;
 import java.util.Set;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockInput;
+import se.chalmers.group7.core.elements.ColorWheel.ColorWheel;
+import se.chalmers.group7.core.elements.ColorWheel.ColorWheelInput;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerInput;
 import se.chalmers.group7.core.registries.input.InputHandlingRegistry;
 
+/** Handles input. */
 public class InputManager {
   Set<Integer> oldKeyCodes = new HashSet<>();
 
@@ -23,14 +26,19 @@ public class InputManager {
     registerDefaultHandlers();
   }
 
-  public void evaluateInput(List<LayoutLayer> layers) {
+  /**
+   * Registers input for the topmost layer that the mouse cursor is hovering over.
+   *
+   * @param layers The UI layers.
+   */
+  public void checkInput(List<LayoutLayer> layers) {
     Input input = getInput();
     for (LayoutLayer layer : layers.reversed()) {
-      if (input.xPos() < layer.getXpos()
-          | input.xPos() > layer.getXpos() + layer.getWidth()
-          | input.yPos() < layer.getYpos()
-          | input.yPos() > layer.getYpos() + layer.getHeight()) continue;
-      registry.executeR(layer, input);
+      if (input.xPos() < layer.getXPos()
+          | input.xPos() > layer.getXPos() + layer.getWidth()
+          | input.yPos() < layer.getYPos()
+          | input.yPos() > layer.getYPos() + layer.getHeight()) continue;
+      registry.dispatch(layer, input);
       break;
     }
   }
@@ -76,5 +84,6 @@ public class InputManager {
     registry.register(LayoutBlock.class, new LayoutBlockInput<>());
     registry.register(BoxBlock.class, new BoxBlockInput());
     registry.register(LayoutLayer.class, new LayoutLayerInput());
+    registry.register(ColorWheel.class, new ColorWheelInput());
   }
 }

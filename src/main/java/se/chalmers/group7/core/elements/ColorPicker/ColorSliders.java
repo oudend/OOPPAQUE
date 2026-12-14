@@ -8,12 +8,13 @@ import se.chalmers.group7.core.elements.BarSlider.BarSlider;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
+import se.chalmers.group7.core.elements.Spacer.Spacer;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
 
 public class ColorSliders extends BoxBlock {
-  private static final int PADDING = 12;
   private static final int SLIDER_GAP = 15;
+  private static final int ROW_GAP = 5;
 
   public ColorSliders(int width, int height) {
 
@@ -21,27 +22,24 @@ public class ColorSliders extends BoxBlock {
         new BoxProperties()
             .setColor(LIGHTGRAY)
             .setBorderColor(BLACK)
-            .setDirection(Direction.column)
-            .setPaddingY(PADDING)
-            .setPaddingX(PADDING),
+            .setDirection(Direction.column),
         width,
         height);
 
-    int ROW_HEIGHT = (height - 2 * 12) / 3;
+    int rowHeight = (height - 2 * ROW_GAP) / 3;
 
-    addChild(colorSlider("R", width - 15, ROW_HEIGHT));
-    addChild(colorSlider("G", width - 15, ROW_HEIGHT));
-    addChild(colorSlider("B", width - 15, ROW_HEIGHT));
+    addChild(colorSlider("R", width - 15, rowHeight));
+    addChild(new Spacer(width, ROW_GAP));
+    addChild(colorSlider("G", width - 15, rowHeight));
+    addChild(new Spacer(width, ROW_GAP));
+    addChild(colorSlider("B", width - 15, rowHeight));
   }
 
   private BoxBlock colorSlider(String label, int width, int height) {
     TextBoxBlock row =
         new TextBoxBlock(
             new TextBoxBlockProperties(
-                    new BoxProperties()
-                        .setColor(LIGHTGRAY)
-                        .setDirection(Direction.row)
-                        .setMarginX(6))
+                    new BoxProperties().setColor(LIGHTGRAY).setDirection(Direction.row))
                 .setFontSize(height - 2 * 2),
             width,
             height,

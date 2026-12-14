@@ -47,8 +47,8 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
     toolButtons.add(brushButton(workspaceManager));
     toolButtons.add(eraserButton(workspaceManager));
     toolButtons.add(paintBucketButton(workspaceManager));
-    toolButtons.add(panningButton(workspaceManager));
     toolButtons.add(moveButton(workspaceManager));
+    toolButtons.add(panningButton(workspaceManager));
 
     for (ToolButton t : toolButtons) {
       addChild(t);

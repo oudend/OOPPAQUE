@@ -15,7 +15,7 @@ import se.chalmers.group7.core.registries.input.InputContext;
  * @see BoxBlock
  * @see InputContext
  */
-public class BoxBlockInput extends LayoutBlockInput<BoxBlock> {
+public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
   /**
    * {@inheritDoc}
    *
@@ -26,7 +26,7 @@ public class BoxBlockInput extends LayoutBlockInput<BoxBlock> {
    * @param context {@inheritDoc}
    */
   @Override
-  public void execute(BoxBlock block, InputContext context) {
+  public void execute(T block, InputContext context) {
     if (block.isOutsideOuterBounds(context.getContext().xPos(), context.getContext().yPos()))
       return;
 
@@ -35,42 +35,65 @@ public class BoxBlockInput extends LayoutBlockInput<BoxBlock> {
     if (!block.isInInnerBounds(context.getContext().xPos(), context.getContext().yPos())) return;
 
     if (block.getChildCount() != 0) {
-      int position = block.getInputPos(context.getContext());
-      int left = 0;
-      int right = block.getChildCount() - 1;
-      int resultIndex = -1;
+      passInputToChild(block, context);
+    }
+  }
 
-      List<List<Integer>> childPositions = block.getChildPositions();
+  /**
+   * Passes on the current input event to the child at the position of the event.
+   *
+   * @param block The block containing the children.
+   * @param context The current input context.
+   */
+  protected void passInputToChild(T block, InputContext context) {
+    int position = block.getInputPos(context.getContext());
+    List<List<Integer>> childPositions = block.getChildPositions();
+    int resultIndex = findChildIndex(position, childPositions, block.getDirection());
 
-      while (left <= right) {
-        int middle = left + (right - left) / 2;
-        int childPos =
-            childPositions.get(middle).get(block.getDirection() == Direction.row ? 0 : 1);
+    if (resultIndex != -1) {
+      LayoutBlock child = block.getChildAtIndex(resultIndex);
+      context.executeFromRegistry(
+          child,
+          context
+              .getContext()
+              .enterArea(
+                  childPositions.get(resultIndex).get(0)
+                      + block.getProperties().getMarginX()
+                      + block.getProperties().getPaddingX()
+                      + block.getProperties().getBorderSize(),
+                  childPositions.get(resultIndex).get(1)
+                      + block.getProperties().getMarginY()
+                      + block.getProperties().getPaddingY()
+                      + block.getProperties().getBorderSize()));
+    }
+  }
 
-        if (childPos <= position) {
-          resultIndex = middle;
-          left = middle + 1;
-        } else {
-          right = middle - 1;
-        }
-      }
+  /**
+   * Finds the index of the child-block that the current input event was triggered at.
+   *
+   * @param position The position of the input event
+   * @param childPositions A list of the child-blocks' positions.
+   * @param direction The direction that the children expand in.
+   * @return If found, the index of the clicked child. Otherwise, -1.
+   */
+  protected int findChildIndex(
+      int position, List<List<Integer>> childPositions, Direction direction) {
+    int left = 0;
+    int right = childPositions.size() - 1;
+    int resultIndex = -1;
 
-      if (resultIndex != -1) {
-        LayoutBlock child = block.getChildAtIndex(resultIndex);
-        context.executeFromRegistry(
-            child,
-            context
-                .getContext()
-                .enterArea(
-                    childPositions.get(resultIndex).get(0)
-                        + block.getProperties().getMarginX()
-                        + block.getProperties().getPaddingX()
-                        + block.getProperties().getBorderSize(),
-                    childPositions.get(resultIndex).get(1)
-                        + block.getProperties().getMarginY()
-                        + block.getProperties().getPaddingY()
-                        + block.getProperties().getBorderSize()));
+    while (left <= right) {
+      int middle = left + (right - left) / 2;
+      int childPos = childPositions.get(middle).get(direction == Direction.row ? 0 : 1);
+
+      if (childPos <= position) {
+        resultIndex = middle;
+        left = middle + 1;
+      } else {
+        right = middle - 1;
       }
     }
+
+    return resultIndex;
   }
 }

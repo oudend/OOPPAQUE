@@ -11,6 +11,8 @@ import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerInput;
+import se.chalmers.group7.core.elements.SrollBox.ScrollBox;
+import se.chalmers.group7.core.elements.SrollBox.ScrollBoxInput;
 import se.chalmers.group7.core.registries.input.InputHandlingRegistry;
 
 /** Handles input. */
@@ -80,7 +82,8 @@ public class InputManager {
 
   private void registerDefaultHandlers() {
     registry.register(LayoutBlock.class, new LayoutBlockInput<>());
-    registry.register(BoxBlock.class, new BoxBlockInput());
+    registry.register(BoxBlock.class, new BoxBlockInput<>());
     registry.register(LayoutLayer.class, new LayoutLayerInput());
+    registry.register(ScrollBox.class, new ScrollBoxInput());
   }
 }

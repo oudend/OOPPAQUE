@@ -43,7 +43,7 @@ public class LayoutComposer {
   }
 
   private void registerDefaultRenderers() {
-    renderer.register(BoxBlock.class, new BoxBlockRenderer());
+    renderer.register(BoxBlock.class, new BoxBlockRenderer<>());
     renderer.register(CanvasBlock.class, new CanvasRenderer());
     renderer.register(LayoutLayer.class, new LayoutLayerRenderer());
     renderer.register(TextBlock.class, new TextBlockRenderer());

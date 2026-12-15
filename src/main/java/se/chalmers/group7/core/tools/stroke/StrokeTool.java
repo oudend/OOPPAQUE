@@ -33,7 +33,7 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   protected final ColorSetting color;
 
   private boolean pointerDown = false;
-  private Canvas strokeCanvas;
+  protected Canvas strokeCanvas;
 
   int previousX = 0;
   int previousY = 0;
@@ -165,17 +165,20 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
     return ColorAlpha(drawColor, opacity.getValue());
   }
 
-  private void drawStroke(int x, int y) {
+  protected void drawStroke(int x, int y) {
+    drawLine(x, y);
+
+    previousX = x;
+    previousY = y;
+  }
+
+  void drawLine(int x, int y) {
     float radius = size.getValue();
 
     // explicitly uses REPLACE instead of "getBlendingMode()" - otherwise eraser doesn't work
-    //  if you know blending modes and can explain, please explain it better
     strokeCanvas.drawCircle(previousX, previousY, radius, getRaylibColor(), BlendingMode.REPLACE);
     strokeCanvas.drawLine(
         previousX, previousY, x, y, radius * 2.0f, getRaylibColor(), BlendingMode.REPLACE);
     strokeCanvas.drawCircle(x, y, radius, getRaylibColor(), BlendingMode.REPLACE);
-
-    previousX = x;
-    previousY = y;
   }
 }

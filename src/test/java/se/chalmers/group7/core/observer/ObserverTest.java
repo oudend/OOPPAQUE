@@ -1,10 +1,9 @@
-package se.chalmers.group7.observer;
+package se.chalmers.group7.core.observer;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.Objects;
 import org.junit.jupiter.api.*;
-import se.chalmers.group7.core.observer.Observer;
 
 public class ObserverTest {
   private Observer observer;

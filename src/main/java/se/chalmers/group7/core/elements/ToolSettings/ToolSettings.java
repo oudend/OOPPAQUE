@@ -15,7 +15,10 @@ import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
 import se.chalmers.group7.core.elements.UiValues;
 import se.chalmers.group7.core.observer.Observer;
+import se.chalmers.group7.core.tools.PaintBucket;
+import se.chalmers.group7.core.tools.Tool;
 import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
+import se.chalmers.group7.core.tools.stroke.StrokeTool;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
 
 /**
@@ -66,6 +69,22 @@ public class ToolSettings extends BoxBlock {
   private void rebuild() {
     reset();
 
+    Tool currentTool = manager.getWorkspace().getActiveTool();
+
+    if (currentTool instanceof StrokeTool) {
+      this.childElems.add(opacityGroup());
+      this.childElems.add(new Spacer(UiValues.SPACING_MEDIUM, height));
+      this.childElems.add(sizeGroup());
+    } else if (currentTool instanceof PaintBucket) {
+      this.childElems.add(opacityGroup());
+    }
+
+    for (BoxBlock b : this.childElems) {
+      this.addChild(b);
+    }
+  }
+
+  private BoxBlock opacityGroup() {
     BoxBlock opacityGroup =
         new TextBoxBlock(
             new TextBoxBlockProperties(
@@ -89,7 +108,10 @@ public class ToolSettings extends BoxBlock {
               .getSettings()
               .updateSettingIfExists(CommonStrokeSettings.OPACITY, _old -> value);
         });
+    return opacityGroup;
+  }
 
+  private BoxBlock sizeGroup() {
     TextBoxBlock sizeGroup =
         new TextBoxBlock(
             new TextBoxBlockProperties(
@@ -115,12 +137,6 @@ public class ToolSettings extends BoxBlock {
               .updateSettingIfExists(CommonStrokeSettings.SIZE, _old -> value);
         });
 
-    this.childElems.add(opacityGroup);
-    this.childElems.add(new Spacer(UiValues.SPACING_MEDIUM, height));
-    this.childElems.add(sizeGroup);
-
-    for (BoxBlock b : this.childElems) {
-      this.addChild(b);
-    }
+    return sizeGroup;
   }
 }

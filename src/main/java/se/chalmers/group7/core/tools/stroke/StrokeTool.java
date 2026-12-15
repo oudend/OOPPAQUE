@@ -19,7 +19,7 @@ import se.chalmers.group7.core.rendering.LayerPreview;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
 import se.chalmers.group7.core.tools.*;
 
-abstract class StrokeTool implements Tool {
+public abstract class StrokeTool implements Tool {
   private final OperationManager operationManager;
   private final LayerManager layerManager;
   private final Camera camera;

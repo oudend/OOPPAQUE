@@ -28,33 +28,33 @@ public class ColorPalette extends BoxBlock {
    */
   public ColorPalette(WorkspaceManager workspaceManager, int width, int height) {
     super(
-            new BoxProperties()
-                    .setColor(UiValues.BACKGROUND_COLOR)
-                    .setBorderColor(UiValues.BORDER_COLOR)
-                    .setDirection(Direction.column),
-            width,
-            height);
+        new BoxProperties()
+            .setColor(UiValues.BACKGROUND_COLOR)
+            .setBorderColor(UiValues.BORDER_COLOR)
+            .setDirection(Direction.column),
+        width,
+        height);
 
     Color[] colors = OopaqueColor.allColors();
 
     BoxBlock row1 =
-            new BoxBlock(new BoxProperties().setDirection(Direction.row), this.width, ROW_HEIGHT);
+        new BoxBlock(new BoxProperties().setDirection(Direction.row), this.width, ROW_HEIGHT);
     BoxBlock row2 =
-            new BoxBlock(new BoxProperties().setDirection(Direction.row), this.width, ROW_HEIGHT);
+        new BoxBlock(new BoxProperties().setDirection(Direction.row), this.width, ROW_HEIGHT);
 
     for (int i = 0; i < colors.length; i++) {
       Color color = colors[i];
 
       BoxBlock colorBlock =
-              new BoxBlock(
-                      new BoxProperties()
-                              .setColor(color)
-                              .setBorderColor(UiValues.BORDER_COLOR)
-                              .setBorderSize(UiValues.DEFAULT_BORDER_SIZE)
-                              .setMarginX(MARGIN_SIZE)
-                              .setMarginY(MARGIN_SIZE),
-                      SWATCH_SIDE,
-                      SWATCH_SIDE);
+          new BoxBlock(
+              new BoxProperties()
+                  .setColor(color)
+                  .setBorderColor(UiValues.BORDER_COLOR)
+                  .setBorderSize(UiValues.DEFAULT_BORDER_SIZE)
+                  .setMarginX(MARGIN_SIZE)
+                  .setMarginY(MARGIN_SIZE),
+              SWATCH_SIDE,
+              SWATCH_SIDE);
       colorBlock.addAction(new AChangeColor(workspaceManager, color));
 
       if (i < (colors.length / 2)) {

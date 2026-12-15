@@ -17,6 +17,7 @@ import se.chalmers.group7.core.elements.UiValues;
 import se.chalmers.group7.core.observer.Observer;
 import se.chalmers.group7.core.tools.PaintBucket;
 import se.chalmers.group7.core.tools.Tool;
+import se.chalmers.group7.core.tools.settings.BoundedFloatSetting;
 import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.core.tools.stroke.StrokeTool;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
@@ -122,7 +123,22 @@ public class ToolSettings extends BoxBlock {
             200,
             height,
             "Size");
-    BarSlider sizeSlider = new BarSlider(200, height - 30, 1f, 200f, 15f);
+
+    BoundedFloatSetting sizeSetting =
+        (BoundedFloatSetting)
+            manager
+                .getWorkspace()
+                .getActiveTool()
+                .getSettings()
+                .getSetting(CommonStrokeSettings.SIZE)
+                .get();
+
+    float min = sizeSetting.getMin();
+    float max = sizeSetting.getMax();
+    float initialValue = sizeSetting.getValue();
+
+    BarSlider sizeSlider = new BarSlider(200, height - 30, min, max, initialValue);
+
     sizeSlider.addAction(new ASliderInput(sizeSlider, true));
     sizeGroup.addChild(sizeSlider);
 

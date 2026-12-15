@@ -15,4 +15,12 @@ public class BoundedFloatSetting extends GenericSetting<Float> {
   public void setValue(Float value) {
     super.setValue(Math.clamp(value, min, max));
   }
+
+  public float getMin() {
+    return this.min;
+  }
+
+  public float getMax() {
+    return this.max;
+  }
 }

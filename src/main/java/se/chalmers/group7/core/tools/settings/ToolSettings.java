@@ -27,7 +27,10 @@ public class ToolSettings {
     return result;
   }
 
-  private <T> Optional<Setting<T>> getSetting(SettingKey<T> key) {
+  // TODO: temporary change private -> public
+  //  used for retreiving min/max bounds w/o introducing new classes,
+  //  kinda destroys mutability tho...
+  public <T> Optional<Setting<T>> getSetting(SettingKey<T> key) {
     Setting<?> setting = settings.get(key);
 
     if (setting == null) return Optional.empty();

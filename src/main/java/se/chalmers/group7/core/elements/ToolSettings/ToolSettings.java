@@ -12,7 +12,6 @@ import se.chalmers.group7.core.elements.Spacer.Spacer;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
 import se.chalmers.group7.core.elements.UiValues;
-import se.chalmers.group7.core.observer.Observer;
 import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
 
@@ -22,8 +21,6 @@ import se.chalmers.group7.core.workspace.WorkspaceManager;
  * <p>Element with tool-properties (sliders w/ brush-size, opacity, etc)
  */
 public class ToolSettings extends BoxBlock {
-
-  private final Observer observer = new Observer();
 
   public ToolSettings(WorkspaceManager manager, int width, int height) {
     super(
@@ -89,9 +86,5 @@ public class ToolSettings extends BoxBlock {
     this.addChild(opacityGroup);
     this.addChild(new Spacer(UiValues.SPACING_MEDIUM, height));
     this.addChild(sizeGroup);
-  }
-
-  public Observer getObserver() {
-    return this.observer;
   }
 }

@@ -90,30 +90,38 @@ public class PaintBucket implements Tool, ColorAdjustable {
 
     // BFS with a queue
     ArrayDeque<Integer> queue = new ArrayDeque<>();
+    isColored[startPixel] = true;
     queue.addLast(startPixel);
 
     while (!queue.isEmpty()) {
       int currentPixel = queue.poll();
 
-      if (shouldBeColored(pixels, isColored, currentPixel, startPixel)) {
-        // record that currentPixel is now colored
-        isColored[currentPixel] = true;
-        result[currentPixel * 4] = fillColor.r();
-        result[currentPixel * 4 + 1] = fillColor.g();
-        result[currentPixel * 4 + 2] = fillColor.b();
-        result[currentPixel * 4 + 3] = fillColor.a();
+      result[currentPixel * 4] = fillColor.r();
+      result[currentPixel * 4 + 1] = fillColor.g();
+      result[currentPixel * 4 + 2] = fillColor.b();
+      result[currentPixel * 4 + 3] = fillColor.a();
 
-        // add the neighbouring pixels to the queue (not otimized: some already colored pixels is
-        // added to the queue)
-        int x = currentPixel % canvasWidth;
-        int y = Math.floorDiv(currentPixel, canvasWidth);
-        if (x + 1 < canvasWidth) queue.addLast(currentPixel + 1); // right
-        if (x - 1 >= 0) queue.addLast(currentPixel - 1); // left
-        if (y + 1 < canvasHeight) queue.addLast(currentPixel + canvasWidth); // down
-        if (y - 1 >= 0) queue.addLast(currentPixel - canvasWidth); // up
-      }
+      // add the neighbouring pixels that should be colored and are not already queued
+      int x = currentPixel % canvasWidth;
+      int y = Math.floorDiv(currentPixel, canvasWidth);
+      if (x + 1 < canvasWidth)
+        enqueue(queue, pixels, isColored, currentPixel + 1, startPixel); // right
+      if (x - 1 >= 0) enqueue(queue, pixels, isColored, currentPixel - 1, startPixel); // left
+      if (y + 1 < canvasHeight)
+        enqueue(queue, pixels, isColored, currentPixel + canvasWidth, startPixel); // down
+      if (y - 1 >= 0)
+        enqueue(queue, pixels, isColored, currentPixel - canvasWidth, startPixel); // up
     }
     return result;
+  }
+
+  // marks the pixel when it is queued, so that it is never queued twice
+  private static void enqueue(
+      ArrayDeque<Integer> queue, byte[] pixels, boolean[] isColored, int pixel, int startPixel) {
+    if (shouldBeColored(pixels, isColored, pixel, startPixel)) {
+      isColored[pixel] = true;
+      queue.addLast(pixel);
+    }
   }
 
   // returns true for unfilled pixels that should be colored

@@ -18,6 +18,7 @@ import se.chalmers.group7.core.observer.Observer;
 import se.chalmers.group7.core.tools.PaintBucket;
 import se.chalmers.group7.core.tools.Tool;
 import se.chalmers.group7.core.tools.settings.BoundedFloatSetting;
+import se.chalmers.group7.core.tools.settings.SettingKey;
 import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.core.tools.stroke.StrokeTool;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
@@ -73,11 +74,12 @@ public class ToolSettings extends BoxBlock {
     Tool currentTool = manager.getWorkspace().getActiveTool();
 
     if (currentTool instanceof StrokeTool) {
-      this.childElems.add(opacityGroup());
+      this.childElems.add(sliderSetting("Opacity", CommonStrokeSettings.OPACITY));
       this.childElems.add(new Spacer(UiValues.SPACING_MEDIUM, height));
-      this.childElems.add(sizeGroup());
+      this.childElems.add(sliderSetting("Size", CommonStrokeSettings.SIZE));
     } else if (currentTool instanceof PaintBucket) {
-      this.childElems.add(opacityGroup());
+      // // TODO: uncomment line below when opacity for paint bucked is implemented
+      // this.childElems.add(sliderSetting("Opacity", CommonStrokeSettings.OPACITY));
     }
 
     for (BoxBlock b : this.childElems) {
@@ -85,8 +87,9 @@ public class ToolSettings extends BoxBlock {
     }
   }
 
-  private BoxBlock opacityGroup() {
-    BoxBlock opacityGroup =
+  private BoxBlock sliderSetting(String label, SettingKey<Float> settingID) {
+
+    TextBoxBlock sliderGroup =
         new TextBoxBlock(
             new TextBoxBlockProperties(
                 new BoxProperties()
@@ -95,64 +98,32 @@ public class ToolSettings extends BoxBlock {
                     .setPaddingY(1)),
             200,
             height,
-            "Opacity");
-    BarSlider opacitySlider = new BarSlider(200, height - 30, 0f, 1f, 1f);
-    opacitySlider.addAction(new ASliderInput(opacitySlider, true));
-    opacityGroup.addChild(opacitySlider);
+            label);
 
-    observer.subscribe(
-        opacitySlider::getValue,
-        value -> {
-          manager
-              .getWorkspace()
-              .getActiveTool()
-              .getSettings()
-              .updateSettingIfExists(CommonStrokeSettings.OPACITY, _old -> value);
-        });
-    return opacityGroup;
-  }
-
-  private BoxBlock sizeGroup() {
-    TextBoxBlock sizeGroup =
-        new TextBoxBlock(
-            new TextBoxBlockProperties(
-                new BoxProperties()
-                    .setColor(LIGHTGRAY)
-                    .setDirection(Direction.column)
-                    .setPaddingY(1)),
-            200,
-            height,
-            "Size");
-
-    BoundedFloatSetting sizeSetting =
+    BoundedFloatSetting floatSetting =
         (BoundedFloatSetting)
-            manager
-                .getWorkspace()
-                .getActiveTool()
-                .getSettings()
-                .getSetting(CommonStrokeSettings.SIZE)
-                .get();
+            manager.getWorkspace().getActiveTool().getSettings().getSetting(settingID).get();
 
-    float min = sizeSetting.getMin();
-    float max = sizeSetting.getMax();
-    float initialValue = sizeSetting.getValue();
+    float min = floatSetting.getMin();
+    float max = floatSetting.getMax();
+    float initialValue = floatSetting.getValue();
 
-    BarSlider sizeSlider = new BarSlider(200, height - 30, min, max, initialValue);
+    BarSlider sliderElement = new BarSlider(200, height - 30, min, max, initialValue);
 
-    sizeSlider.addAction(new ASliderInput(sizeSlider, true));
-    sizeGroup.addChild(sizeSlider);
+    sliderElement.addAction(new ASliderInput(sliderElement));
+    sliderGroup.addChild(sliderElement);
 
     // update the value of the tool whenever the sliders value is changed
     observer.subscribe(
-        sizeSlider::getValue,
+        sliderElement::getValue,
         value -> {
           this.manager
               .getWorkspace()
               .getActiveTool()
               .getSettings()
-              .updateSettingIfExists(CommonStrokeSettings.SIZE, _old -> value);
+              .updateSettingIfExists(settingID, _old -> value);
         });
 
-    return sizeGroup;
+    return sliderGroup;
   }
 }

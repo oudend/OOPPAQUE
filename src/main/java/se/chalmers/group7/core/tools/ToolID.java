@@ -11,4 +11,5 @@ public class ToolID {
   public static final String MOVE = "move";
   public static final String PAINT_BUCKET = "paint_bucket";
   public static final String PAN = "pan";
+  public static final String LINE = "line";
 }

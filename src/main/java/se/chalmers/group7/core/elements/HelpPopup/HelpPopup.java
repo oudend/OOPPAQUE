@@ -20,6 +20,7 @@ public class HelpPopup extends LayoutLayer {
     "A - Decrease opacity",
     "B - Brush",
     "E - Eraser",
+    "L - Line",
     "H - Pan",
     "G - Fill",
     "V - Move",

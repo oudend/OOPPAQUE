@@ -6,6 +6,7 @@ import static com.raylib.Raylib.GetFrameTime;
 import com.raylib.Raylib;
 import java.util.Map;
 import java.util.Optional;
+import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 import se.chalmers.group7.core.input.Input;
@@ -25,7 +26,7 @@ public abstract class StrokeTool implements Tool {
   private final Camera camera;
 
   private boolean pointerDown = false;
-  private Canvas strokeCanvas;
+  protected Canvas strokeCanvas;
 
   int previousX = 0;
   int previousY = 0;
@@ -133,7 +134,7 @@ public abstract class StrokeTool implements Tool {
     return ColorAlpha(getStrokeParams().color(), getStrokeParams().opacity());
   }
 
-  private void drawStroke(int x, int y) {
+  protected void drawStroke(int x, int y) {
     float radius = getStrokeParams().size();
 
     strokeCanvas.drawCircle(
@@ -150,5 +151,15 @@ public abstract class StrokeTool implements Tool {
 
     previousX = x;
     previousY = y;
+  }
+
+  void drawLine(int x, int y) {
+    float radius = getStrokeParams().size();
+
+    // explicitly uses REPLACE instead of "getBlendingMode()" - otherwise eraser doesn't work
+    strokeCanvas.drawCircle(previousX, previousY, radius, getRaylibColor(), BlendingMode.REPLACE);
+    strokeCanvas.drawLine(
+        previousX, previousY, x, y, radius * 2.0f, getRaylibColor(), BlendingMode.REPLACE);
+    strokeCanvas.drawCircle(x, y, radius, getRaylibColor(), BlendingMode.REPLACE);
   }
 }

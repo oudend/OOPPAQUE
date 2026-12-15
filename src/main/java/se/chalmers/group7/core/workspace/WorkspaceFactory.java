@@ -8,6 +8,7 @@ import se.chalmers.group7.core.tools.*;
 import se.chalmers.group7.core.tools.move.MoveTool;
 import se.chalmers.group7.core.tools.stroke.Brush;
 import se.chalmers.group7.core.tools.stroke.Eraser;
+import se.chalmers.group7.core.tools.stroke.LineTool;
 
 /** factory responsible for constructing workspaces with accompanying tools. */
 // can access all the package private methods to construct tools
@@ -26,6 +27,7 @@ public class WorkspaceFactory {
     tools.addTool(new PanningTool(cam, ops), ToolID.PAN);
     tools.addTool(new MoveTool(ws, layers, ops), ToolID.MOVE);
     tools.addTool(new PaintBucket(ops, layers, camera), ToolID.PAINT_BUCKET);
+    tools.addTool(new LineTool(ops, layers, cam), ToolID.LINE);
     tools.setActive(ToolID.BRUSH);
 
     layers.addLayer(new PixelLayer(width, height));
@@ -48,6 +50,7 @@ public class WorkspaceFactory {
     tools.addTool(new PanningTool(cam, ops), "pan");
     tools.addTool(new MoveTool(ws, layers, ops), "move");
     tools.addTool(new PaintBucket(ops, layers, cam), ToolID.PAINT_BUCKET);
+    tools.addTool(new LineTool(ops, layers, cam), ToolID.LINE);
     tools.setActive("brush");
 
     return ws;

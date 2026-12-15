@@ -169,6 +169,8 @@ public class ACanvasInput implements Action {
         workspace.selectTool(ToolID.PAN);
       } else if (IsKeyPressed(KEY_G)) {
         workspace.selectTool(ToolID.PAINT_BUCKET);
+      } else if (IsKeyPressed(KEY_L)) {
+        workspace.selectTool(ToolID.LINE);
       } else if (IsKeyPressed(KEY_V)) {
         workspace.selectTool(ToolID.MOVE);
       } else if (IsKeyPressed(KEY_R)) {

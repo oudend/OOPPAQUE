@@ -1,5 +1,7 @@
 package se.chalmers.group7.core.operations;
 
+import java.util.Optional;
+
 /** stores operations and handles undo/redo. */
 public class OperationManager {
   private OperationNode operationRoot;
@@ -37,6 +39,15 @@ public class OperationManager {
 
     operationRoot = operationRoot.getNext();
     operationRoot.setPrevious(null);
+  }
+
+  public record ActiveOperation(Class<? extends Operation> type, long timestamp) {}
+
+  public Optional<ActiveOperation> getActive() {
+    if (active == null) return Optional.empty();
+    return Optional.of(
+        new ActiveOperation(
+            active.getOperation().getClass(), active.getOperation().getTimestamp()));
   }
 
   /**

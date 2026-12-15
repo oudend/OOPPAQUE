@@ -12,6 +12,7 @@ import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.ColorPicker.ColorPicker;
 import se.chalmers.group7.core.elements.HelpButton.HelpButton;
 import se.chalmers.group7.core.elements.HelpPopup.HelpPopup;
+import se.chalmers.group7.core.elements.LayerBar.LayerBar;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
@@ -150,8 +151,11 @@ public class App {
         new BoxBlock(
             new BoxProperties().setColor(DARKBLUE).setDirection(Direction.column), 210, height);
     BoxBlock colorPicker = new ColorPicker(workspaceManager, 210, 200 + 210);
+    // 70 from topBar
+    BoxBlock layerBar = new LayerBar(workspaceManager, 210, height - (200 + 210 + 70));
 
     optionPanel.addChild(colorPicker);
+    optionPanel.addChild(layerBar);
     return optionPanel;
   }
 

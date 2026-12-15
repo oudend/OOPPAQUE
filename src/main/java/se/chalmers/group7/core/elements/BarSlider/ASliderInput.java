@@ -37,6 +37,7 @@ public class ASliderInput implements Action {
    * @param input {@inheritDoc}
    */
   public void executeAction(Input input) {
+    slider.active = input.mouseLeft().hold();
     slider.moveSliderBar(input);
   }
 }

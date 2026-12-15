@@ -2,7 +2,8 @@ package se.chalmers.group7.core.elements.CanvasBlock;
 
 import com.raylib.Raylib.Color;
 import se.chalmers.group7.core.input.MouseAction;
-import se.chalmers.group7.core.tools.ColorAdjustable;
+import se.chalmers.group7.core.tools.settings.ToolSettings;
+import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceListener;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
@@ -21,9 +22,14 @@ public class AChangeColor extends MouseAction implements WorkspaceListener {
   @Override
   public void onMouseLeftDown() {
     // Avoid crashing when "changing color" of eraser
-    if (workspace.getActiveTool() instanceof ColorAdjustable adjustable) {
-      adjustable.SetColor(this.color);
-    }
+
+    ToolSettings toolSettings = workspace.getActiveTool().getSettings();
+
+    toolSettings.updateSettingIfExists(CommonStrokeSettings.COLOR, color -> this.color);
+
+    //    if (canvas.getToolManager().getActiveTool() instanceof ColorAdjustable adjustable) {
+    //      adjustable.SetColor(this.color);
+    //    }
   }
 
   @Override

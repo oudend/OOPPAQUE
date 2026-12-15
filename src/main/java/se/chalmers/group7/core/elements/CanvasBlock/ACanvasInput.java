@@ -14,10 +14,10 @@ import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.rendering.Camera;
-import se.chalmers.group7.core.tools.OpacityAdjustable;
-import se.chalmers.group7.core.tools.Resizable;
 import se.chalmers.group7.core.tools.Tool;
 import se.chalmers.group7.core.tools.ToolID;
+import se.chalmers.group7.core.tools.settings.ToolSettings;
+import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 import se.chalmers.group7.utils.NativeFileDialogs;
@@ -206,20 +206,20 @@ public class ACanvasInput implements Action {
 
     float modifier = GetFrameTime();
 
-    if (activeTool instanceof Resizable adjustable) {
-      if (IsKeyDown(KEY_W)) {
-        adjustable.increaseSize(40f * modifier);
-      } else if (IsKeyDown(KEY_S)) {
-        adjustable.decreaseSize(40f * modifier);
-      }
+    ToolSettings settings = activeTool.getSettings();
+
+    if (IsKeyDown(KEY_W)) {
+      settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size + 40f * modifier);
+    } else if (IsKeyDown(KEY_S)) {
+      settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size - 40f * modifier);
     }
 
-    if (activeTool instanceof OpacityAdjustable adjustable) {
-      if (IsKeyDown(KEY_D)) {
-        adjustable.increaseOpacity(0.75f * modifier);
-      } else if (IsKeyDown(KEY_A)) {
-        adjustable.decreaseOpacity(0.75f * modifier);
-      }
+    if (IsKeyDown(KEY_D)) {
+      settings.updateSettingIfExists(
+          CommonStrokeSettings.OPACITY, opacity -> opacity + 0.75f * modifier);
+    } else if (IsKeyDown(KEY_A)) {
+      settings.updateSettingIfExists(
+          CommonStrokeSettings.OPACITY, opacity -> opacity - 0.75f * modifier);
     }
 
     workspace.handleToolInput(input);
@@ -235,15 +235,10 @@ public class ACanvasInput implements Action {
     modifyZoom(GetMouseWheelMoveV().y() + GetMouseWheelMoveV().x());
   }
 
-  private void selectTool(String name) {
-    selectedTool = name;
-    canvas.getWorkspace().selectTool(name);
-  }
-
   private void panWithSpace() {
     if (!isSpaceDown && IsKeyPressed(KEY_SPACE)) {
       isSpaceDown = true;
-      toolBeforePan = selectedTool;
+      toolBeforePan = canvas.getWorkspace().getActiveToolId();
       canvas.getWorkspace().selectTool("pan");
     }
 

@@ -4,7 +4,6 @@ import static com.raylib.Raylib.ColorAlpha;
 import static com.raylib.Raylib.GetFrameTime;
 
 import com.raylib.Raylib;
-import com.raylib.Raylib.Color;
 import java.util.Map;
 import java.util.Optional;
 import se.chalmers.group7.core.canvas.BlendingMode;
@@ -21,16 +20,10 @@ import se.chalmers.group7.core.rendering.LayerPreview;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
 import se.chalmers.group7.core.tools.*;
 
-abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
+public abstract class StrokeTool implements Tool {
   private final OperationManager operationManager;
   private final LayerManager layerManager;
   private final Camera camera;
-
-  private final NumericSetting size;
-  private final NumericSetting opacity;
-
-  // Eraser uses a ColorSetting under the hood
-  protected final ColorSetting color;
 
   private boolean pointerDown = false;
   protected Canvas strokeCanvas;
@@ -40,36 +33,13 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
 
   StrokePreviewOverlay overlay = new StrokePreviewOverlay(this);
 
-  StrokeTool(
-      OperationManager operationManager,
-      LayerManager layerManager,
-      Camera camera,
-      Color initialColor) {
-    this(
-        operationManager,
-        layerManager,
-        camera,
-        new ColorSetting(initialColor),
-        new NumericSetting(NumericSettingType.SIZE),
-        new NumericSetting(NumericSettingType.OPACITY));
-  }
-
-  StrokeTool(
-      OperationManager operationManager,
-      LayerManager layerManager,
-      Camera camera,
-      ColorSetting color,
-      NumericSetting size,
-      NumericSetting opacity) {
+  StrokeTool(OperationManager operationManager, LayerManager layerManager, Camera camera) {
     this.operationManager = operationManager;
     this.layerManager = layerManager;
     this.camera = camera;
-    this.size = size;
-    this.opacity = opacity;
-    this.color = color;
   }
 
-  protected abstract BlendingMode getBlendingMode();
+  protected abstract StrokeParams getStrokeParams();
 
   @Override
   public void onInput(Input input) {
@@ -91,11 +61,13 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
 
     pointerDown = true;
 
-    Layer activeLayer = layerManager.getActiveLayer();
+    Optional<Layer> activeLayer = layerManager.getActiveLayer();
 
-    strokeCanvas = new RaylibCanvas(activeLayer.getWidth(), activeLayer.getHeight());
+    if (activeLayer.isEmpty()) return;
 
-    Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer, x, y);
+    strokeCanvas = new RaylibCanvas(activeLayer.get().getWidth(), activeLayer.get().getHeight());
+
+    Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer.get(), x, y);
     previousX = (int) layerCoords.x();
     previousY = (int) layerCoords.y();
     drawStroke(previousX, previousY);
@@ -106,9 +78,11 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
 
     if (!pointerDown) return;
 
-    Layer activeLayer = layerManager.getActiveLayer();
+    Optional<Layer> activeLayer = layerManager.getActiveLayer();
 
-    Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer, x, y);
+    if (activeLayer.isEmpty()) return;
+
+    Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer.get(), x, y);
 
     drawStroke((int) layerCoords.x(), (int) layerCoords.y());
   }
@@ -116,9 +90,13 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   public void onPointerUp() {
     if (!pointerDown) return;
 
+    Optional<Canvas> activeCanvas = layerManager.getActiveCanvas();
+
+    if (activeCanvas.isEmpty()) return;
+
     Operation operation =
         new CanvasDrawOperation(
-            layerManager.getActiveCanvas(), getBlendingMode(), strokeCanvas.getTexture());
+            activeCanvas.get(), getStrokeParams().drawBlendMode(), strokeCanvas.getTexture());
 
     operationManager.addOperation(operation);
 
@@ -131,10 +109,12 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
   public Optional<Map<Layer, LayerPreview>> getLayerPreview() {
     if (strokeCanvas == null) return Optional.empty();
 
+    if (layerManager.getActiveLayer().isEmpty()) return Optional.empty();
+
     return Optional.of(
         Map.of(
-            layerManager.getActiveLayer(),
-            new LayerPreview(strokeCanvas.getTexture(), getBlendingMode())));
+            layerManager.getActiveLayer().get(),
+            new LayerPreview(strokeCanvas.getTexture(), getStrokeParams().drawBlendMode())));
   }
 
   @Override
@@ -150,30 +130,31 @@ abstract class StrokeTool implements Tool, Resizable, OpacityAdjustable {
     onPointerUp();
   }
 
-  @Override
-  public NumericSetting getSize() {
-    return this.size;
-  }
-
-  @Override
-  public NumericSetting getOpacity() {
-    return this.opacity;
-  }
-
-  public Raylib.Color getRaylibColor() {
-    Color drawColor = this.color.getValue();
-    return ColorAlpha(drawColor, opacity.getValue());
+  private Raylib.Color getRaylibColor() {
+    return ColorAlpha(getStrokeParams().color(), getStrokeParams().opacity());
   }
 
   protected void drawStroke(int x, int y) {
-    drawLine(x, y);
+    float radius = getStrokeParams().size();
+
+    strokeCanvas.drawCircle(
+        previousX, previousY, radius, getRaylibColor(), getStrokeParams().previewBlendMode());
+    strokeCanvas.drawLine(
+        previousX,
+        previousY,
+        x,
+        y,
+        radius * 2.0f,
+        getRaylibColor(),
+        getStrokeParams().previewBlendMode());
+    strokeCanvas.drawCircle(x, y, radius, getRaylibColor(), getStrokeParams().previewBlendMode());
 
     previousX = x;
     previousY = y;
   }
 
   void drawLine(int x, int y) {
-    float radius = size.getValue();
+    float radius = getStrokeParams().size();
 
     // explicitly uses REPLACE instead of "getBlendingMode()" - otherwise eraser doesn't work
     strokeCanvas.drawCircle(previousX, previousY, radius, getRaylibColor(), BlendingMode.REPLACE);

@@ -20,7 +20,6 @@ import se.chalmers.group7.core.registries.rendering.RenderStrategy;
  * individual child using {@link ScissorMode}.
  *
  * @param <T> Which subtype of {@link BoxBlock} this {@link RenderStrategy} is being used for.
- *
  * @see BoxBlock
  * @see BoxProperties
  * @see RenderStrategy

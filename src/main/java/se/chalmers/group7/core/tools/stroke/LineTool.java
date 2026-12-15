@@ -10,31 +10,31 @@ import se.chalmers.group7.core.tools.ColorSetting;
 
 public class LineTool extends StrokeTool implements ColorAdjustable {
 
-    public LineTool(
-            OperationManager operationManager,
-            LayerManager layerManager,
-            Camera camera,
-            Color drawColor) {
-        super(operationManager, layerManager, camera, drawColor);
-    }
+  public LineTool(
+      OperationManager operationManager,
+      LayerManager layerManager,
+      Camera camera,
+      Color drawColor) {
+    super(operationManager, layerManager, camera, drawColor);
+  }
 
-    /** redraws the whole line, don't update previousX and previousY. */
-    @Override
-    protected void drawStroke(int x, int y) {
-        strokeCanvas.clear();
-        drawLine(x, y);
-    }
+  /** redraws the whole line, don't update previousX and previousY. */
+  @Override
+  protected void drawStroke(int x, int y) {
+    strokeCanvas.clear();
+    drawLine(x, y);
+  }
 
-    public void SetColor(Color newColor) {
-        this.color.setColor(newColor);
-    }
+  public void SetColor(Color newColor) {
+    this.color.setColor(newColor);
+  }
 
-    public ColorSetting GetColor() {
-        return this.color;
-    }
+  public ColorSetting GetColor() {
+    return this.color;
+  }
 
-    @Override
-    protected BlendingMode getBlendingMode() {
-        return BlendingMode.NORMAL;
-    }
+  @Override
+  protected BlendingMode getBlendingMode() {
+    return BlendingMode.NORMAL;
+  }
 }

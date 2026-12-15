@@ -10,13 +10,14 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.CanvasBlock.AChangeColor;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.elements.SrollBox.ScrollBox;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
 
 /**
  * Represents a palette of selectable colors from {@link OopaqueColor}. Selecting a color changes
  * the active color of the associated workspace.
  */
-public class ColorPalette extends BoxBlock {
+public class ColorPalette extends ScrollBox {
   /**
    * Constructs a color palette for the given workspace.
    *
@@ -31,16 +32,19 @@ public class ColorPalette extends BoxBlock {
             .setColor(LIGHTGRAY)
             .setBorderColor(BLACK)
             .setBorderSize(3)
-            .setPaddingY(padding)
+            .setPaddingX(padding - 3)
             .setDirection(Direction.column),
         59,
-        height);
+        height,
+        -30,
+        400,
+        30);
 
     Color[] colors = OopaqueColor.allColors();
 
     // trust the process
-    int colorBlockSize = (height - 59 - 12) / colors.length;
-    int colorSpacing = (width - (colorBlockSize * colors.length)) / (2 * (colors.length - 1));
+    int colorBlockSize = 35;
+    int colorSpacing = 5;
     for (Color color : colors) {
       LayoutBlock colorBlock =
           new BoxBlock(
@@ -48,9 +52,9 @@ public class ColorPalette extends BoxBlock {
                   .setColor(color)
                   .setBorderColor(BLACK)
                   .setBorderSize(5)
-                  .setMarginX(colorSpacing),
-              colorBlockSize + 2 * colorSpacing,
-              colorBlockSize);
+                  .setMarginY(colorSpacing),
+              colorBlockSize,
+              colorBlockSize + 2 * colorSpacing);
 
       colorBlock.addAction(new AChangeColor(workspaceManager, color));
 

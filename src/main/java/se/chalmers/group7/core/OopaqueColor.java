@@ -20,7 +20,11 @@ public enum OopaqueColor {
   LAVENDER(131, 118, 156),
   PINK(255, 119, 168),
   LIGHT_PEACH(255, 204, 170),
-  TURKOS(9, 205, 218);
+  TURKOS(9, 205, 218),
+  TEAL(20, 70, 70),
+  SIX_SEVEN(67, 67, 67),
+  ALMOST_WHITE(254, 254, 254),
+  ALMOST_BLACK(1, 1, 1);
 
   private final Color color;
 

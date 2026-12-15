@@ -4,7 +4,8 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxBlockRenderer;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 
 /**
- * Renderer for {@link ScrollBox} that renders the children of the block according to a scroll-offset.
+ * Renderer for {@link ScrollBox} that renders the children of the block according to a
+ * scroll-offset.
  *
  * @see BoxBlockRenderer
  */
@@ -12,7 +13,7 @@ public class ScrollBoxRenderer extends BoxBlockRenderer<ScrollBox> {
   /**
    * {@inheritDoc}
    *
-   * Draws the children with a scroll-offset.
+   * <p>Draws the children with a scroll-offset.
    *
    * @param block The block whose children will be drawn.
    * @param context The active render context.

@@ -78,8 +78,7 @@ public class ToolSettings extends BoxBlock {
       this.childElems.add(new Spacer(UiValues.SPACING_MEDIUM, height));
       this.childElems.add(sliderSetting("Size", CommonStrokeSettings.SIZE));
     } else if (currentTool instanceof PaintBucket) {
-      // // TODO: uncomment line below when opacity for paint bucked is implemented
-      // this.childElems.add(sliderSetting("Opacity", CommonStrokeSettings.OPACITY));
+      this.childElems.add(sliderSetting("Opacity", CommonStrokeSettings.OPACITY));
     }
 
     for (BoxBlock b : this.childElems) {

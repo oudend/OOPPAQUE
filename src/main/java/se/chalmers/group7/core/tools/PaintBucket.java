@@ -17,6 +17,7 @@ import se.chalmers.group7.core.operations.CanvasDrawOperation;
 import se.chalmers.group7.core.operations.Operation;
 import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
+import se.chalmers.group7.core.tools.settings.BoundedFloatSetting;
 import se.chalmers.group7.core.tools.settings.GenericSetting;
 import se.chalmers.group7.core.tools.settings.ToolSettings;
 import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
@@ -27,7 +28,10 @@ public class PaintBucket implements Tool {
   private final Camera camera;
 
   ToolSettings settings =
-      new ToolSettings(List.of(new GenericSetting<>(CommonStrokeSettings.COLOR, Colors.BLACK)));
+      new ToolSettings(
+          List.of(
+              new GenericSetting<>(CommonStrokeSettings.COLOR, Colors.BLACK),
+              new BoundedFloatSetting(CommonStrokeSettings.OPACITY, 1f, 0f, 1f)));
 
   public PaintBucket(OperationManager operationManager, LayerManager layerManager, Camera camera) {
     this.operationManager = operationManager;
@@ -68,7 +72,8 @@ public class PaintBucket implements Tool {
             canvasHeight,
             startX,
             startY,
-            settings.getSettingValue(CommonStrokeSettings.COLOR));
+            settings.getSettingValue(CommonStrokeSettings.COLOR),
+            settings.getSettingValue(CommonStrokeSettings.OPACITY));
 
     // create a new canvas with the filled pixels, and apply the operation
     Canvas fillCanvas = new RaylibCanvas(canvasWidth, canvasHeight);
@@ -87,7 +92,8 @@ public class PaintBucket implements Tool {
       int canvasHeight,
       int startX,
       int startY,
-      Raylib.Color fillColor) {
+      Raylib.Color fillColor,
+      float opacity) {
 
     byte[] result = new byte[pixels.length];
     boolean[] isColored = new boolean[canvasWidth * canvasHeight];
@@ -104,7 +110,7 @@ public class PaintBucket implements Tool {
       result[currentPixel * 4] = fillColor.r();
       result[currentPixel * 4 + 1] = fillColor.g();
       result[currentPixel * 4 + 2] = fillColor.b();
-      result[currentPixel * 4 + 3] = fillColor.a();
+      result[currentPixel * 4 + 3] = (byte) Math.round(opacity * 255);
 
       // add the neighbouring pixels that should be colored and are not already queued
       int x = currentPixel % canvasWidth;

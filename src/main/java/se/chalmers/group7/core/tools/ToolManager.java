@@ -15,8 +15,6 @@ public class ToolManager implements ToolOverlaySource {
 
   private final Map<String, Tool> tools = new HashMap<>();
 
-  private Map<Layer, LayerPreview> layerPreviews;
-
   public ToolManager() {}
 
   public void addTool(Tool tool, String id) {

@@ -18,7 +18,7 @@ import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceListener;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
 
-public class LayerBar extends ScrollBox implements WorkspaceListener {
+public class LayerBar extends BoxBlock implements WorkspaceListener {
 
   Workspace workspace;
 
@@ -31,7 +31,7 @@ public class LayerBar extends ScrollBox implements WorkspaceListener {
    * @param height The total height of the block.
    */
   public LayerBar(WorkspaceManager workspaceManager, int width, int height) {
-    super(new BoxProperties().setDirection(Direction.column), width, height, 0, 0, 1f);
+    super(new BoxProperties().setDirection(Direction.column), width, height);
 
     this.workspace = workspaceManager.getWorkspace();
     workspaceManager.addListener(this);
@@ -63,8 +63,9 @@ public class LayerBar extends ScrollBox implements WorkspaceListener {
     int layersHeight = height - controlsHeight;
 
     // Create the layers container
-    BoxBlock layersContainer =
-        new BoxBlock(new BoxProperties().setDirection(Direction.column), width, layersHeight);
+    ScrollBox layersContainer =
+        new ScrollBox(
+            new BoxProperties().setDirection(Direction.column), width, layersHeight, 0, 30);
 
     if (workspace.getActiveLayer().isPresent()) {
       Layer activeLayer = workspace.getActiveLayer().get();

@@ -21,4 +21,5 @@ public final class UiValues {
   public static final int PADDING_MEDIUM = 10;
 
   public static final int SPACING_SMALL = 6;
+  public static final int SPACING_MEDIUM = 12;
 }

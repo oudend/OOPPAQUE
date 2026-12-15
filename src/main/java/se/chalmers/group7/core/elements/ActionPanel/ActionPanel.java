@@ -6,14 +6,17 @@ import java.io.InputStream;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
+import se.chalmers.group7.core.elements.CanvasBlock.utils.WorkspaceFile;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.elements.UiValues;
+import se.chalmers.group7.core.workspace.WorkspaceData;
+import se.chalmers.group7.core.workspace.WorkspaceFactory;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
 
 public class ActionPanel extends BoxBlock {
-  private static final int BUTTON_WIDTH = 20;
-  private static final int BUTTON_COUNT = 5;
-  public static final int WIDTH = BUTTON_COUNT * BUTTON_WIDTH + 2 * UiValues.PADDING_SMALL;
+  private static final int BUTTON_WIDTH = 50;
+  private static final int BUTTON_COUNT = 6;
+  public static final int WIDTH = BUTTON_COUNT * BUTTON_WIDTH + 2 * UiValues.PADDING_MEDIUM;
 
   private Raylib.Image loadImage(String name, String extension) {
     try (InputStream input = ToolBar.class.getClassLoader().getResourceAsStream(name + extension)) {
@@ -55,8 +58,8 @@ public class ActionPanel extends BoxBlock {
         new BoxProperties()
             .setColor(UiValues.BACKGROUND_COLOR)
             .setDirection(Direction.row)
-            .setPaddingX(UiValues.PADDING_SMALL)
-            .setPaddingY(UiValues.PADDING_SMALL),
+            .setPaddingX(UiValues.PADDING_MEDIUM)
+            .setPaddingY(UiValues.PADDING_MEDIUM),
         WIDTH,
         height);
 
@@ -64,7 +67,7 @@ public class ActionPanel extends BoxBlock {
 
     addChild(
         createButton(
-            64,
+            BUTTON_WIDTH,
             loadImage("undo", ".png"),
             () -> {
               workspaceManager.getWorkspace().undo();
@@ -74,10 +77,25 @@ public class ActionPanel extends BoxBlock {
 
     addChild(
         createButton(
-            64,
+            BUTTON_WIDTH,
             loadImage("redo", ".png"),
             () -> {
               workspaceManager.getWorkspace().redo();
             }));
+
+      addChild(
+              createButton(
+                      BUTTON_WIDTH,
+                      loadImage("load-workspace", ".png"),
+                      () -> {
+                          WorkspaceData data = null;
+                          try {
+                              data = WorkspaceFile.loadWorkspace();
+                              if (data == null) throw new IOException("no data loaded");
+                          } catch (IOException e) {
+                              throw new RuntimeException(e);
+                          }
+                          workspaceManager.setWorkspace(WorkspaceFactory.fromData(data));
+                      }));
   }
 }

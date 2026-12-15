@@ -18,6 +18,7 @@ import se.chalmers.group7.core.tools.ToolID;
 import se.chalmers.group7.core.tools.move.MoveTool;
 import se.chalmers.group7.core.tools.stroke.Brush;
 import se.chalmers.group7.core.tools.stroke.Eraser;
+import se.chalmers.group7.core.tools.stroke.LineTool;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceListener;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
@@ -44,6 +45,7 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
     toolButtons.add(brushButton(workspaceManager));
     toolButtons.add(eraserButton(workspaceManager));
     toolButtons.add(paintBucketButton(workspaceManager));
+    toolButtons.add(lineButton(workspaceManager));
     toolButtons.add(panningButton(workspaceManager));
     toolButtons.add(moveButton(workspaceManager));
 
@@ -113,6 +115,14 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
             PaintBucket.class);
     paintBucketButton.addAction(new AChangeTool(workspaceManager, ToolID.PAINT_BUCKET));
     return paintBucketButton;
+  }
+
+  private ToolButton lineButton(WorkspaceManager workspaceManager) {
+    ToolButton lineButton =
+        new ToolButton(
+            newButtonProps(), height - 10, height - 10, loadImage("line", ".png"), LineTool.class);
+    lineButton.addAction(new AChangeTool(workspaceManager, ToolID.LINE));
+    return lineButton;
   }
 
   private ToolButton panningButton(WorkspaceManager workspaceManager) {

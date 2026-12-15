@@ -140,8 +140,7 @@ public class App {
     popupLayer = buildHelpPopUp();
 
     // hard coded
-    BoxBlock toolSettings = new ToolSettings(workspaceManager, width - 120, height);
-    topbar.addChild(toolSettings);
+    topbar.addChild(new ToolSettings(workspaceManager, width - 120, height));
     topbar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
 
     return topbar;

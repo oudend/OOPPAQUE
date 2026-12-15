@@ -8,8 +8,10 @@ import se.chalmers.group7.core.elements.BarSlider.BarSlider;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
+import se.chalmers.group7.core.elements.Spacer.Spacer;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
+import se.chalmers.group7.core.elements.UiValues;
 import se.chalmers.group7.core.observer.Observer;
 import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
@@ -42,15 +44,22 @@ public class ToolSettings extends BoxBlock {
                     .setColor(LIGHTGRAY)
                     .setDirection(Direction.column)
                     .setPaddingY(1)),
-            100,
+            200,
             height,
             "Opacity");
-    BarSlider opacitySlider = new BarSlider(100, height - 30, 0f, 1f, 1f);
+    BarSlider opacitySlider = new BarSlider(200, height - 30, 0f, 1f, 1f);
     opacitySlider.addAction(new ASliderInput(opacitySlider, true));
     opacityGroup.addChild(opacitySlider);
 
-    // TODO: implement same thing for opacity-slider
-    // observer.subscribe(slider::getValue, settings::setOpacity);
+    observer.subscribe(
+        opacitySlider::getValue,
+        value -> {
+          manager
+              .getWorkspace()
+              .getActiveTool()
+              .getSettings()
+              .updateSettingIfExists(CommonStrokeSettings.OPACITY, _old -> value);
+        });
 
     TextBoxBlock sizeGroup =
         new TextBoxBlock(
@@ -58,8 +67,7 @@ public class ToolSettings extends BoxBlock {
                 new BoxProperties()
                     .setColor(LIGHTGRAY)
                     .setDirection(Direction.column)
-                    .setPaddingY(1)
-                    .setMarginX(30)),
+                    .setPaddingY(1)),
             200,
             height,
             "Size");
@@ -67,17 +75,19 @@ public class ToolSettings extends BoxBlock {
     sizeSlider.addAction(new ASliderInput(sizeSlider, true));
     sizeGroup.addChild(sizeSlider);
 
-    // very readable type
-    se.chalmers.group7.core.tools.settings.ToolSettings settings =
-        (manager.getWorkspace().getActiveTool()).getSettings();
-
+    // update the value of the tool whenever the sliders value is changed
     observer.subscribe(
         sizeSlider::getValue,
         value -> {
-          settings.updateSettingIfExists(CommonStrokeSettings.SIZE, _old -> value);
+          manager
+              .getWorkspace()
+              .getActiveTool()
+              .getSettings()
+              .updateSettingIfExists(CommonStrokeSettings.SIZE, _old -> value);
         });
 
     this.addChild(opacityGroup);
+    this.addChild(new Spacer(UiValues.SPACING_MEDIUM, height));
     this.addChild(sizeGroup);
   }
 

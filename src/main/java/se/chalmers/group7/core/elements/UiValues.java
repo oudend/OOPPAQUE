@@ -12,12 +12,13 @@ public final class UiValues {
   public static final Color BACKGROUND_COLOR = LIGHTGRAY;
   public static final Color BUTTON_COLOR = LIGHTGRAY;
   public static final Color BORDER_COLOR = BLACK;
-  public static final Color BUTTON_SELECTED_COLOR = ColorBrightness(LIGHTGRAY, -0.3f);
+  public static final Color BUTTON_SELECTED_COLOR = ColorBrightness(BUTTON_COLOR, -0.3f);
 
   public static final int DEFAULT_BORDER_SIZE = 2;
   public static final int INCREASED_BORDER_SIZE = 4;
 
   public static final int PADDING_SMALL = 5;
   public static final int PADDING_MEDIUM = 10;
-  public static final int SPACING = 6;
+
+  public static final int SPACING_SMALL = 6;
 }

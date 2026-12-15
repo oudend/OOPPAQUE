@@ -3,6 +3,7 @@ package se.chalmers.group7.core.elements.BoxBlock;
 import static com.raylib.Colors.RED;
 import static com.raylib.Raylib.DrawText;
 
+import java.util.HashMap;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 
 /**
@@ -16,7 +17,7 @@ import se.chalmers.group7.core.registries.rendering.RenderContext;
  * </ul>
  */
 public class BoxBlockDebugRenderer extends BoxBlockRenderer {
-  private int renderTimes = 0;
+  private static final HashMap<BoxBlock, Integer> renderTimes = new HashMap<>();
 
   /**
    * Renders a {@link BoxBlock} as defined by {@link BoxBlockRenderer}, with additional information.
@@ -27,11 +28,16 @@ public class BoxBlockDebugRenderer extends BoxBlockRenderer {
   @Override
   public void execute(BoxBlock block, RenderContext context) {
     super.execute(block, context);
+
+    int renders = renderTimes.getOrDefault(block, 0) + 1;
+
     DrawText(
-        Integer.toString(renderTimes++),
+        Integer.toString(renders),
         context.getContext().xPos(),
         context.getContext().yPos(),
         12,
         RED);
+
+    renderTimes.put(block, renders);
   }
 }

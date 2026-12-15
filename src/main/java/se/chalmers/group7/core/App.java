@@ -15,8 +15,6 @@ import se.chalmers.group7.core.elements.HelpPopup.HelpPopup;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
-import se.chalmers.group7.core.elements.ToolButton.ToolButton;
-import se.chalmers.group7.core.elements.ToolButton.ToolButtonObserver;
 import se.chalmers.group7.core.elements.ToolSettings.ToolSettings;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
@@ -67,7 +65,6 @@ public class App {
     // should probably be move somewhere else
     // this is just for a quick example
     layoutObservation.register(BoxBlock.class, new PropagationStrategy<>());
-    layoutObservation.register(ToolButton.class, new ToolButtonObserver());
   }
 
   private void initializeLayout() {

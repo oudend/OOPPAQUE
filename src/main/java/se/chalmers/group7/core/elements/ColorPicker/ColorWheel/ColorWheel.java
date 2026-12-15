@@ -26,6 +26,9 @@ public class ColorWheel extends LayoutBlock {
   private float saturation = 1.0f;
   private float value = 1.0f;
 
+  boolean isActive = false;
+  private Color color;
+
   public ColorWheel(int size, int triangleCount, float innerSize, float currentAngle) {
     this.size = size;
     this.triangleCount = triangleCount;
@@ -68,6 +71,7 @@ public class ColorWheel extends LayoutBlock {
 
   public void setSaturation(float saturation) {
     this.saturation = Math.clamp(saturation, 0.0f, 1.0f);
+    updateColor();
   }
 
   public float getValue() {
@@ -76,10 +80,48 @@ public class ColorWheel extends LayoutBlock {
 
   public void setValue(float value) {
     this.value = Math.clamp(value, 0.0f, 1.0f);
+    updateColor();
+  }
+
+  public void fromColor(Color color) {
+    if (this.isActive) {
+      return;
+    }
+
+    if (isCloseRgb(getColor(), color, 1)) {
+      this.color = color;
+      return;
+    }
+
+    Vector3 hsv = ColorToHSV(color);
+
+    if (hsv.y() > 0.01f && hsv.z() > 0.01f) {
+      setCurrentAngle((float) Math.toRadians(Math.max(0.001f, hsv.x())));
+    }
+
+    setSaturation(hsv.y());
+    setValue(hsv.z());
+
+    this.color = color;
+  }
+
+  private static boolean isCloseRgb(Color a, Color b, int tolerance) {
+    return Math.abs((a.r() & 0xFF) - (b.r() & 0xFF)) <= tolerance
+        && Math.abs((a.g() & 0xFF) - (b.g() & 0xFF)) <= tolerance
+        && Math.abs((a.b() & 0xFF) - (b.b() & 0xFF)) <= tolerance;
+  }
+
+  private void updateColor() {
+    this.color = ColorFromHSV((float) Math.toDegrees(currentAngle), saturation, value);
+  }
+
+  public boolean isActive() {
+    return isActive;
   }
 
   public Color getColor() {
-    return ColorFromHSV(currentAngle, saturation, value);
+    // The wheel stores radians; Raylib expects degrees.
+    return color; // ColorFromHSV((float) Math.toDegrees(currentAngle), saturation, value);
   }
 
   public float getCurrentAngle() {
@@ -90,6 +132,8 @@ public class ColorWheel extends LayoutBlock {
     float fullRotation = (float) (Math.PI * 2);
 
     this.currentAngle = (currentAngle % fullRotation + fullRotation) % fullRotation;
+
+    updateColor();
   }
 
   public float getInnerSize() {

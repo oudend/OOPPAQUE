@@ -2,8 +2,10 @@ package se.chalmers.group7.core.tools;
 
 import static com.raylib.Raylib.UpdateTexture;
 
+import com.raylib.Colors;
 import com.raylib.Raylib;
 import java.util.ArrayDeque;
+import java.util.List;
 import org.bytedeco.javacpp.BytePointer;
 import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
@@ -15,22 +17,22 @@ import se.chalmers.group7.core.operations.CanvasDrawOperation;
 import se.chalmers.group7.core.operations.Operation;
 import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
+import se.chalmers.group7.core.tools.settings.GenericSetting;
+import se.chalmers.group7.core.tools.settings.ToolSettings;
+import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 
-public class PaintBucket implements Tool, ColorAdjustable {
+public class PaintBucket implements Tool {
   private final OperationManager operationManager;
   private final LayerManager layerManager;
   private final Camera camera;
-  private final ColorSetting colorSetting;
 
-  public PaintBucket(
-      OperationManager operationManager,
-      LayerManager layerManager,
-      Camera camera,
-      Raylib.Color initialColor) {
+  ToolSettings settings =
+      new ToolSettings(List.of(new GenericSetting<>(CommonStrokeSettings.COLOR, Colors.BLACK)));
+
+  public PaintBucket(OperationManager operationManager, LayerManager layerManager, Camera camera) {
     this.operationManager = operationManager;
     this.layerManager = layerManager;
     this.camera = camera;
-    this.colorSetting = new ColorSetting(initialColor);
   }
 
   @Override
@@ -63,7 +65,7 @@ public class PaintBucket implements Tool, ColorAdjustable {
             canvasHeight,
             startX,
             startY,
-            colorSetting.getValue());
+            settings.getSettingValue(CommonStrokeSettings.COLOR));
 
     // create a new canvas with the filled pixels, and apply the operation
     Canvas fillCanvas = new RaylibCanvas(canvasWidth, canvasHeight);
@@ -131,12 +133,9 @@ public class PaintBucket implements Tool, ColorAdjustable {
     return false;
   }
 
-  public void SetColor(Raylib.Color newColor) {
-    this.colorSetting.setColor(newColor);
-  }
-
-  public ColorSetting GetColor() {
-    return this.colorSetting;
+  @Override
+  public ToolSettings getSettings() {
+    return settings;
   }
 
   @Override

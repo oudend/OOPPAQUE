@@ -11,6 +11,7 @@ public class ColorWheelInput extends LayoutBlockInput<ColorWheel> {
     Input input = context.getContext();
 
     if (!input.mouseLeft().hold()) {
+      wheel.isActive = false;
       return;
     }
 
@@ -29,6 +30,8 @@ public class ColorWheelInput extends LayoutBlockInput<ColorWheel> {
     if (distance > radius) {
       return;
     }
+
+    wheel.isActive = true;
 
     if (distance < wheel.getInnerSize() * 0.5f) {
       processTriangle(wheel, mouseX, mouseY);

@@ -8,7 +8,7 @@ import se.chalmers.group7.core.input.MouseAction;
 public class AToggleModalLayer extends MouseAction {
   LayoutManager layout;
   LayoutLayer modal;
-  Boolean active;
+  Boolean active = false;
 
   /**
    * Constructs an action for toggling the given modal layer.
@@ -19,7 +19,6 @@ public class AToggleModalLayer extends MouseAction {
   public AToggleModalLayer(LayoutManager layout, LayoutLayer modal) {
     this.layout = layout;
     this.modal = modal;
-    this.active = false;
   }
 
   /**

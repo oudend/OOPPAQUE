@@ -32,7 +32,7 @@ public class ColorPicker extends BoxBlock {
     int wheelSize = innerWidth;
 
     int slidersHeight =
-        innerHeight - PREVIEW_HEIGHT - PALETTE_HEIGHT - wheelSize - SPACERS * UiValues.SPACING;
+        innerHeight - PREVIEW_HEIGHT - PALETTE_HEIGHT - wheelSize - SPACERS * UiValues.SPACING_SMALL;
 
     BoxBlock preview =
         new BoxBlock(
@@ -44,11 +44,11 @@ public class ColorPicker extends BoxBlock {
             PREVIEW_HEIGHT);
 
     addChild(preview);
-    addChild(new Spacer(innerWidth, UiValues.SPACING));
+    addChild(new Spacer(innerWidth, UiValues.SPACING_SMALL));
     addChild(new ColorSliders(innerWidth, slidersHeight));
-    addChild(new Spacer(innerWidth, UiValues.SPACING));
+    addChild(new Spacer(innerWidth, UiValues.SPACING_SMALL));
     addChild(new ColorPalette(workspaceManager, innerWidth, PALETTE_HEIGHT));
-    addChild(new Spacer(innerWidth, UiValues.SPACING));
+    addChild(new Spacer(innerWidth, UiValues.SPACING_SMALL));
     addChild(new ColorWheel(wheelSize, 64, wheelSize - 50f, 0f));
   }
 }

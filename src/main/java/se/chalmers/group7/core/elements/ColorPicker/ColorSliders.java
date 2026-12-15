@@ -22,7 +22,7 @@ public class ColorSliders extends BoxBlock {
         new BoxProperties()
             .setColor(UiValues.BACKGROUND_COLOR)
             .setBorderColor(UiValues.BORDER_COLOR)
-            .setMarginX(UiValues.SPACING)
+            .setMarginX(UiValues.SPACING_SMALL)
             .setDirection(Direction.column),
         width,
         height);

@@ -17,6 +17,7 @@ import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.elements.ToolSettings.ToolSettings;
+import se.chalmers.group7.core.elements.ToolSettings.ToolSettingsObserver;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.registries.ContextlessRecursiveRegistry;
@@ -66,6 +67,7 @@ public class App {
     // should probably be move somewhere else
     // this is just for a quick example
     layoutObservation.register(BoxBlock.class, new PropagationStrategy<>());
+    layoutObservation.register(ToolSettings.class, new ToolSettingsObserver());
   }
 
   private void initializeLayout() {

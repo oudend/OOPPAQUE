@@ -10,7 +10,7 @@ public class ToolSettingsObserver<T extends ToolSettings>
    *
    * <p>Polls the tool button's observer before propagating execution to its children.
    *
-   * @param toolSettings The tool button whose observer to poll.
+   * @param toolSettings The ToolSettings element to oobserve
    * @param context {@inheritDoc}
    */
   @Override

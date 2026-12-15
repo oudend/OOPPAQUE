@@ -13,7 +13,6 @@ import se.chalmers.group7.core.elements.LayerBar.LayerEntry.LayerEntry;
 import se.chalmers.group7.core.elements.LayerBar.LayerSettings.LayerSettings;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.layers.Layer;
-import se.chalmers.group7.core.observer.Observer;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceListener;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
@@ -23,8 +22,6 @@ public class LayerBar extends BoxBlock implements WorkspaceListener {
   Workspace workspace;
 
   private final List<LayoutBlock> children = new ArrayList<>();
-
-  private final Observer observer = new Observer();
 
   /**
    * Constructs an empty box block with the given properties and dimensions.
@@ -39,17 +36,12 @@ public class LayerBar extends BoxBlock implements WorkspaceListener {
     workspaceManager.addListener(this);
 
     observer.subscribe(() -> workspace.getLayers(), layer -> rebuild());
-    // this should listen to draw operations instead...
     observer.subscribe(
         () -> workspace.getActiveOperation().orElse(null), t -> rebuild(), Objects::equals);
     observer.subscribe(
         () -> workspace.getActiveLayer().orElse(null), t -> rebuild(), Objects::equals);
 
     rebuild();
-  }
-
-  public Observer getObserver() {
-    return observer;
   }
 
   private void rebuild() {

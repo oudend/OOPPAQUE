@@ -60,11 +60,13 @@ abstract class StrokeTool implements Tool {
 
     pointerDown = true;
 
-    Layer activeLayer = layerManager.getActiveLayer();
+    Optional<Layer> activeLayer = layerManager.getActiveLayer();
 
-    strokeCanvas = new RaylibCanvas(activeLayer.getWidth(), activeLayer.getHeight());
+    if (activeLayer.isEmpty()) return;
 
-    Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer, x, y);
+    strokeCanvas = new RaylibCanvas(activeLayer.get().getWidth(), activeLayer.get().getHeight());
+
+    Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer.get(), x, y);
     previousX = (int) layerCoords.x();
     previousY = (int) layerCoords.y();
     drawStroke(previousX, previousY);
@@ -75,9 +77,11 @@ abstract class StrokeTool implements Tool {
 
     if (!pointerDown) return;
 
-    Layer activeLayer = layerManager.getActiveLayer();
+    Optional<Layer> activeLayer = layerManager.getActiveLayer();
 
-    Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer, x, y);
+    if (activeLayer.isEmpty()) return;
+
+    Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer.get(), x, y);
 
     drawStroke((int) layerCoords.x(), (int) layerCoords.y());
   }
@@ -85,11 +89,13 @@ abstract class StrokeTool implements Tool {
   public void onPointerUp() {
     if (!pointerDown) return;
 
+    Optional<Canvas> activeCanvas = layerManager.getActiveCanvas();
+
+    if (activeCanvas.isEmpty()) return;
+
     Operation operation =
         new CanvasDrawOperation(
-            layerManager.getActiveCanvas(),
-            getStrokeParams().drawBlendMode(),
-            strokeCanvas.getTexture());
+            activeCanvas.get(), getStrokeParams().drawBlendMode(), strokeCanvas.getTexture());
 
     operationManager.addOperation(operation);
 
@@ -102,9 +108,11 @@ abstract class StrokeTool implements Tool {
   public Optional<Map<Layer, LayerPreview>> getLayerPreview() {
     if (strokeCanvas == null) return Optional.empty();
 
+    if (layerManager.getActiveLayer().isEmpty()) return Optional.empty();
+
     return Optional.of(
         Map.of(
-            layerManager.getActiveLayer(),
+            layerManager.getActiveLayer().get(),
             new LayerPreview(strokeCanvas.getTexture(), getStrokeParams().drawBlendMode())));
   }
 

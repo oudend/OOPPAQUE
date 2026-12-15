@@ -4,10 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.input.InputManager;
+import se.chalmers.group7.core.layout.LayoutComputer;
 import se.chalmers.group7.core.view.LayoutComposer;
 
 /** A wrapper to manage different UI-layers. */
 public class LayoutManager {
+  private final LayoutComputer layoutComputer = new LayoutComputer();
   private final LayoutComposer layoutComposer = new LayoutComposer();
   private final InputManager inputManager = new InputManager();
   private final List<LayoutLayer> layers = new ArrayList<>();
@@ -32,6 +34,7 @@ public class LayoutManager {
 
   /** Refresh the UI. */
   public void update() {
+    layoutComputer.compute(layers);
     layoutComposer.draw(layers);
     inputManager.checkInput(layers);
   }

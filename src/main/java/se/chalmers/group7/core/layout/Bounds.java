@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.registries.layout;
+package se.chalmers.group7.core.layout;
 
 /**
  * @param x

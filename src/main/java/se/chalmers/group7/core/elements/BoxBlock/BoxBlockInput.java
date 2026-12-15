@@ -48,6 +48,15 @@ public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
   protected void passInputToChild(T block, InputContext context) {
     int position = block.getInputPos(context.getContext());
     List<List<Integer>> childPositions = block.getChildPositions();
+
+    int lastChildSize =
+        block.getDirection() == Direction.row
+            ? block.getChildren().getLast().getWidth()
+            : block.getChildren().getLast().getHeight();
+    int maxPos =
+        childPositions.getLast().get(block.getDirection() == Direction.row ? 0 : 1) + lastChildSize;
+    if (position > maxPos) return;
+
     int resultIndex = findChildIndex(position, childPositions, block.getDirection());
 
     if (resultIndex != -1) {

@@ -3,24 +3,32 @@ package se.chalmers.group7.core.elements.ToolSettings;
 import static com.raylib.Colors.BLACK;
 import static com.raylib.Colors.LIGHTGRAY;
 
+import java.util.ArrayList;
 import se.chalmers.group7.core.elements.BarSlider.ASliderInput;
 import se.chalmers.group7.core.elements.BarSlider.BarSlider;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.Spacer.Spacer;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
 import se.chalmers.group7.core.elements.UiValues;
+import se.chalmers.group7.core.observer.Observer;
 import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
 
 /**
  * ToolSettings
  *
- * <p>Element with tool-properties (sliders w/ brush-size, opacity, etc)
+ * <p>Element with tool-properties (sliders w/ brush-size, opacity, etc), updates contents whenever
+ * a tool is changed
  */
 public class ToolSettings extends BoxBlock {
+
+  private final WorkspaceManager manager;
+
+  private final ArrayList<BoxBlock> childElems = new ArrayList<>();
 
   public ToolSettings(WorkspaceManager manager, int width, int height) {
     super(
@@ -34,7 +42,31 @@ public class ToolSettings extends BoxBlock {
         width,
         height);
 
-    TextBoxBlock opacityGroup =
+    this.manager = manager;
+
+    this.rebuild();
+  }
+
+  private void reset() {
+    this.observer = new Observer();
+
+    this.observer.subscribe(
+        this.manager.getWorkspace()::getActiveToolId,
+        _value -> {
+          this.rebuild();
+        });
+
+    for (LayoutBlock b : this.childElems) {
+      this.removeChild(b);
+    }
+
+    this.childElems.clear();
+  }
+
+  private void rebuild() {
+    reset();
+
+    BoxBlock opacityGroup =
         new TextBoxBlock(
             new TextBoxBlockProperties(
                 new BoxProperties()
@@ -76,15 +108,19 @@ public class ToolSettings extends BoxBlock {
     observer.subscribe(
         sizeSlider::getValue,
         value -> {
-          manager
+          this.manager
               .getWorkspace()
               .getActiveTool()
               .getSettings()
               .updateSettingIfExists(CommonStrokeSettings.SIZE, _old -> value);
         });
 
-    this.addChild(opacityGroup);
-    this.addChild(new Spacer(UiValues.SPACING_MEDIUM, height));
-    this.addChild(sizeGroup);
+    this.childElems.add(opacityGroup);
+    this.childElems.add(new Spacer(UiValues.SPACING_MEDIUM, height));
+    this.childElems.add(sizeGroup);
+
+    for (BoxBlock b : this.childElems) {
+      this.addChild(b);
+    }
   }
 }

@@ -12,12 +12,13 @@ import se.chalmers.group7.core.elements.LayerBar.LayerEntry.ASelectLayer;
 import se.chalmers.group7.core.elements.LayerBar.LayerEntry.LayerEntry;
 import se.chalmers.group7.core.elements.LayerBar.LayerSettings.LayerSettings;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.elements.SrollBox.ScrollBox;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceListener;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
 
-public class LayerBar extends BoxBlock implements WorkspaceListener {
+public class LayerBar extends ScrollBox implements WorkspaceListener {
 
   Workspace workspace;
 
@@ -30,7 +31,7 @@ public class LayerBar extends BoxBlock implements WorkspaceListener {
    * @param height The total height of the block.
    */
   public LayerBar(WorkspaceManager workspaceManager, int width, int height) {
-    super(new BoxProperties().setDirection(Direction.column), width, height);
+    super(new BoxProperties().setDirection(Direction.column), width, height, 0, 0, 1f);
 
     this.workspace = workspaceManager.getWorkspace();
     workspaceManager.addListener(this);

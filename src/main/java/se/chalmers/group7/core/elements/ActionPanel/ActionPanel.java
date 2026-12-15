@@ -1,7 +1,10 @@
 package se.chalmers.group7.core.elements.ActionPanel;
 
-import com.raylib.Raylib;
+import static com.raylib.Raylib.*;
+import static com.raylib.Raylib.ExportImage;
+import static com.raylib.Raylib.UnloadImage;
 
+import com.raylib.Raylib;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,14 +22,17 @@ import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
+import se.chalmers.group7.core.workspace.WorkspaceRenderer;
 import se.chalmers.group7.utils.NativeFileDialogs;
-
-import static com.raylib.Raylib.LoadImage;
 
 public class ActionPanel extends BoxBlock {
   private static final int BUTTON_WIDTH = 50;
   private static final int BUTTON_COUNT = 6;
-  public static final int WIDTH = BUTTON_COUNT * BUTTON_WIDTH + 2 * UiValues.PADDING_MEDIUM;
+  private static final int SPACER_COUNT = 2;
+  public static final int WIDTH =
+      BUTTON_COUNT * BUTTON_WIDTH
+          + 2 * UiValues.PADDING_MEDIUM
+          + SPACER_COUNT * UiValues.SPACING_MEDIUM;
 
   private Raylib.Image loadImage(String name, String extension) {
     try (InputStream input = ToolBar.class.getClassLoader().getResourceAsStream(name + extension)) {
@@ -136,16 +142,47 @@ public class ActionPanel extends BoxBlock {
                           "png", "jpg", "jpeg", "bmp", "gif", "qoi", "tga", "psd", "hdr", "pic"));
 
               if (file != null) {
-                  File inputFile = file.toFile(); // new File(directory, filename);
-                  System.out.println("Loading image: " + inputFile.getAbsolutePath());
-                  Raylib.Image image = LoadImage(inputFile.getAbsolutePath());
+                File inputFile = file.toFile(); // new File(directory, filename);
+                System.out.println("Loading image: " + inputFile.getAbsolutePath());
+                Raylib.Image image = LoadImage(inputFile.getAbsolutePath());
 
-                  workspaceManager
+                workspaceManager
                     .getWorkspace()
                     .addLayer(new PixelLayer(RaylibCanvas.fromImage(image)));
 
                 Raylib.UnloadImage(image);
               }
+            }));
+
+    addChild(
+        createButton(
+            BUTTON_WIDTH,
+            loadImage("export-image", ".png"),
+            () -> {
+              // temporary renderer for rendering just the image.
+              WorkspaceRenderer renderer =
+                  new WorkspaceRenderer(workspaceManager.getWorkspace(), width, height);
+
+              Raylib.Texture render = renderer.getWorkspaceRender();
+
+              Raylib.Image image = LoadImageFromTexture(render);
+              ImageFlipVertical(image);
+
+              Path file =
+                  NativeFileDialogs.showDialog(
+                      NativeFileDialogs.DialogType.SAVE, "image", List.of("png"));
+
+              if (file != null) {
+                File outputFile = file.toFile();
+
+                System.out.println("Save to: " + outputFile.getAbsolutePath());
+
+                ExportImage(image, outputFile.getAbsolutePath());
+              } else {
+                System.out.println("Save cancelled.");
+              }
+
+              UnloadImage(image);
             }));
   }
 }

@@ -7,6 +7,7 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.CanvasBlock.utils.WorkspaceFile;
+import se.chalmers.group7.core.elements.Spacer.Spacer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.elements.UiValues;
 import se.chalmers.group7.core.workspace.WorkspaceData;
@@ -73,8 +74,6 @@ public class ActionPanel extends BoxBlock {
               workspaceManager.getWorkspace().undo();
             }));
 
-    //        addChild(new Spacer(16, height));
-
     addChild(
         createButton(
             BUTTON_WIDTH,
@@ -83,20 +82,36 @@ public class ActionPanel extends BoxBlock {
               workspaceManager.getWorkspace().redo();
             }));
 
-      addChild(
-              createButton(
-                      BUTTON_WIDTH,
-                      loadImage("load-workspace", ".png"),
-                      () -> {
-                          WorkspaceData data = null;
-                          try {
-                              data = WorkspaceFile.loadWorkspace();
-                              if (data != null) {
-                                  workspaceManager.setWorkspace(WorkspaceFactory.fromData(data));
-                              }
-                          } catch (IOException e) {
-                              throw new RuntimeException(e);
-                          }
-                      }));
+    addChild(new Spacer(UiValues.SPACING_MEDIUM, height));
+
+    addChild(
+        createButton(
+            BUTTON_WIDTH,
+            loadImage("load-workspace", ".png"),
+            () -> {
+              WorkspaceData data = null;
+              try {
+                data = WorkspaceFile.loadWorkspace();
+                if (data != null) {
+                  workspaceManager.setWorkspace(WorkspaceFactory.fromData(data));
+                }
+              } catch (IOException e) {
+                throw new RuntimeException(e);
+              }
+            }));
+
+    addChild(
+        createButton(
+            BUTTON_WIDTH,
+            loadImage("save", ".png"),
+            () -> {
+              try {
+                WorkspaceFile.saveWorkspace(workspaceManager.getWorkspace().getData());
+              } catch (IOException e) {
+                throw new RuntimeException(e);
+              }
+            }));
+
+    addChild(new Spacer(UiValues.SPACING_MEDIUM, height));
   }
 }

@@ -1,8 +1,13 @@
 package se.chalmers.group7.core.elements.ActionPanel;
 
 import com.raylib.Raylib;
+
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Path;
+import java.util.List;
+import se.chalmers.group7.core.canvas.RaylibCanvas;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
@@ -10,9 +15,13 @@ import se.chalmers.group7.core.elements.CanvasBlock.utils.WorkspaceFile;
 import se.chalmers.group7.core.elements.Spacer.Spacer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.elements.UiValues;
+import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
+import se.chalmers.group7.utils.NativeFileDialogs;
+
+import static com.raylib.Raylib.LoadImage;
 
 public class ActionPanel extends BoxBlock {
   private static final int BUTTON_WIDTH = 50;
@@ -113,5 +122,30 @@ public class ActionPanel extends BoxBlock {
             }));
 
     addChild(new Spacer(UiValues.SPACING_MEDIUM, height));
+
+    addChild(
+        createButton(
+            BUTTON_WIDTH,
+            loadImage("load-image", ".png"),
+            () -> {
+              Path file =
+                  NativeFileDialogs.showDialog(
+                      NativeFileDialogs.DialogType.OPEN,
+                      "image",
+                      List.of(
+                          "png", "jpg", "jpeg", "bmp", "gif", "qoi", "tga", "psd", "hdr", "pic"));
+
+              if (file != null) {
+                  File inputFile = file.toFile(); // new File(directory, filename);
+                  System.out.println("Loading image: " + inputFile.getAbsolutePath());
+                  Raylib.Image image = LoadImage(inputFile.getAbsolutePath());
+
+                  workspaceManager
+                    .getWorkspace()
+                    .addLayer(new PixelLayer(RaylibCanvas.fromImage(image)));
+
+                Raylib.UnloadImage(image);
+              }
+            }));
   }
 }

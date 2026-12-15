@@ -21,6 +21,8 @@ import com.raylib.Raylib.Color;
 public class BoxProperties {
   private Direction direction = Direction.row;
 
+  private Fill fill = Fill.right;
+
   private Color color = BLANK;
 
   private int borderSize = 0;
@@ -49,6 +51,15 @@ public class BoxProperties {
    */
   public BoxProperties setDirection(Direction direction) {
     this.direction = direction;
+    return this;
+  }
+
+  public Fill getFill() {
+    return fill;
+  }
+
+  public BoxProperties setFill(Fill fill) {
+    this.fill = fill;
     return this;
   }
 

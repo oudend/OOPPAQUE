@@ -2,8 +2,10 @@ package se.chalmers.group7.core.tools;
 
 import static com.raylib.Raylib.UpdateTexture;
 
+import com.raylib.Colors;
 import com.raylib.Raylib;
 import java.util.ArrayDeque;
+import java.util.List;
 import org.bytedeco.javacpp.BytePointer;
 import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
@@ -15,22 +17,26 @@ import se.chalmers.group7.core.operations.CanvasDrawOperation;
 import se.chalmers.group7.core.operations.Operation;
 import se.chalmers.group7.core.operations.OperationManager;
 import se.chalmers.group7.core.rendering.Camera;
+import se.chalmers.group7.core.tools.settings.BoundedFloatSetting;
+import se.chalmers.group7.core.tools.settings.GenericSetting;
+import se.chalmers.group7.core.tools.settings.ToolSettings;
+import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 
-public class PaintBucket implements Tool, ColorAdjustable {
+public class PaintBucket implements Tool {
   private final OperationManager operationManager;
   private final LayerManager layerManager;
   private final Camera camera;
-  private final ColorSetting colorSetting;
 
-  public PaintBucket(
-      OperationManager operationManager,
-      LayerManager layerManager,
-      Camera camera,
-      Raylib.Color initialColor) {
+  ToolSettings settings =
+      new ToolSettings(
+          List.of(
+              new GenericSetting<>(CommonStrokeSettings.COLOR, Colors.BLACK),
+              new BoundedFloatSetting(CommonStrokeSettings.OPACITY, 1f, 0f, 1f)));
+
+  public PaintBucket(OperationManager operationManager, LayerManager layerManager, Camera camera) {
     this.operationManager = operationManager;
     this.layerManager = layerManager;
     this.camera = camera;
-    this.colorSetting = new ColorSetting(initialColor);
   }
 
   @Override
@@ -41,9 +47,12 @@ public class PaintBucket implements Tool, ColorAdjustable {
   }
 
   public void onPointerDown(int x, int y) {
-    Layer activeLayer = layerManager.getActiveLayer();
+    if (layerManager.getActiveLayer().isEmpty()) return;
+    if (layerManager.getActiveCanvas().isEmpty()) return;
+
+    Layer activeLayer = layerManager.getActiveLayer().get();
     Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer, x, y);
-    Canvas canvas = layerManager.getActiveCanvas();
+    Canvas canvas = layerManager.getActiveCanvas().get();
 
     int canvasWidth = canvas.getWidth();
     int canvasHeight = canvas.getHeight();
@@ -63,7 +72,8 @@ public class PaintBucket implements Tool, ColorAdjustable {
             canvasHeight,
             startX,
             startY,
-            colorSetting.getValue());
+            settings.getSettingValue(CommonStrokeSettings.COLOR),
+            settings.getSettingValue(CommonStrokeSettings.OPACITY));
 
     // create a new canvas with the filled pixels, and apply the operation
     Canvas fillCanvas = new RaylibCanvas(canvasWidth, canvasHeight);
@@ -82,7 +92,8 @@ public class PaintBucket implements Tool, ColorAdjustable {
       int canvasHeight,
       int startX,
       int startY,
-      Raylib.Color fillColor) {
+      Raylib.Color fillColor,
+      float opacity) {
 
     byte[] result = new byte[pixels.length];
     boolean[] isColored = new boolean[canvasWidth * canvasHeight];
@@ -90,30 +101,38 @@ public class PaintBucket implements Tool, ColorAdjustable {
 
     // BFS with a queue
     ArrayDeque<Integer> queue = new ArrayDeque<>();
+    isColored[startPixel] = true;
     queue.addLast(startPixel);
 
     while (!queue.isEmpty()) {
       int currentPixel = queue.poll();
 
-      if (shouldBeColored(pixels, isColored, currentPixel, startPixel)) {
-        // record that currentPixel is now colored
-        isColored[currentPixel] = true;
-        result[currentPixel * 4] = fillColor.r();
-        result[currentPixel * 4 + 1] = fillColor.g();
-        result[currentPixel * 4 + 2] = fillColor.b();
-        result[currentPixel * 4 + 3] = fillColor.a();
+      result[currentPixel * 4] = fillColor.r();
+      result[currentPixel * 4 + 1] = fillColor.g();
+      result[currentPixel * 4 + 2] = fillColor.b();
+      result[currentPixel * 4 + 3] = (byte) Math.round(opacity * 255);
 
-        // add the neighbouring pixels to the queue (not otimized: some already colored pixels is
-        // added to the queue)
-        int x = currentPixel % canvasWidth;
-        int y = Math.floorDiv(currentPixel, canvasWidth);
-        if (x + 1 < canvasWidth) queue.addLast(currentPixel + 1); // right
-        if (x - 1 >= 0) queue.addLast(currentPixel - 1); // left
-        if (y + 1 < canvasHeight) queue.addLast(currentPixel + canvasWidth); // down
-        if (y - 1 >= 0) queue.addLast(currentPixel - canvasWidth); // up
-      }
+      // add the neighbouring pixels that should be colored and are not already queued
+      int x = currentPixel % canvasWidth;
+      int y = Math.floorDiv(currentPixel, canvasWidth);
+      if (x + 1 < canvasWidth)
+        enqueue(queue, pixels, isColored, currentPixel + 1, startPixel); // right
+      if (x - 1 >= 0) enqueue(queue, pixels, isColored, currentPixel - 1, startPixel); // left
+      if (y + 1 < canvasHeight)
+        enqueue(queue, pixels, isColored, currentPixel + canvasWidth, startPixel); // down
+      if (y - 1 >= 0)
+        enqueue(queue, pixels, isColored, currentPixel - canvasWidth, startPixel); // up
     }
     return result;
+  }
+
+  // marks the pixel when it is queued, so that it is never queued twice
+  private static void enqueue(
+      ArrayDeque<Integer> queue, byte[] pixels, boolean[] isColored, int pixel, int startPixel) {
+    if (shouldBeColored(pixels, isColored, pixel, startPixel)) {
+      isColored[pixel] = true;
+      queue.addLast(pixel);
+    }
   }
 
   // returns true for unfilled pixels that should be colored
@@ -131,12 +150,9 @@ public class PaintBucket implements Tool, ColorAdjustable {
     return false;
   }
 
-  public void SetColor(Raylib.Color newColor) {
-    this.colorSetting.setColor(newColor);
-  }
-
-  public ColorSetting GetColor() {
-    return this.colorSetting;
+  @Override
+  public ToolSettings getSettings() {
+    return settings;
   }
 
   @Override

@@ -1,6 +1,7 @@
 package se.chalmers.group7.core.workspace;
 
 import java.util.List;
+import java.util.Optional;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerManager;
@@ -109,11 +110,31 @@ public class Workspace {
     layerManager.addLayer(layer);
   }
 
+  public void removeLayer(Layer layer) {
+    layerManager.removeLayer(layer);
+  }
+
+  public void removeLayer(int layerIndex) {
+    layerManager.removeLayer(layerIndex);
+  }
+
+  public void swapLayers(int i, int j) {
+    layerManager.swapLayers(i, j);
+  }
+
   /**
    * @return all the layers in the workspace in order of rendering.
    */
   public List<Layer> getLayers() {
     return layerManager.getLayers();
+  }
+
+  public Optional<Layer> getActiveLayer() {
+    return layerManager.getActiveLayer();
+  }
+
+  public int getActiveLayerIndex() {
+    return layerManager.getActiveLayerIndex();
   }
 
   public Camera getCamera() {
@@ -136,6 +157,10 @@ public class Workspace {
     return toolManager.getActiveTool();
   }
 
+  public String getActiveToolId() {
+    return toolManager.getActive();
+  }
+
   public Iterable<Tool> getLoadedTools() {
     return toolManager.getTools();
   }
@@ -148,11 +173,19 @@ public class Workspace {
     operationManager.redo();
   }
 
+  public Optional<OperationManager.ActiveOperation> getActiveOperation() {
+    return operationManager.getActive();
+  }
+
   /**
    * @param input the input to send to the tools.
    */
   // not very nice since the workspace shouldn't be coupled with Input stuff, but it works for now
   public void handleToolInput(Input input) {
     toolManager.onInput(input);
+  }
+
+  public void selectLayer(int layer) {
+    layerManager.setActiveLayer(layer);
   }
 }

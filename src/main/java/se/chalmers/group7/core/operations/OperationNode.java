@@ -11,6 +11,10 @@ class OperationNode {
     this.operation = operation;
   }
 
+  public Operation getOperation() {
+    return operation;
+  }
+
   public OperationNode getPrevious() {
     return previous;
   }

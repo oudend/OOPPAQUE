@@ -140,7 +140,7 @@ public class App {
 
     // hard coded
     topbar.addChild(new ActionPanel(workspaceManager, width, height));
-    topbar.addChild(new ToolSettings(workspaceManager, width - 120, height));
+    topbar.addChild(new ToolSettings(workspaceManager, width - 250, height));
     topbar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
 
     return topbar;

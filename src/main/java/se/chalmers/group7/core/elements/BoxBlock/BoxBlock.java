@@ -66,7 +66,7 @@ public class BoxBlock extends LayoutBlock {
    *
    * @return The child positions in layout order.
    */
-  List<List<Integer>> getChildPositions() {
+  protected List<List<Integer>> getChildPositions() {
     List<List<Integer>> positions = new ArrayList<>();
 
     int currentX = 0;
@@ -185,7 +185,7 @@ public class BoxBlock extends LayoutBlock {
    *
    * @return The list of child blocks.
    */
-  List<LayoutBlock> getChildren() {
+  protected List<LayoutBlock> getChildren() {
     return children;
   }
 

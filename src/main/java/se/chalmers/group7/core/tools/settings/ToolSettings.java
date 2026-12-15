@@ -60,6 +60,11 @@ public class ToolSettings {
     return setting.getView();
   }
 
+  public <T> void updateSetting(SettingKey<T> key, T newvalue) {
+    UnaryOperator<T> lamb = _old -> newvalue;
+    this.updateSetting(key, lamb);
+  }
+
   public <T> void updateSetting(SettingKey<T> key, UnaryOperator<T> updater) {
     Setting<T> setting = getSetting(key).orElseThrow();
 

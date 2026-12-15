@@ -10,6 +10,8 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
+import se.chalmers.group7.core.observer.Observer;
+import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.core.workspace.WorkspaceManager;
 
 /**
@@ -18,6 +20,8 @@ import se.chalmers.group7.core.workspace.WorkspaceManager;
  * <p>Element with tool-properties (sliders w/ brush-size, opacity, etc)
  */
 public class ToolSettings extends BoxBlock {
+
+  private final Observer observer = new Observer();
 
   public ToolSettings(WorkspaceManager manager, int width, int height) {
     super(
@@ -43,8 +47,10 @@ public class ToolSettings extends BoxBlock {
             "Opacity");
     BarSlider opacitySlider = new BarSlider(100, height - 30, 0f, 1f, 1f);
     opacitySlider.addAction(new ASliderInput(opacitySlider, true));
-
     opacityGroup.addChild(opacitySlider);
+
+    // TODO: implement same thing for opacity-slider
+    // observer.subscribe(slider::getValue, settings::setOpacity);
 
     TextBoxBlock sizeGroup =
         new TextBoxBlock(
@@ -54,14 +60,28 @@ public class ToolSettings extends BoxBlock {
                     .setDirection(Direction.column)
                     .setPaddingY(1)
                     .setMarginX(30)),
-            130,
+            200,
             height,
             "Size");
-    BarSlider sizeSlider = new BarSlider(100, height - 30, 1f, 200f, 15f);
+    BarSlider sizeSlider = new BarSlider(200, height - 30, 1f, 200f, 15f);
     sizeSlider.addAction(new ASliderInput(sizeSlider, true));
     sizeGroup.addChild(sizeSlider);
 
+    // very readable type
+    se.chalmers.group7.core.tools.settings.ToolSettings settings =
+        (manager.getWorkspace().getActiveTool()).getSettings();
+
+    observer.subscribe(
+        sizeSlider::getValue,
+        value -> {
+          settings.updateSettingIfExists(CommonStrokeSettings.SIZE, _old -> value);
+        });
+
     this.addChild(opacityGroup);
     this.addChild(sizeGroup);
+  }
+
+  public Observer getObserver() {
+    return this.observer;
   }
 }

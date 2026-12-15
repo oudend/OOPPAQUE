@@ -91,11 +91,12 @@ public class ActionPanel extends BoxBlock {
                           WorkspaceData data = null;
                           try {
                               data = WorkspaceFile.loadWorkspace();
-                              if (data == null) throw new IOException("no data loaded");
+                              if (data != null) {
+                                  workspaceManager.setWorkspace(WorkspaceFactory.fromData(data));
+                              }
                           } catch (IOException e) {
                               throw new RuntimeException(e);
                           }
-                          workspaceManager.setWorkspace(WorkspaceFactory.fromData(data));
                       }));
   }
 }

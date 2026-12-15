@@ -58,10 +58,20 @@ public class MoveTool implements Tool {
     this.resizingHelper = new ResizingHelper(workspace);
   }
 
+  private double lastClickTime = 0;
+  private int layerSelectionOffset = 0;
+  private static final double DOUBLE_CLICK_INTERVAL = 0.3;
+
   @Override
   public void onInput(Input input) {
     if (input.mouseLeft().down()) {
-      onPointerDown(input.xPos(), input.yPos());
+      double currentTime = Raylib.GetTime();
+
+      boolean doubleClick = currentTime - lastClickTime <= DOUBLE_CLICK_INTERVAL;
+
+      onPointerDown(input.xPos(), input.yPos(), doubleClick);
+
+      lastClickTime = doubleClick ? 0 : currentTime;
     }
 
     if (input.mouseLeft().released()) {
@@ -70,16 +80,55 @@ public class MoveTool implements Tool {
 
     if ((input.deltaX() * input.deltaX() + input.deltaY() * input.deltaY()) > GetFrameTime()) {
       onPointerMove(input.xPos(), input.yPos());
+      layerSelectionOffset = 0;
     }
 
     snappingEnabled = !input.keyCodes().contains(KEY_LEFT_CONTROL);
   }
 
-  public void onPointerDown(int x, int y) {
+  public void onPointerDown(int x, int y, boolean doubleClick) {
     Raylib.Vector2 worldVector = camera.screenToWorld(x, y);
     Raylib.Vector2 screenVector = new Raylib.Vector2().x(x).y(y);
 
-    activeLayerIndex = LayerUtils.layerIntersection(layerManager.getLayers(), camera, x, y);
+    if (layerManager.getActiveLayer().isEmpty()) return;
+    Layer activeLayer = layerManager.getActiveLayer().get();
+
+    List<Layer> intersectingLayers =
+        LayerUtils.layerIntersection(layerManager.getLayers(), camera, x, y);
+
+    if (!intersectingLayers.isEmpty()) {
+      activeLayerIndex = layerManager.getLayers().indexOf(intersectingLayers.getLast());
+
+      if (doubleClick) {
+        int[] indices =
+            intersectingLayers.stream()
+                .mapToInt(layer -> layerManager.getLayers().indexOf(layer))
+                .filter(index -> index != layerManager.getActiveLayerIndex())
+                .toArray();
+
+        if (indices.length > 0) {
+          int currentPosition = intersectingLayers.indexOf(activeLayer);
+          activeLayerIndex =
+              layerManager
+                  .getLayers()
+                  .indexOf(
+                      intersectingLayers.get((currentPosition + 1) % intersectingLayers.size()));
+        }
+      } else {
+        // retain the active layer if the press also overlaps it.
+
+        LayerUtils.Handle nearestHandle =
+            LayerUtils.getNearestHandle(activeLayer, camera, worldVector.x(), worldVector.y());
+
+        Raylib.Vector2 handleScreenCoords =
+            camera.worldToScreen(nearestHandle.worldCoords().x(), nearestHandle.worldCoords().y());
+
+        float handleDistance = Raylib.Vector2Distance(handleScreenCoords, screenVector);
+
+        if (LayerUtils.layerIntersects(activeLayer, (int) worldVector.x(), (int) worldVector.y())
+            || handleDistance <= 6f) activeLayerIndex = layerManager.getActiveLayerIndex();
+      }
+    }
 
     boolean intersection = activeLayerIndex != -1;
 
@@ -87,7 +136,7 @@ public class MoveTool implements Tool {
 
     layerManager.setActiveLayer(activeLayerIndex);
 
-    Layer activeLayer = layerManager.getLayer(activeLayerIndex);
+    activeLayer = layerManager.getLayer(activeLayerIndex);
 
     movingHelper.selectLayer(activeLayer, x, y);
 
@@ -121,6 +170,9 @@ public class MoveTool implements Tool {
   public void onPointerMove(int x, int y) {
     if (activeLayerIndex == -1) return;
 
+    if (layerManager.getActiveLayer().isEmpty()) return;
+    Layer activeLayer = layerManager.getActiveLayer().get();
+
     switch (transformType) {
       case MOVE:
         movingHelper.move(x, y, snappingEnabled);
@@ -131,7 +183,7 @@ public class MoveTool implements Tool {
         alignmentOverlay.setLines(resizingHelper.getOverlayLines());
         break;
       case ROTATE:
-        RotationHelper.rotate(camera, layerManager.getActiveLayer(), x, y);
+        RotationHelper.rotate(camera, activeLayer, x, y);
         break;
     }
   }

@@ -82,7 +82,11 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
 
       byte[] imageBytes = input.readAllBytes();
 
-      return Raylib.LoadImageFromMemory(extension, imageBytes, imageBytes.length);
+      Raylib.Image image = Raylib.LoadImageFromMemory(extension, imageBytes, imageBytes.length);
+
+      Raylib.ImageFlipVertical(image);
+
+      return image;
     } catch (IOException e) {
       throw new RuntimeException(e);
     }

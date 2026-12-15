@@ -24,14 +24,18 @@ public class ImageBlock extends LayoutBlock {
    * @param height The total height of the block.
    */
   public ImageBlock(Raylib.Image image, BoxProperties properties, int width, int height) {
-    texture = Raylib.LoadTextureFromImage(image);
+    this(Raylib.LoadTextureFromImage(image), properties, width, height);
+  }
+
+  public ImageBlock(Raylib.Texture texture, BoxProperties properties, int width, int height) {
+    this.texture = texture;
 
     boxProperties = properties;
 
     this.width = width;
     this.height = height;
 
-    source = new Raylib.Rectangle().x(0).y(0).width(texture.width()).height(texture.height());
+    source = new Raylib.Rectangle().x(0).y(0).width(texture.width()).height(-texture.height());
   }
 
   /**

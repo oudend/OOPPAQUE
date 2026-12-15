@@ -49,6 +49,7 @@ public class LayoutComposer {
     renderer.register(BoxBlock.class, new BoxBlockRenderer());
     renderer.register(CanvasBlock.class, new CanvasRenderer());
     renderer.register(LayoutLayer.class, new LayoutLayerRenderer());
+    renderer.register(BarSlider.class, new BarSliderRenderer());
     renderer.register(TextBlock.class, new TextBlockRenderer());
     renderer.register(BarSlider.class, new BarSliderRenderer());
     renderer.register(ImageBlock.class, new ImageBlockRenderer());

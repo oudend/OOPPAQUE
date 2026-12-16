@@ -40,8 +40,8 @@ public record Input(
    */
   public Input enterArea(int x, int y) {
     return new Input(
-        this.xPos - x,
-        this.yPos - y,
+        this.globalX - x,
+        this.globalY - y,
         globalX,
         globalY,
         keyCodes,

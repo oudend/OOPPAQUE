@@ -5,6 +5,7 @@ import java.util.Map;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
 import se.chalmers.group7.core.layout.Bounds;
+import se.chalmers.group7.core.registries.input.InputContext;
 import se.chalmers.group7.core.registries.input.InputStrategyContext;
 
 /**
@@ -31,13 +32,13 @@ public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
   public void execute(T block, InputStrategyContext context) {
     Bounds bounds = context.getContext().storedBounds().get(block);
 
-    if (!bounds.isInside(context.getContext().input().xPos(), context.getContext().input().yPos()))
-      return;
+    if (!bounds.isInside(
+        context.getContext().input().globalX(), context.getContext().input().globalY())) return;
 
     super.execute(block, context);
 
     if (!block.isInInnerBounds(
-        context.getContext().input().xPos(), context.getContext().input().yPos())) return;
+        context.getContext().input().globalX(), context.getContext().input().globalY())) return;
 
     if (block.getChildCount() != 0) {
       passInputToChild(block, context);
@@ -53,8 +54,8 @@ public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
   protected void passInputToChild(T block, InputStrategyContext context) {
     int position =
         block.getDirection() == Direction.row
-            ? context.getContext().input().xPos()
-            : context.getContext().input().yPos();
+            ? context.getContext().input().globalX()
+            : context.getContext().input().globalY();
 
     int resultIndex =
         findChildIndex(
@@ -62,13 +63,14 @@ public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
 
     if (resultIndex != -1) {
       LayoutBlock child = block.getChildAtIndex(resultIndex);
-      if (!context
-          .getContext()
-          .storedBounds()
-          .get(child)
-          .isInside(context.getContext().input().xPos(), context.getContext().input().yPos()))
-        return;
-      context.executeFromRegistry(child, context.getContext());
+      Bounds childBounds = context.getContext().storedBounds().get(child);
+      if (!childBounds.isInside(
+          context.getContext().input().globalX(), context.getContext().input().globalY())) return;
+      InputContext newContext =
+          new InputContext(
+              context.getContext().input().enterArea(childBounds.x(), childBounds.y()),
+              context.getContext().storedBounds());
+      context.executeFromRegistry(child, newContext);
     }
   }
 

@@ -4,18 +4,21 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import java.util.List;
+import java.util.Map;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockRenderer;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasRenderer;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlockRenderer;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerRenderer;
 import se.chalmers.group7.core.elements.SrollBox.ScrollBox;
 import se.chalmers.group7.core.elements.SrollBox.ScrollBoxRenderer;
 import se.chalmers.group7.core.elements.TextBlock.TextBlock;
 import se.chalmers.group7.core.elements.TextBlock.TextBlockRenderer;
+import se.chalmers.group7.core.layout.Bounds;
 import se.chalmers.group7.core.registries.rendering.DrawContext;
 import se.chalmers.group7.core.registries.rendering.LayoutRenderRegistry;
 
@@ -33,11 +36,11 @@ public class LayoutComposer {
    *
    * @param layers The layers to draw.
    */
-  public void draw(List<LayoutLayer> layers) {
+  public void draw(List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
     BeginDrawing();
     ClearBackground(BLANK);
     for (LayoutLayer l : layers) {
-      renderer.dispatch(l, new DrawContext(0, 0));
+      renderer.dispatch(l, new DrawContext(storedBounds));
     }
     EndDrawing();
   }

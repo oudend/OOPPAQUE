@@ -36,4 +36,8 @@ public class LayoutComputer {
     layoutComputer.register(BoxBlock.class, new BoxBlockComputer<>());
     layoutComputer.register(LayoutLayer.class, new LayoutLayerComputer<>());
   }
+
+  public Map<LayoutBlock, Bounds> getStoredBounds() {
+    return storedBounds;
+  }
 }

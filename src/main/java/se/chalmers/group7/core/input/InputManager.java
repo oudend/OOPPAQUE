@@ -4,6 +4,7 @@ import static com.raylib.Raylib.*;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockInput;
@@ -13,6 +14,8 @@ import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerInput;
 import se.chalmers.group7.core.elements.SrollBox.ScrollBox;
 import se.chalmers.group7.core.elements.SrollBox.ScrollBoxInput;
+import se.chalmers.group7.core.layout.Bounds;
+import se.chalmers.group7.core.registries.input.InputContext;
 import se.chalmers.group7.core.registries.input.InputHandlingRegistry;
 
 /** Handles input. */
@@ -31,14 +34,14 @@ public class InputManager {
    *
    * @param layers The UI layers.
    */
-  public void checkInput(List<LayoutLayer> layers) {
+  public void checkInput(List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
     Input input = getInput();
     for (LayoutLayer layer : layers.reversed()) {
       if (input.xPos() < layer.getXPos()
           | input.xPos() > layer.getXPos() + layer.getWidth()
           | input.yPos() < layer.getYPos()
           | input.yPos() > layer.getYPos() + layer.getHeight()) continue;
-      registry.dispatch(layer, input);
+      registry.dispatch(layer, new InputContext(input, storedBounds));
       break;
     }
   }

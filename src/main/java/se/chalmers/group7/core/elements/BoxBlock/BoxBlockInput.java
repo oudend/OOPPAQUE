@@ -3,7 +3,7 @@ package se.chalmers.group7.core.elements.BoxBlock;
 import java.util.List;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
-import se.chalmers.group7.core.registries.input.InputContext;
+import se.chalmers.group7.core.registries.input.InputStrategyContext;
 
 /**
  * Provides the input-handling strategy for {@link BoxBlock} instances.
@@ -13,7 +13,7 @@ import se.chalmers.group7.core.registries.input.InputContext;
  *
  * @see LayoutBlockInput
  * @see BoxBlock
- * @see InputContext
+ * @see InputStrategyContext
  */
 public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
   /**
@@ -26,7 +26,7 @@ public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
    * @param context {@inheritDoc}
    */
   @Override
-  public void execute(T block, InputContext context) {
+  public void execute(T block, InputStrategyContext context) {
     if (block.isOutsideOuterBounds(context.getContext().xPos(), context.getContext().yPos()))
       return;
 
@@ -45,7 +45,7 @@ public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
    * @param block The block containing the children.
    * @param context The current input context.
    */
-  protected void passInputToChild(T block, InputContext context) {
+  protected void passInputToChild(T block, InputStrategyContext context) {
     int position = block.getInputPos(context.getContext());
     List<List<Integer>> childPositions = block.getChildPositions();
 

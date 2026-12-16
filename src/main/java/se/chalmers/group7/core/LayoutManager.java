@@ -35,7 +35,7 @@ public class LayoutManager {
   /** Refresh the UI. */
   public void update() {
     layoutComputer.compute(layers);
-    layoutComposer.draw(layers);
-    inputManager.checkInput(layers);
+    layoutComposer.draw(layers, layoutComputer.getStoredBounds());
+    inputManager.checkInput(layers, layoutComputer.getStoredBounds());
   }
 }

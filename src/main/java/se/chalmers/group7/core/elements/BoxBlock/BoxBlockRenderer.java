@@ -4,8 +4,8 @@ import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.layout.Bounds;
 import se.chalmers.group7.core.modes.ScissorMode;
-import se.chalmers.group7.core.registries.rendering.DrawContext;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 import se.chalmers.group7.core.registries.rendering.RenderStrategy;
 
@@ -36,10 +36,12 @@ public class BoxBlockRenderer<T extends BoxBlock> implements RenderStrategy<T> {
    */
   @Override
   public void execute(T block, RenderContext context) {
-    int topLeftX = context.getContext().xPos() + block.getProperties().getMarginX();
-    int topLeftY = context.getContext().yPos() + block.getProperties().getMarginY();
-    int width = block.getWidth() - 2 * block.getProperties().getMarginX();
-    int height = block.getHeight() - 2 * block.getProperties().getMarginY();
+    Bounds bounds = context.getContext().storedBounds().get(block);
+
+    int topLeftX = bounds.x() + block.getProperties().getMarginX();
+    int topLeftY = bounds.y() + block.getProperties().getMarginY();
+    int width = bounds.height() - 2 * block.getProperties().getMarginX();
+    int height = bounds.width() - 2 * block.getProperties().getMarginY();
 
     drawBackground(topLeftX, topLeftY, width, height, block.getProperties().getColor());
 
@@ -99,19 +101,12 @@ public class BoxBlockRenderer<T extends BoxBlock> implements RenderStrategy<T> {
       T block, RenderContext context, int xPos, int yPos, int startPos, int width, int height) {
     ScissorMode.begin(xPos, yPos, width, height);
 
-    int position = startPos;
     for (LayoutBlock c : block.getChildren()) {
-      int size =
-          (block.getProperties().getDirection() == Direction.row) ? c.getWidth() : c.getHeight();
-
-      int x = (block.getProperties().getDirection() == Direction.row) ? position : xPos;
-      int y = (block.getProperties().getDirection() == Direction.row) ? yPos : position;
-
-      ScissorMode.begin(x, y, c.getWidth(), c.getHeight());
-      context.executeFromRegistry(c, new DrawContext(x, y));
+      Bounds childBounds = context.getContext().storedBounds().get(c);
+      ScissorMode.begin(
+          childBounds.x(), childBounds.y(), childBounds.width(), childBounds.height());
+      context.executeFromRegistry(c, context.getContext());
       ScissorMode.end();
-
-      position += size;
     }
 
     ScissorMode.end();

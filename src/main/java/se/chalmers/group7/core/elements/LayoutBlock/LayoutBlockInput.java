@@ -1,8 +1,8 @@
 package se.chalmers.group7.core.elements.LayoutBlock;
 
 import se.chalmers.group7.core.input.Action;
-import se.chalmers.group7.core.registries.input.InputContext;
 import se.chalmers.group7.core.registries.input.InputHandlingStrategy;
+import se.chalmers.group7.core.registries.input.InputStrategyContext;
 
 /**
  * Provides the default input-handling strategy for layout blocks.
@@ -23,9 +23,9 @@ public class LayoutBlockInput<T extends LayoutBlock> implements InputHandlingStr
    * @param context The context containing the current input state.
    */
   @Override
-  public void execute(T block, InputContext context) {
+  public void execute(T block, InputStrategyContext context) {
     for (Action a : block.getActions()) {
-      a.executeAction(context.getContext());
+      a.executeAction(context.getContext().input());
     }
   }
 }

@@ -5,4 +5,4 @@ import se.chalmers.group7.core.registries.Strategy;
 
 @FunctionalInterface
 public interface LayoutComputeStrategy<T extends LayoutBlock>
-    extends Strategy<T, LayoutRegistryContext> {}
+    extends Strategy<T, LayoutStrategyContext> {}

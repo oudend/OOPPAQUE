@@ -3,7 +3,7 @@ package se.chalmers.group7.core.elements.SrollBox;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockInput;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.input.Input;
-import se.chalmers.group7.core.registries.input.InputContext;
+import se.chalmers.group7.core.registries.input.InputStrategyContext;
 
 /**
  * Handles input for {@link ScrollBox}. Handles hit detection similarly to {@link BoxBlockInput},
@@ -19,8 +19,7 @@ public class ScrollBoxInput extends BoxBlockInput<ScrollBox> {
    * @param context {@inheritDoc}
    */
   @Override
-  protected void passInputToChild(ScrollBox block, InputContext context) {
-
+  protected void passInputToChild(ScrollBox block, InputStrategyContext context) {
     // Very unsustainable way of offsetting the input position
     // Should probably add a better way of doing this
 
@@ -36,7 +35,7 @@ public class ScrollBoxInput extends BoxBlockInput<ScrollBox> {
             : input.yPos();
 
     context =
-        new InputContext(
+        new InputStrategyContext(
             new Input(
                 newX,
                 newY,

@@ -31,7 +31,7 @@ public class StrategyRegistry<T, C> {
    * @param name Registry name used to identify its log messages.
    */
   public StrategyRegistry(String name) {
-    logger = Logger.getLogger(StrategyRegistry.class.getName() + "." + name);
+    logger = Logger.getLogger("[" + name + "]");
   }
 
   /**
@@ -91,7 +91,7 @@ public class StrategyRegistry<T, C> {
       if (strategy != null) {
         // log a warning if the object has no explicitly registered strategy
         if (currentType != type) {
-          logger.warning(
+          logger.info(
               "No operation registered for "
                   + type.getSimpleName()
                   + ". Falling back to "

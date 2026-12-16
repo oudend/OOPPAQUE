@@ -6,6 +6,7 @@ import static com.raylib.Raylib.*;
 import java.util.List;
 import java.util.Map;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlockDebugRenderer;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockRenderer;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasRenderer;
@@ -13,6 +14,7 @@ import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlockRenderer;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
+import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerDebugRenderer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerRenderer;
 import se.chalmers.group7.core.elements.TextBlock.TextBlock;
 import se.chalmers.group7.core.elements.TextBlock.TextBlockRenderer;
@@ -49,5 +51,23 @@ public class LayoutComposer {
     renderer.register(LayoutLayer.class, new LayoutLayerRenderer());
     renderer.register(TextBlock.class, new TextBlockRenderer());
     renderer.register(ImageBlock.class, new ImageBlockRenderer());
+  }
+
+  private void registerDebugRenderers() {
+    renderer.register(BoxBlock.class, new BoxBlockDebugRenderer());
+    renderer.register(LayoutLayer.class, new LayoutLayerDebugRenderer());
+  }
+
+  /**
+   * Switches between using standard or debug renderers.
+   *
+   * @param debugEnable
+   */
+  public void setDebug(boolean debugEnable) {
+    if (debugEnable) {
+      registerDebugRenderers();
+    } else {
+      registerDefaultRenderers();
+    }
   }
 }

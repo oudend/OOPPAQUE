@@ -1,10 +1,10 @@
 package se.chalmers.group7.core.elements.LayoutLayer;
 
 import static com.raylib.Colors.WHITE;
-import static com.raylib.Raylib.*;
+import static com.raylib.Raylib.DrawTextureRec;
 import static com.raylib.Raylib.Vector2;
 
-import com.raylib.Raylib;
+import com.raylib.Raylib.Rectangle;
 import se.chalmers.group7.core.modes.ScissorMode;
 import se.chalmers.group7.core.modes.TextureMode;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
@@ -23,15 +23,24 @@ public class LayoutLayerRenderer implements RenderStrategy<LayoutLayer> {
    */
   @Override
   public void execute(LayoutLayer layer, RenderContext context) {
+    draw(layer, context);
+
+    Rectangle rect = new Rectangle().x(0).y(0).width(layer.getWidth()).height(-layer.getHeight());
+    DrawTextureRec(
+        layer.getCanvas().texture(), rect, new Vector2().x(layer.xPos).y(layer.yPos), WHITE);
+  }
+
+  /**
+   * Draws the layers elements onto its render texture.
+   *
+   * @param layer The layer to draw.
+   * @param context Execution context received from {@code execute}.
+   */
+  protected void draw(LayoutLayer layer, RenderContext context) {
     TextureMode.begin(layer.getCanvas());
     ScissorMode.begin(0, 0, layer.getWidth(), layer.getHeight());
     context.executeFromRegistry(layer.getRoot(), context.getContext());
     ScissorMode.end();
     TextureMode.end();
-
-    Raylib.Rectangle rect =
-        new Raylib.Rectangle().x(0).y(0).width(layer.getWidth()).height(-layer.getHeight());
-    DrawTextureRec(
-        layer.getCanvas().texture(), rect, new Vector2().x(layer.xPos).y(layer.yPos), WHITE);
   }
 }

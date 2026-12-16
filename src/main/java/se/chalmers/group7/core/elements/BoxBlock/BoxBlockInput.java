@@ -1,8 +1,10 @@
 package se.chalmers.group7.core.elements.BoxBlock;
 
 import java.util.List;
+import java.util.Map;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
+import se.chalmers.group7.core.layout.Bounds;
 import se.chalmers.group7.core.registries.input.InputStrategyContext;
 
 /**
@@ -27,12 +29,15 @@ public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
    */
   @Override
   public void execute(T block, InputStrategyContext context) {
-    if (block.isOutsideOuterBounds(context.getContext().xPos(), context.getContext().yPos()))
+    Bounds bounds = context.getContext().storedBounds().get(block);
+
+    if (!bounds.isInside(context.getContext().input().xPos(), context.getContext().input().yPos()))
       return;
 
     super.execute(block, context);
 
-    if (!block.isInInnerBounds(context.getContext().xPos(), context.getContext().yPos())) return;
+    if (!block.isInInnerBounds(
+        context.getContext().input().xPos(), context.getContext().input().yPos())) return;
 
     if (block.getChildCount() != 0) {
       passInputToChild(block, context);
@@ -46,34 +51,24 @@ public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
    * @param context The current input context.
    */
   protected void passInputToChild(T block, InputStrategyContext context) {
-    int position = block.getInputPos(context.getContext());
-    List<List<Integer>> childPositions = block.getChildPositions();
-
-    int lastChildSize =
+    int position =
         block.getDirection() == Direction.row
-            ? block.getChildren().getLast().getWidth()
-            : block.getChildren().getLast().getHeight();
-    int maxPos =
-        childPositions.getLast().get(block.getDirection() == Direction.row ? 0 : 1) + lastChildSize;
-    if (position > maxPos) return;
+            ? context.getContext().input().xPos()
+            : context.getContext().input().yPos();
 
-    int resultIndex = findChildIndex(position, childPositions, block.getDirection());
+    int resultIndex =
+        findChildIndex(
+            position, context.getContext().storedBounds(), block.children, block.getDirection());
 
     if (resultIndex != -1) {
       LayoutBlock child = block.getChildAtIndex(resultIndex);
-      context.executeFromRegistry(
-          child,
-          context
-              .getContext()
-              .enterArea(
-                  childPositions.get(resultIndex).get(0)
-                      + block.getProperties().getMarginX()
-                      + block.getProperties().getPaddingX()
-                      + block.getProperties().getBorderSize(),
-                  childPositions.get(resultIndex).get(1)
-                      + block.getProperties().getMarginY()
-                      + block.getProperties().getPaddingY()
-                      + block.getProperties().getBorderSize()));
+      if (!context
+          .getContext()
+          .storedBounds()
+          .get(child)
+          .isInside(context.getContext().input().xPos(), context.getContext().input().yPos()))
+        return;
+      context.executeFromRegistry(child, context.getContext());
     }
   }
 
@@ -86,14 +81,18 @@ public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
    * @return If found, the index of the clicked child. Otherwise, -1.
    */
   protected int findChildIndex(
-      int position, List<List<Integer>> childPositions, Direction direction) {
+      int position,
+      Map<LayoutBlock, Bounds> storedBounds,
+      List<LayoutBlock> children,
+      Direction direction) {
     int left = 0;
-    int right = childPositions.size() - 1;
+    int right = children.size() - 1;
     int resultIndex = -1;
 
     while (left <= right) {
       int middle = left + (right - left) / 2;
-      int childPos = childPositions.get(middle).get(direction == Direction.row ? 0 : 1);
+      Bounds childBounds = storedBounds.get(children.get(middle));
+      int childPos = direction == Direction.row ? childBounds.x() : childBounds.y();
 
       if (childPos <= position) {
         resultIndex = middle;

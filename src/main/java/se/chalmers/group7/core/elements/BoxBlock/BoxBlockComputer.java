@@ -45,7 +45,21 @@ public class BoxBlockComputer<T extends BoxBlock> extends LayoutBlockComputer<T>
         context.executeFromRegistry(child, newContext);
         innerBounds = innerBounds.cut(context.getContext().storedBounds().get(child));
       }
-      super.execute(block, context);
+
+      LayoutStrategyContext newContext =
+          new LayoutStrategyContext(
+              new LayoutContext(
+                  new Bounds(
+                      context.getContext().bounds().x() + block.getProperties().getMarginX(),
+                      context.getContext().bounds().y() + block.getProperties().getMarginY(),
+                      context.getContext().bounds().width()
+                          - 2 * block.getProperties().getMarginX(),
+                      context.getContext().bounds().height()
+                          - 2 * block.getProperties().getMarginY()),
+                  context.getContext().storedBounds(),
+                  context.getContext().fill()),
+              context::executeFromRegistry);
+      super.execute(block, newContext);
     }
   }
 

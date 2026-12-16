@@ -185,7 +185,7 @@ public class BoxBlock extends LayoutBlock {
    *
    * @return The list of child blocks.
    */
-  List<LayoutBlock> getChildren() {
+  public List<LayoutBlock> getChildren() {
     return children;
   }
 }

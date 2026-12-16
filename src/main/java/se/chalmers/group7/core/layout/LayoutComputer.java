@@ -9,6 +9,8 @@ import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockComputer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerComputer;
+import se.chalmers.group7.core.elements.SrollBox.ScrollBox;
+import se.chalmers.group7.core.elements.SrollBox.ScrollBoxComputer;
 import se.chalmers.group7.core.registries.layout.LayoutComputerRegistry;
 import se.chalmers.group7.core.registries.layout.LayoutContext;
 
@@ -35,6 +37,7 @@ public class LayoutComputer {
     layoutComputer.register(LayoutBlock.class, new LayoutBlockComputer<>());
     layoutComputer.register(BoxBlock.class, new BoxBlockComputer<>());
     layoutComputer.register(LayoutLayer.class, new LayoutLayerComputer<>());
+    layoutComputer.register(ScrollBox.class, new ScrollBoxComputer<>());
   }
 
   public Map<LayoutBlock, Bounds> getStoredBounds() {

@@ -14,8 +14,6 @@ import se.chalmers.group7.core.elements.ImageBlock.ImageBlockRenderer;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerRenderer;
-import se.chalmers.group7.core.elements.SrollBox.ScrollBox;
-import se.chalmers.group7.core.elements.SrollBox.ScrollBoxRenderer;
 import se.chalmers.group7.core.elements.TextBlock.TextBlock;
 import se.chalmers.group7.core.elements.TextBlock.TextBlockRenderer;
 import se.chalmers.group7.core.layout.Bounds;
@@ -51,6 +49,5 @@ public class LayoutComposer {
     renderer.register(LayoutLayer.class, new LayoutLayerRenderer());
     renderer.register(TextBlock.class, new TextBlockRenderer());
     renderer.register(ImageBlock.class, new ImageBlockRenderer());
-    renderer.register(ScrollBox.class, new ScrollBoxRenderer());
   }
 }

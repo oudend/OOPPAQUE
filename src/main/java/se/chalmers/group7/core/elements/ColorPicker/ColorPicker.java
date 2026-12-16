@@ -16,7 +16,6 @@ import se.chalmers.group7.core.workspace.WorkspaceManager;
 
 public class ColorPicker extends BoxBlock {
   private static final int PREVIEW_HEIGHT = 30;
-  private static final int PREVIEW_BORDER = 2;
   private static final int PALETTE_HEIGHT = 50; // 25 px / row
   private static final int SPACERS = 3;
 

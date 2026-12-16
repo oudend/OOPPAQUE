@@ -34,7 +34,6 @@ public class ACanvasInput implements Action {
   // for using pan tool by holding space
   private boolean isSpaceDown = false;
   private String toolBeforePan = "brush"; // default is brush
-  private String selectedTool = "brush";
 
   /**
    * @param canvas the accompanying canvas whose actions this class is attached to.

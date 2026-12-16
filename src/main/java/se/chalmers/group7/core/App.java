@@ -3,6 +3,7 @@ package se.chalmers.group7.core;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
+import se.chalmers.group7.core.elements.ActionPanel.ActionPanel;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
@@ -125,7 +126,7 @@ public class App {
     mainPanel.addChild(optionPanel);
 
     // also needs to account for borderSize * 2, hence the - 10
-    CanvasBlock canvas = new CanvasBlock(width - 59 - 10, height - 70 - 10, workspaceManager);
+    CanvasBlock canvas = new CanvasBlock(width - 59 - 210 - 10, height - 70 - 10, workspaceManager);
     canvas.addAction(new ACanvasInput(canvas));
     canvasBox.addChild(canvas);
 
@@ -138,7 +139,8 @@ public class App {
     popupLayer = buildHelpPopUp();
 
     // hard coded
-    topbar.addChild(new ToolSettings(workspaceManager, width - 120, height));
+    topbar.addChild(new ActionPanel(workspaceManager, width, height));
+    topbar.addChild(new ToolSettings(workspaceManager, width - 467, height));
     topbar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));
 
     return topbar;
@@ -146,8 +148,7 @@ public class App {
 
   private BoxBlock buildOptionPanel() {
     BoxBlock optionPanel =
-        new BoxBlock(
-            new BoxProperties().setColor(DARKBLUE).setDirection(Direction.column), 210, height);
+        new BoxBlock(new BoxProperties().setDirection(Direction.column), 210, height);
     BoxBlock colorPicker = new ColorPicker(workspaceManager, 210, 200 + 210);
     // 70 from topBar
     BoxBlock layerBar = new LayerBar(workspaceManager, 210, height - (200 + 210 + 70));

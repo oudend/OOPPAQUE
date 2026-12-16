@@ -3,7 +3,10 @@ package se.chalmers.group7.core.layout;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
+import se.chalmers.group7.core.elements.BoxBlock.BoxBlockComputer;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockComputer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.registries.layout.LayoutComputerRegistry;
 import se.chalmers.group7.core.registries.layout.LayoutContext;
@@ -18,12 +21,17 @@ public class LayoutComputer {
   }
 
   public void compute(List<LayoutLayer> layers) {
+    storedBounds.clear();
     for (LayoutLayer layer : layers) {
       Bounds layerBounds =
           new Bounds(layer.getXPos(), layer.getYPos(), layer.getWidth(), layer.getHeight());
-      layoutComputer.dispatch(layer, new LayoutContext(layerBounds, storedBounds));
+      layoutComputer.dispatch(layer, new LayoutContext(layerBounds, storedBounds, false));
+      layoutComputer.dispatch(layer, new LayoutContext(layerBounds, storedBounds, true));
     }
   }
 
-  private void registerDefaultComputers() {}
+  private void registerDefaultComputers() {
+    layoutComputer.register(LayoutBlock.class, new LayoutBlockComputer<>());
+    layoutComputer.register(BoxBlock.class, new BoxBlockComputer<>());
+  }
 }

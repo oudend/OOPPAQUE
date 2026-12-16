@@ -13,8 +13,8 @@ import se.chalmers.group7.core.input.Action;
  * @see LayoutBlockInput
  */
 public abstract class LayoutBlock {
-  protected int width;
-  protected int height;
+  protected int width = 0;
+  protected int height = 0;
 
   protected final List<Action> actions = new ArrayList<>();
 

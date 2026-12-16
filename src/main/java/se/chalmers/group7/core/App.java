@@ -18,7 +18,6 @@ import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.elements.ToolSettings.ToolSettings;
-import se.chalmers.group7.core.elements.UiValues;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.registries.ContextlessRecursiveRegistry;
@@ -127,7 +126,7 @@ public class App {
     mainPanel.addChild(optionPanel);
 
     // also needs to account for borderSize * 2, hence the - 10
-    CanvasBlock canvas = new CanvasBlock(width - 59 - 10, height - 70 - 10, workspaceManager);
+    CanvasBlock canvas = new CanvasBlock(width - 59 - 210 - 10, height - 70 - 10, workspaceManager);
     canvas.addAction(new ACanvasInput(canvas));
     canvasBox.addChild(canvas);
 
@@ -149,8 +148,7 @@ public class App {
 
   private BoxBlock buildOptionPanel() {
     BoxBlock optionPanel =
-        new BoxBlock(
-            new BoxProperties().setDirection(Direction.column), 210, height);
+        new BoxBlock(new BoxProperties().setDirection(Direction.column), 210, height);
     BoxBlock colorPicker = new ColorPicker(workspaceManager, 210, 200 + 210);
     // 70 from topBar
     BoxBlock layerBar = new LayerBar(workspaceManager, 210, height - (200 + 210 + 70));

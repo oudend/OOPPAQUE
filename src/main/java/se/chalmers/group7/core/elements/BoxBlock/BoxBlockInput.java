@@ -61,7 +61,7 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
 
     if (resultIndex != -1) {
       LayoutBlock child = block.getChildAtIndex(resultIndex);
-      Bounds childBounds = context.getContext().storedBounds().get(child);
+      Bounds childBounds = context.getContext().storedBounds().getOrDefault(child, new Bounds());
       if (!childBounds.isInside(
           context.getContext().input().globalX(), context.getContext().input().globalY())) return;
       InputContext newContext =
@@ -91,7 +91,7 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
 
     while (left <= right) {
       int middle = left + (right - left) / 2;
-      Bounds childBounds = storedBounds.get(children.get(middle));
+      Bounds childBounds = storedBounds.getOrDefault(children.get(middle), new Bounds());
       int childPos = direction == Direction.row ? childBounds.x() : childBounds.y();
 
       if (childPos <= position) {

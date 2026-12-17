@@ -11,7 +11,7 @@ import se.chalmers.group7.core.tools.stroke.Eraser;
  */
 public class WorkspaceToolFactory {
   public Tool createBrush(Workspace ws, Raylib.Color color) {
-    return new Brush(ws.getOperationManager(), ws.getLayerManager(), ws.getCamera(), color);
+    return new Brush(ws.getOperationManager(), ws.getLayerManager(), ws.getCamera());
   }
 
   public Tool createEraser(Workspace ws) {

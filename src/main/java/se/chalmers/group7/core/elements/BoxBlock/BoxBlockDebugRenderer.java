@@ -1,9 +1,7 @@
 package se.chalmers.group7.core.elements.BoxBlock;
 
-import static com.raylib.Colors.RED;
 import static com.raylib.Colors.YELLOW;
 import static com.raylib.Raylib.DrawRectangleLines;
-import static com.raylib.Raylib.DrawText;
 
 import java.util.HashMap;
 import se.chalmers.group7.core.layout.Bounds;
@@ -16,8 +14,13 @@ import se.chalmers.group7.core.registries.rendering.RenderContext;
  * <p>Currently:
  *
  * <ul>
- *   <li>The number of times the element has been re-rendered.
  *   <li>A rectangle showing the box's bounds
+ * </ul>
+ *
+ * <p>Also implemented, but not in use:
+ *
+ * <ul>
+ *   <li>The number of times the element has been re-rendered.
  * </ul>
  */
 public class BoxBlockDebugRenderer extends BoxBlockRenderer {
@@ -37,7 +40,7 @@ public class BoxBlockDebugRenderer extends BoxBlockRenderer {
 
     Bounds bounds = context.getContext().storedBounds().get(block);
 
-    DrawText(Integer.toString(renders), bounds.x(), bounds.y(), 12, RED);
+    // DrawText(Integer.toString(renders), bounds.x(), bounds.y(), 12, RED);
 
     renderTimes.put(block, renders);
 

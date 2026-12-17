@@ -9,10 +9,8 @@ import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.utils.RaylibBlendModes;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
-import se.chalmers.group7.core.tools.ColorAdjustable;
-import se.chalmers.group7.core.tools.OpacityAdjustable;
-import se.chalmers.group7.core.tools.Resizable;
 import se.chalmers.group7.core.tools.Tool;
+import se.chalmers.group7.core.tools.settings.ToolSettings;
 
 public class StrokePreviewOverlay implements ScreenOverlay {
   private Tool tool;
@@ -28,22 +26,11 @@ public class StrokePreviewOverlay implements ScreenOverlay {
 
   @Override
   public void render(Camera camera, int width, int height) {
-    float radius = 1f;
-    float opacity = 1f;
+    ToolSettings settings = tool.getSettings();
 
-    Color color = WHITE;
-
-    if (tool instanceof Resizable adjustable) {
-      radius = adjustable.getSize().getValue() * camera.getZoom();
-    }
-
-    if (tool instanceof OpacityAdjustable adjustable) {
-      opacity = adjustable.getOpacity().getValue();
-    }
-
-    if (tool instanceof ColorAdjustable adjustable) {
-      color = adjustable.GetColor().getValue();
-    }
+    float radius = settings.getSettingValue(CommonStrokeSettings.SIZE, 1f) * camera.getZoom();
+    float opacity = settings.getSettingValue(CommonStrokeSettings.OPACITY, 1f);
+    Color color = settings.getSettingValue(CommonStrokeSettings.COLOR, WHITE);
 
     RaylibBlendModes.applyBlendMode(BlendingMode.NORMAL);
     DrawCircleLinesEx(point, radius, 6f, ColorAlpha(BLACK, opacity));

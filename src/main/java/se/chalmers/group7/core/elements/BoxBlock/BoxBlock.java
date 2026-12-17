@@ -68,7 +68,7 @@ public class BoxBlock extends LayoutBlock {
    *
    * @return The child positions in layout order.
    */
-  List<List<Integer>> getChildPositions() {
+  protected List<List<Integer>> getChildPositions() {
     List<List<Integer>> positions = new ArrayList<>();
 
     int currentX = 0;
@@ -181,5 +181,13 @@ public class BoxBlock extends LayoutBlock {
         bounds.y() + getProperties().getMarginY(),
         bounds.width() - 2 * getProperties().getMarginX(),
         bounds.height() - 2 * getProperties().getMarginY());
+  }
+
+  @Override
+  public void poll() {
+    super.poll();
+    for (LayoutBlock child : children) {
+      child.poll();
+    }
   }
 }

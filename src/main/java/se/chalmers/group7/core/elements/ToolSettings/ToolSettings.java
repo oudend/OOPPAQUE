@@ -120,8 +120,19 @@ public class ToolSettings extends BoxBlock {
               .getWorkspace()
               .getActiveTool()
               .getSettings()
-              .updateSettingIfExists(settingID, _old -> value);
+              .updateSettingIfExists(settingID, _ -> value);
         });
+
+    // update the value of the slider whenever the tool changes.
+    observer.subscribe(
+        () -> {
+          return this.manager
+              .getWorkspace()
+              .getActiveTool()
+              .getSettings()
+              .getSettingValue(settingID, 0f);
+        },
+        sliderElement::setValue);
 
     return sliderGroup;
   }

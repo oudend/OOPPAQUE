@@ -263,9 +263,11 @@ public class ACanvasInput implements Action {
 
     if (!control) {
       if (key(input, KEY_W).hold()) {
-        settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size + 40f * modifier);
+        settings.updateSettingIfExists(
+            CommonStrokeSettings.SIZE, size -> size + 4f * modifier * size);
       } else if (key(input, KEY_S).hold()) {
-        settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size - 40f * modifier);
+        settings.updateSettingIfExists(
+            CommonStrokeSettings.SIZE, size -> size - 4f * modifier * size);
       }
 
       if (key(input, KEY_D).hold()) {

@@ -1,5 +1,6 @@
 package se.chalmers.group7.core.elements.LayoutLayer;
 
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.registries.RegistryContext;
 import se.chalmers.group7.core.registries.Strategy;
 
@@ -21,6 +22,7 @@ public class LayerPropagationStrategy<T extends LayoutLayer, C extends RegistryC
    */
   @Override
   public void execute(T layer, C context) {
+    context.executeFromRegistry(LayoutBlock.class, layer, context.getContext());
     context.executeFromRegistry(layer.root, context.getContext());
   }
 }

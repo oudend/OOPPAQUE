@@ -6,6 +6,7 @@ import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
+import se.chalmers.group7.core.input.InputType;
 
 /** A scrollable {@link BoxBlock}. */
 public class ScrollBox extends BoxBlock {
@@ -41,6 +42,8 @@ public class ScrollBox extends BoxBlock {
         new Action() {
           @Override
           public void executeAction(Input input) {
+            if (input.type() != InputType.normal) return;
+
             scrollPosition =
                 Math.clamp(
                     scrollPosition - input.scroll() * scrollSpeed,

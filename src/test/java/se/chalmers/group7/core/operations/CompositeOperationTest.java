@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import se.chalmers.group7.viewport.operations.CompositeOperation;
+import se.chalmers.group7.viewport.operations.Operation;
 
 public class CompositeOperationTest {
 

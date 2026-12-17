@@ -7,6 +7,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import se.chalmers.group7.common.registries.NoOpStrategy;
+import se.chalmers.group7.common.registries.StrategyRegistry;
 
 public class StrategyRegistryTest {
   private StrategyRegistry<Animal, String> registry;

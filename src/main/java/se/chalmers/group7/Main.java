@@ -1,9 +1,6 @@
 package se.chalmers.group7;
 
-import static com.raylib.Colors.*;
-import static com.raylib.Raylib.*;
-
-import se.chalmers.group7.core.App;
+import se.chalmers.group7.app.App;
 
 public class Main {
   public static void main(String args[]) {

@@ -6,6 +6,8 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import se.chalmers.group7.viewport.operations.Operation;
+import se.chalmers.group7.viewport.operations.OperationManager;
 
 public class OperationManagerTest {
 

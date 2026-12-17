@@ -1,0 +1,111 @@
+package se.chalmers.group7.ui.components.box;
+
+import static com.raylib.Raylib.*;
+
+import com.raylib.Raylib;
+import se.chalmers.group7.graphics.modes.ScissorMode;
+import se.chalmers.group7.ui.layout.Bounds;
+import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.rendering.registries.RenderContext;
+import se.chalmers.group7.ui.rendering.registries.RenderStrategy;
+
+/**
+ * Provides the rendering strategy for {@link BoxBlock} instances.
+ *
+ * <p>Renders the background and border of the box and delegates the rendering of its children.
+ * Children are positioned sequentially along the layout axis according to the associated {@link
+ * BoxProperties}.
+ *
+ * <p>Child rendering is clipped to both the content area of the box and the bounds of the
+ * individual child using {@link ScissorMode}.
+ *
+ * @param <T> Which subtype of {@link BoxBlock} this {@link RenderStrategy} is being used for.
+ * @see BoxBlock
+ * @see BoxProperties
+ * @see RenderStrategy
+ */
+public class BoxBlockRenderer<T extends BoxBlock> implements RenderStrategy<T> {
+  /**
+   * {@inheritDoc}
+   *
+   * <p>Renders a box with properties defined in {@link BoxProperties}. If the box has children, it
+   * renders them as well.
+   *
+   * @param block The block to render.
+   * @param context The rendering context.
+   */
+  @Override
+  public void execute(T block, RenderContext context) {
+    Bounds bounds = block.contentBounds(context.getContext().storedBounds());
+
+    int topLeftX = bounds.x();
+    int topLeftY = bounds.y();
+    int width = bounds.width();
+    int height = bounds.height();
+
+    drawBackground(topLeftX, topLeftY, width, height, block.getProperties().getColor());
+
+    int border = block.getProperties().getBorderSize();
+
+    drawBorder(topLeftX, topLeftY, width, height, border, block.getProperties().getBorderColor());
+
+    topLeftX += border + block.getProperties().getPaddingX();
+    width -= 2 * (border + block.getProperties().getPaddingX());
+    topLeftY += border + block.getProperties().getPaddingY();
+    height -= 2 * (border + block.getProperties().getPaddingY());
+
+    ScissorMode.begin(topLeftX, topLeftY, width, height);
+    drawChildren(block, context);
+    ScissorMode.end();
+  }
+
+  /**
+   * Is used to fill the background of a block with its background color.
+   *
+   * @param x The x position of the top left corner of the block.
+   * @param y The y position of the top left corner of the block.
+   * @param width The width of the block.
+   * @param height The height of the block.
+   * @param color The color of the block.
+   */
+  protected void drawBackground(int x, int y, int width, int height, Color color) {
+    DrawRectangle(x, y, width, height, color);
+  }
+
+  /**
+   * Is used to draw the border of a block.
+   *
+   * @param x The x position of the top left corner of the block.
+   * @param y The y position of the top left corner of the block.
+   * @param width The width of the block.
+   * @param height The height of the block.
+   * @param thickness The thickness of the border in pixels.
+   * @param color The color of the border.
+   */
+  protected void drawBorder(int x, int y, int width, int height, int thickness, Color color) {
+    DrawRectangleLinesEx(
+        new Raylib.Rectangle().x(x).y(y).width(width).height(height), thickness, color);
+  }
+
+  /**
+   * Is used to draw the children of a block within its inner area.
+   *
+   * @param block The block whose children will be drawn.
+   * @param context The active render context.
+   * @param xPos The x position of the top left corner of the inner area of the block.
+   * @param yPos The y position of the top left corner of the inner area of the block.
+   * @param startPos The position to start drawing the children.
+   * @param width The width of the inner area of the block.
+   * @param height The height of the inner area of the block.
+   */
+  protected void drawChildren(T block, RenderContext context) {
+
+    for (LayoutBlock c : block.getChildren()) {
+      Bounds childBounds = context.getContext().storedBounds().get(c);
+      ScissorMode.begin(
+          childBounds.x(), childBounds.y(), childBounds.width(), childBounds.height());
+      context.executeFromRegistry(c, context.getContext());
+      ScissorMode.end();
+    }
+  }
+}

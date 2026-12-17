@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.Objects;
 import org.junit.jupiter.api.*;
+import se.chalmers.group7.common.observer.Observer;
 
 public class ObserverTest {
   private Observer observer;

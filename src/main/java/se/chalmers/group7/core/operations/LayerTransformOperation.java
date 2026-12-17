@@ -3,6 +3,7 @@ package se.chalmers.group7.core.operations;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerTransform;
 
+/** operation for transforming a layer. */
 public class LayerTransformOperation extends Operation {
 
   private final Layer layer;
@@ -10,6 +11,12 @@ public class LayerTransformOperation extends Operation {
   private final LayerTransform oldTransform;
   private final LayerTransform newTransform;
 
+  /**
+   * @param layer layer to transform.
+   * @param oldTransform previous transform of the layer.
+   * @param newTransform new transform of the layer,
+   * @param executed whether the current layer has already been transformed or not.
+   */
   public LayerTransformOperation(
       Layer layer, LayerTransform oldTransform, LayerTransform newTransform, boolean executed) {
 

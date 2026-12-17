@@ -1,10 +1,12 @@
 package se.chalmers.group7.core.layers;
 
+import static com.raylib.Raylib.*;
+
 import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 
 public class PixelLayer implements Layer {
-  private Canvas canvas;
+  private RaylibCanvas canvas;
   private int x;
   private int y;
   private int width;
@@ -12,7 +14,14 @@ public class PixelLayer implements Layer {
   private float rotation;
   private final LayerSettings layerSettings;
 
-  public PixelLayer(Canvas canvas, int x, int y, int width, int height, float rotation) {
+  public PixelLayer(
+      RaylibCanvas canvas,
+      int x,
+      int y,
+      int width,
+      int height,
+      float rotation,
+      LayerSettings settings) {
     this.x = x;
     this.y = y;
     this.width = width;
@@ -20,11 +29,44 @@ public class PixelLayer implements Layer {
     this.rotation = rotation;
     this.canvas = canvas;
 
-    this.layerSettings = new LayerSettings();
+    this.layerSettings = settings;
+  }
+
+  public PixelLayer(RaylibCanvas canvas, int x, int y, int width, int height, float rotation) {
+    this(canvas, x, y, width, height, rotation, new LayerSettings());
+  }
+
+  public PixelLayer(RaylibCanvas canvas) {
+    this(canvas, 0, 0, canvas.getWidth(), canvas.getHeight(), 0f);
   }
 
   public PixelLayer(int width, int height) {
     this(new RaylibCanvas(width, height), 0, 0, width, height, 0);
+  }
+
+  /**
+   * @return data of layer.
+   * @see LayerData
+   */
+  public LayerData getData() {
+    return new LayerData(LayerTransform.from(this), layerSettings, canvas.getData());
+  }
+
+  /**
+   * @param data data to create layer from.
+   * @return reconstructed layer.
+   * @see LayerData
+   */
+  public static PixelLayer fromData(LayerData data) {
+
+    return new PixelLayer(
+        RaylibCanvas.fromData(data.canvasData()),
+        data.transform().x(),
+        data.transform().y(),
+        data.transform().width(),
+        data.transform().height(),
+        data.transform().rotation(),
+        data.settings());
   }
 
   @Override

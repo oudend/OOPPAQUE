@@ -3,124 +3,85 @@ package se.chalmers.group7.core.elements.CanvasBlock;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import com.raylib.Raylib;
-import com.raylib.Raylib.RenderTexture;
-import java.util.ArrayList;
-import se.chalmers.group7.core.canvas.BlendingMode;
-import se.chalmers.group7.core.canvas.RaylibCanvas;
-import se.chalmers.group7.core.layers.LayerManager;
-import se.chalmers.group7.core.layers.LayerPreviewManager;
-import se.chalmers.group7.core.layers.PixelLayer;
-import se.chalmers.group7.core.operations.OperationManager;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.rendering.Camera;
-import se.chalmers.group7.core.rendering.LayerRenderer;
-import se.chalmers.group7.core.rendering.SquarePatternRenderer;
 import se.chalmers.group7.core.tools.*;
-import se.chalmers.group7.core.ui.model.LayoutBlock;
+import se.chalmers.group7.core.workspace.*;
 
-public class CanvasBlock extends LayoutBlock {
-  private Tool selectedTool;
+/** main canvas for rendering the current workspace. */
+public class CanvasBlock extends LayoutBlock implements WorkspaceListener {
+  private WorkspaceRenderer renderer;
+  private WorkspaceManager manager;
+  private Workspace workspace;
 
-  private final RenderTexture compositeTexture;
-
-  private final LayerPreviewManager previewManager;
-
-  private RenderTexture transparencyPattern;
-
-  private final LayerManager layerManager;
-  private final OperationManager operationManager = new OperationManager();
-
-  private final LayerRenderer layerRenderer;
-
-  private final Tool[] tools;
-
-  private final Camera camera = new Camera();
-
-  private final SquarePatternRenderer transparencyPatternRenderer;
-
-  public CanvasBlock(int width, int height, int xPos, int yPos) {
-    this.actions = new ArrayList<>();
-
+  public CanvasBlock(int width, int height, WorkspaceManager workspaceManager) {
     this.width = width;
     this.height = height;
-    this.xPos = xPos;
-    this.yPos = yPos;
 
-    layerManager = new LayerManager();
+    //    this.workspace = workspace;
+    //    this.renderer = new WorkspaceRenderer(workspace, width, height);
 
-    transparencyPatternRenderer = new SquarePatternRenderer();
+    manager = workspaceManager;
+    workspaceManager.addListener(this);
+    setWorkspace(workspaceManager.getWorkspace());
 
-    //    layerManager.addLayer(getTransparencyLayer());
-    layerManager.addLayer(new PixelLayer(this.width, this.height));
-
-    layerManager.addLayer(new PixelLayer(this.width, this.height));
-
-    layerManager.setActiveLayer(0);
-
-    previewManager =
-        new LayerPreviewManager(new RaylibCanvas(this.width, this.height), BlendingMode.NORMAL);
-
-    layerRenderer = new LayerRenderer(layerManager, previewManager, this.width, this.height);
-
-    tools =
-        new Tool[] {
-          new Brush(layerManager, previewManager, operationManager, camera, 10),
-          new Eraser(layerManager, previewManager, operationManager, camera, 10),
-          new PanningTool(camera, operationManager),
-          new MoveTool(layerManager, operationManager, camera)
-        };
-
-    setSelectedTool(0);
-
-    compositeTexture = LoadRenderTexture(width, height);
+    resetView();
   }
 
-  public void draw(int xPos, int yPos) {
-    Raylib.Rectangle srcRect =
-        new Raylib.Rectangle().x(0.0f).y(0.0f).width((float) width).height((float) -height);
+  private void setWorkspace(Workspace workspace) {
+    this.workspace = workspace;
+    this.renderer = new WorkspaceRenderer(workspace, width, height);
 
-    DrawTextureRec(compositeTexture.texture(), srcRect, new Vector2().x(xPos).y(yPos), WHITE);
-
-    camera.zoomAt(
-        width / 2f,
-        height / 2f,
-        Math.clamp(
-            camera.getZoom() + GetMouseWheelMove() * 0.1f * camera.getZoom(), 0.2f, 1000.0f));
+    render();
   }
 
-  public void prepareComposite() {
-    layerRenderer.render(camera);
-
-    BeginTextureMode(compositeTexture);
-    ClearBackground(
-        DARKGRAY); // not necessary since the transparent pattern is writing over all pixels
-
-    transparencyPatternRenderer.render(camera, width, height);
-
-    DrawTexturePro(
-        layerRenderer.getTexture(),
-        new Rectangle().x(0).y(0).width(width).height(-height),
-        new Rectangle().x(0).y(0).width(width).height(height),
-        Vector2Zero(),
-        0,
-        WHITE);
-
-    EndTextureMode();
+  @Override
+  public void onWorkspaceChanged(Workspace oldWorkspace, Workspace newWorkspace) {
+    setWorkspace(newWorkspace);
   }
 
-  public void setSelectedTool(int toolIndex) {
-    selectedTool = tools[toolIndex];
+  public void resetView() {
+    // this feels a little cheaty but it's
+    Camera camera = workspace.getCamera();
+
+    camera.reset();
+    //    Vector2 position = camera.screenToWorld(width*0.5f, height*0.5f);
+    camera.setX((workspace.getWidth() - width) * 0.5f);
+    camera.setY((workspace.getHeight() - height) * 0.5f);
+
+    // computes the minimum zoom so make sure the entire workspace is in view, regardless of aspect
+    // ratio.
+
+    float zoom =
+        Math.min(
+            (float) width / (float) workspace.getWidth(),
+            (float) height / (float) workspace.getHeight());
+
+    camera.zoomAt(width / 2f, height / 2f, zoom);
+
+    render(); // render immediately so it draws initially without the input handler.
+
+    // this renderer needs to be resized when the canvas is resized with this:
+    //    this.renderer.resize(width, height);
   }
 
-  public RenderTexture getTransparencyPattern() {
-    return transparencyPattern;
+  public void render() {
+    renderer.render();
   }
 
-  public Tool getSelectedTool() {
-    return selectedTool;
+  public Texture getWorkspaceRender() {
+    return renderer.getWorkspaceRender();
   }
 
-  public OperationManager getOperationManager() {
-    return operationManager;
+  WorkspaceRenderer getRenderer() {
+    return renderer;
+  }
+
+  public Workspace getWorkspace() {
+    return workspace;
+  }
+
+  public void setWorkspaceData(WorkspaceData data) {
+    manager.setWorkspace(WorkspaceFactory.fromData(data));
   }
 }

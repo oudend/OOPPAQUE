@@ -1,16 +1,28 @@
 package se.chalmers.group7.core.tools;
 
-// mouse events?
-// void onMouseEvent(MouseEvent);
-// void onSelect();
-// void onDeactivate();
+import java.util.Map;
+import java.util.Optional;
+import se.chalmers.group7.core.input.Input;
+import se.chalmers.group7.core.layers.Layer;
+import se.chalmers.group7.core.rendering.LayerPreview;
+import se.chalmers.group7.core.rendering.overlays.ScreenOverlay;
+import se.chalmers.group7.core.tools.settings.ToolSettings;
 
+/** interface for tools. */
 public interface Tool {
-  void onPointerDown(int x, int y);
+  void onInput(Input input);
 
-  void onPointerMove(int x, int y);
-
-  void onPointerUp();
+  void onSelected();
 
   void deactivate();
+
+  ToolSettings getSettings();
+
+  default Optional<Map<Layer, LayerPreview>> getLayerPreview() {
+    return Optional.empty();
+  }
+
+  default Optional<ScreenOverlay> getScreenOverlay() {
+    return Optional.empty();
+  }
 }

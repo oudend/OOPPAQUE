@@ -2,6 +2,10 @@ package se.chalmers.group7.core.layers;
 
 import se.chalmers.group7.core.canvas.Canvas;
 
+/**
+ * interface for layers which contain a canvas and have their own transformations independently of
+ * canvas dimensions.
+ */
 public interface Layer {
   Canvas getCanvas();
 
@@ -26,6 +30,8 @@ public interface Layer {
   void setRotation(float rotation);
 
   void setLayerTransform(LayerTransform layerTransform);
+
+  LayerData getData();
 
   LayerTransform getLayerTransform();
 

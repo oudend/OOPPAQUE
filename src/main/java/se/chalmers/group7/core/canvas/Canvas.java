@@ -11,6 +11,9 @@ public interface Canvas {
 
   void clear();
 
+  /**
+   * @return a new identical but separate canvas instance.
+   */
   Canvas clone();
 
   Raylib.Texture getTexture();
@@ -33,4 +36,6 @@ public interface Canvas {
       float width,
       float height,
       BlendingMode blendingMode);
+
+  byte[] readPixels();
 }

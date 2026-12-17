@@ -1,8 +1,11 @@
 package se.chalmers.group7.core.layers;
 
 import com.raylib.Raylib;
+import java.util.ArrayList;
+import java.util.List;
 import se.chalmers.group7.core.rendering.Camera;
 
+/** Utilities for layers. */
 public class LayerUtils {
   public enum HandleType {
     ROTATION,
@@ -60,5 +63,51 @@ public class LayerUtils {
     }
 
     return handles[closestIndex];
+  }
+
+  public static boolean layerIntersects(Layer layer, int worldX, int worldY) {
+    return (worldX >= layer.getX() && worldX <= layer.getX() + layer.getWidth())
+        && (worldY >= layer.getY() && worldY <= layer.getY() + layer.getHeight());
+  }
+
+  public static List<Layer> layerIntersection(
+      List<Layer> layers, Camera camera, int screenX, int screenY) {
+    Raylib.Vector2 worldVector = camera.screenToWorld(screenX, screenY);
+
+    List<Layer> list = new ArrayList<>();
+
+    for (int i = 0; i < layers.size(); i++) {
+      Layer layer = layers.get(i);
+
+      if (layerIntersects(layer, (int) worldVector.x(), (int) worldVector.y())) {
+        list.add(layer);
+      }
+    }
+
+    return list;
+  }
+
+  public record BoundingBox(float x, float y, float width, float height) {}
+
+  public static BoundingBox getBoundingBox(Layer layer) {
+    return getBoundingBox(
+        layer.getX(), layer.getY(), layer.getWidth(), layer.getHeight(), layer.getRotation());
+  }
+
+  public static BoundingBox getBoundingBox(
+      float x, float y, float width, float height, float rotation) {
+    double angle = Math.toRadians(rotation);
+
+    double cos = Math.abs(Math.cos(angle));
+    double sin = Math.abs(Math.sin(angle));
+
+    double boundingWidth = width * cos + height * sin;
+    double boundingHeight = width * sin + height * cos;
+
+    double boundingX = x + (width - boundingWidth) / 2.0;
+    double boundingY = y + (height - boundingHeight) / 2.0;
+
+    return new BoundingBox(
+        (float) boundingX, (float) boundingY, (float) boundingWidth, (float) boundingHeight);
   }
 }

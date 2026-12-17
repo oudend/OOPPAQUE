@@ -2,6 +2,9 @@ package se.chalmers.group7.core.layers;
 
 import se.chalmers.group7.core.canvas.BlendingMode;
 
+/** setting class for storing layer settings. */
+
+// this could be a record?
 public class LayerSettings {
   private BlendingMode blendingMode = BlendingMode.NORMAL;
   private float opacity = 1.0f;

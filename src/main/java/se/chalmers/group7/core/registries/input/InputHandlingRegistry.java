@@ -30,6 +30,6 @@ public class InputHandlingRegistry
    */
   @Override
   protected InputStrategyContext createContext(InputContext c) {
-    return new InputStrategyContext(c, this::dispatch);
+    return new InputStrategyContext(c, this::dispatch, this::dispatchAs);
   }
 }

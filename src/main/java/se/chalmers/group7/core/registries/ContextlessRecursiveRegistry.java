@@ -25,7 +25,7 @@ public class ContextlessRecursiveRegistry<T>
    */
   @Override
   protected ContextlessRegistryContext<T> createContext(Void c) {
-    return new ContextlessRegistryContext<>(this::dispatch);
+    return new ContextlessRegistryContext<T>(this::dispatch, this::dispatchAs);
   }
 
   /**

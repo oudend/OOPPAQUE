@@ -1,12 +1,12 @@
 package se.chalmers.group7.core.elements.BoxBlock;
 
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
-import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockComputer;
 import se.chalmers.group7.core.layout.Bounds;
+import se.chalmers.group7.core.registries.layout.LayoutComputeStrategy;
 import se.chalmers.group7.core.registries.layout.LayoutContext;
 import se.chalmers.group7.core.registries.layout.LayoutStrategyContext;
 
-public class BoxBlockComputer<T extends BoxBlock> extends LayoutBlockComputer<T> {
+public class BoxBlockComputer<T extends BoxBlock> implements LayoutComputeStrategy<T> {
   @Override
   public void execute(T block, LayoutStrategyContext context) {
     Bounds innerBounds = callculateInnerBounds(block, context.getContext());
@@ -25,7 +25,6 @@ public class BoxBlockComputer<T extends BoxBlock> extends LayoutBlockComputer<T>
         }
       }
       int position = block.getDirection() == Direction.row ? innerBounds.x() : innerBounds.y();
-      position += emptySize;
       for (LayoutBlock child : block.children) {
         Bounds childBounds = context.getContext().storedBounds().get(child);
         Bounds newBounds =
@@ -34,7 +33,10 @@ public class BoxBlockComputer<T extends BoxBlock> extends LayoutBlockComputer<T>
                 block.getDirection() == Direction.row ? childBounds.y() : position,
                 childBounds.width(),
                 childBounds.height());
-        context.getContext().storedBounds().put(child, newBounds);
+        context.executeFromRegistry(
+            child,
+            new LayoutContext(
+                newBounds, context.getContext().storedBounds(), context.getContext().fill()));
         position += block.getDirection() == Direction.row ? newBounds.width() : newBounds.height();
       }
     } else {
@@ -46,20 +48,16 @@ public class BoxBlockComputer<T extends BoxBlock> extends LayoutBlockComputer<T>
         innerBounds = innerBounds.cut(context.getContext().storedBounds().get(child));
       }
 
-      LayoutStrategyContext newContext =
-          new LayoutStrategyContext(
-              new LayoutContext(
-                  new Bounds(
-                      context.getContext().bounds().x() + block.getProperties().getMarginX(),
-                      context.getContext().bounds().y() + block.getProperties().getMarginY(),
-                      context.getContext().bounds().width()
-                          - 2 * block.getProperties().getMarginX(),
-                      context.getContext().bounds().height()
-                          - 2 * block.getProperties().getMarginY()),
-                  context.getContext().storedBounds(),
-                  context.getContext().fill()),
-              context::executeFromRegistry);
-      super.execute(block, newContext);
+      LayoutContext newContext =
+          new LayoutContext(
+              new Bounds(
+                  context.getContext().bounds().x(),
+                  context.getContext().bounds().y(),
+                  context.getContext().bounds().width(),
+                  context.getContext().bounds().height()),
+              context.getContext().storedBounds(),
+              context.getContext().fill());
+      context.executeFromRegistry(LayoutBlock.class, block, newContext);
     }
   }
 

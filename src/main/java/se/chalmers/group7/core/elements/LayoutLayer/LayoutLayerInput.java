@@ -1,10 +1,11 @@
 package se.chalmers.group7.core.elements.LayoutLayer;
 
-import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.registries.input.InputHandlingStrategy;
 import se.chalmers.group7.core.registries.input.InputStrategyContext;
 
 /** Provides the input-handling strategy for {@link LayoutLayer} instances. */
-public class LayoutLayerInput extends LayoutBlockInput<LayoutLayer> {
+public class LayoutLayerInput implements InputHandlingStrategy<LayoutLayer> {
   /**
    * {@inheritDoc}
    *
@@ -16,7 +17,7 @@ public class LayoutLayerInput extends LayoutBlockInput<LayoutLayer> {
    */
   @Override
   public void execute(LayoutLayer layer, InputStrategyContext context) {
-    super.execute(layer, context);
+    context.executeFromRegistry(LayoutBlock.class, layer, context.getContext());
     context.executeFromRegistry(layer.getRoot(), context.getContext());
   }
 }

@@ -13,8 +13,9 @@ public class ContextlessRegistryContext<T> extends RegistryContext<T, Void> {
    *
    * @param dispatcher The registry's dispatcher (provided by {@link RecursiveRegistry}).
    */
-  public ContextlessRegistryContext(BiConsumer<T, Void> dispatcher) {
-    super(null, dispatcher);
+  public ContextlessRegistryContext(
+      BiConsumer<T, Void> dispatcher, TypedDispatcher<T, Void> typedDispatcher) {
+    super(null, dispatcher, typedDispatcher);
   }
 
   /**

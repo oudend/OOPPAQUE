@@ -37,12 +37,10 @@ public class LayoutComposer {
    * @param layers The layers to draw.
    */
   public void draw(List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
-    BeginDrawing();
     ClearBackground(BLANK);
     for (LayoutLayer l : layers) {
       renderer.dispatch(l, new DrawContext(storedBounds));
     }
-    EndDrawing();
   }
 
   private void registerDefaultRenderers() {

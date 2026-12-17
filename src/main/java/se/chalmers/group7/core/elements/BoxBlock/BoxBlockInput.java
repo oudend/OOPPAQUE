@@ -6,6 +6,7 @@ import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
 import se.chalmers.group7.core.layout.Bounds;
 import se.chalmers.group7.core.registries.input.InputContext;
+import se.chalmers.group7.core.registries.input.InputHandlingStrategy;
 import se.chalmers.group7.core.registries.input.InputStrategyContext;
 
 /**
@@ -18,7 +19,7 @@ import se.chalmers.group7.core.registries.input.InputStrategyContext;
  * @see BoxBlock
  * @see InputStrategyContext
  */
-public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
+public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<T> {
   /**
    * {@inheritDoc}
    *
@@ -30,12 +31,12 @@ public class BoxBlockInput<T extends BoxBlock> extends LayoutBlockInput<T> {
    */
   @Override
   public void execute(T block, InputStrategyContext context) {
-    Bounds bounds = context.getContext().storedBounds().get(block);
+    Bounds bounds = block.contentBounds(context.getContext().storedBounds());
 
     if (!bounds.isInside(
         context.getContext().input().globalX(), context.getContext().input().globalY())) return;
 
-    super.execute(block, context);
+    context.executeFromRegistry(LayoutBlock.class, block, context.getContext());
 
     if (!block.isInInnerBounds(
         context.getContext().input().globalX(), context.getContext().input().globalY())) return;

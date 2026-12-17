@@ -1,8 +1,8 @@
 package se.chalmers.group7.core.elements.LayoutLayer;
 
+import static com.raylib.Colors.BLANK;
 import static com.raylib.Colors.WHITE;
-import static com.raylib.Raylib.DrawTextureRec;
-import static com.raylib.Raylib.Vector2;
+import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib.Rectangle;
 import se.chalmers.group7.core.modes.ScissorMode;
@@ -38,9 +38,13 @@ public class LayoutLayerRenderer implements RenderStrategy<LayoutLayer> {
    */
   protected void draw(LayoutLayer layer, RenderContext context) {
     TextureMode.begin(layer.getCanvas());
+
+    ClearBackground(BLANK);
+
     ScissorMode.begin(0, 0, layer.getWidth(), layer.getHeight());
     context.executeFromRegistry(layer.getRoot(), context.getContext());
     ScissorMode.end();
+
     TextureMode.end();
   }
 }

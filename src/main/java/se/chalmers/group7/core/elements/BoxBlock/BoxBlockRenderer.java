@@ -36,12 +36,12 @@ public class BoxBlockRenderer<T extends BoxBlock> implements RenderStrategy<T> {
    */
   @Override
   public void execute(T block, RenderContext context) {
-    Bounds bounds = context.getContext().storedBounds().get(block);
+    Bounds bounds = block.contentBounds(context.getContext().storedBounds());
 
-    int topLeftX = bounds.x() + block.getProperties().getMarginX();
-    int topLeftY = bounds.y() + block.getProperties().getMarginY();
-    int width = bounds.height() - 2 * block.getProperties().getMarginX();
-    int height = bounds.width() - 2 * block.getProperties().getMarginY();
+    int topLeftX = bounds.x();
+    int topLeftY = bounds.y();
+    int width = bounds.width();
+    int height = bounds.height();
 
     drawBackground(topLeftX, topLeftY, width, height, block.getProperties().getColor());
 
@@ -54,8 +54,9 @@ public class BoxBlockRenderer<T extends BoxBlock> implements RenderStrategy<T> {
     topLeftY += border + block.getProperties().getPaddingY();
     height -= 2 * (border + block.getProperties().getPaddingY());
 
-    int startPos = (block.getProperties().getDirection() == Direction.row) ? topLeftX : topLeftY;
-    drawChildren(block, context, topLeftX, topLeftY, startPos, width, height);
+    ScissorMode.begin(topLeftX, topLeftY, width, height);
+    drawChildren(block, context);
+    ScissorMode.end();
   }
 
   /**
@@ -97,9 +98,7 @@ public class BoxBlockRenderer<T extends BoxBlock> implements RenderStrategy<T> {
    * @param width The width of the inner area of the block.
    * @param height The height of the inner area of the block.
    */
-  protected void drawChildren(
-      T block, RenderContext context, int xPos, int yPos, int startPos, int width, int height) {
-    ScissorMode.begin(xPos, yPos, width, height);
+  protected void drawChildren(T block, RenderContext context) {
 
     for (LayoutBlock c : block.getChildren()) {
       Bounds childBounds = context.getContext().storedBounds().get(c);
@@ -108,7 +107,5 @@ public class BoxBlockRenderer<T extends BoxBlock> implements RenderStrategy<T> {
       context.executeFromRegistry(c, context.getContext());
       ScissorMode.end();
     }
-
-    ScissorMode.end();
   }
 }

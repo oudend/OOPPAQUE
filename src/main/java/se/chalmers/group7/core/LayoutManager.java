@@ -1,5 +1,8 @@
 package se.chalmers.group7.core;
 
+import static com.raylib.Raylib.BeginDrawing;
+import static com.raylib.Raylib.EndDrawing;
+
 import java.util.ArrayList;
 import java.util.List;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
@@ -49,12 +52,14 @@ public class LayoutManager {
 
   /** Refresh the UI. */
   public void update() {
+    BeginDrawing();
     layoutComputer.compute(layers);
     layoutComposer.draw(layers, layoutComputer.getStoredBounds());
     inputManager.checkInput(layers, layoutComputer.getStoredBounds());
     for (LayoutLayer layer : layers) {
       layoutObservation.dispatch(layer);
     }
+    EndDrawing();
   }
 
   /**
@@ -65,7 +70,7 @@ public class LayoutManager {
    */
   public void setDebug(boolean debugEnable) {
     layoutComposer.setDebug(debugEnable);
-
+    inputManager.setDebug(debugEnable);
     // not implemented
     // inputManager.setDebug(debugEnable);
   }

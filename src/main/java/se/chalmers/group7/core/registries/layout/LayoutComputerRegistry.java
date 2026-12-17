@@ -11,6 +11,6 @@ public class LayoutComputerRegistry
 
   @Override
   protected LayoutStrategyContext createContext(LayoutContext c) {
-    return new LayoutStrategyContext(c, this::dispatch);
+    return new LayoutStrategyContext(c, this::dispatch, this::dispatchAs);
   }
 }

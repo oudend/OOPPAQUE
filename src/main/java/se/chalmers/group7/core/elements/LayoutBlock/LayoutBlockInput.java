@@ -1,5 +1,7 @@
 package se.chalmers.group7.core.elements.LayoutBlock;
 
+import static com.raylib.Raylib.*;
+
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.registries.input.InputHandlingStrategy;
 import se.chalmers.group7.core.registries.input.InputStrategyContext;

@@ -9,6 +9,7 @@ import java.util.Set;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockInput;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockDebugInput;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerInput;
@@ -85,5 +86,17 @@ public class InputManager {
     registry.register(LayoutBlock.class, new LayoutBlockInput<>());
     registry.register(BoxBlock.class, new BoxBlockInput<>());
     registry.register(LayoutLayer.class, new LayoutLayerInput());
+  }
+
+  private void registerDebugHandlers() {
+    registry.register(LayoutBlock.class, new LayoutBlockDebugInput<>());
+  }
+
+  public void setDebug(boolean debugEnable) {
+    if (debugEnable) {
+      registerDebugHandlers();
+    } else {
+      registerDefaultHandlers();
+    }
   }
 }

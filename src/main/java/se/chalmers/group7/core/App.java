@@ -59,9 +59,6 @@ public class App {
     SetTargetFPS(60);
 
     initializeLayout();
-
-    // should probably be move somewhere else
-    // this is just for a quick example
   }
 
   private void initializeLayout() {

@@ -182,12 +182,4 @@ public class BoxBlock extends LayoutBlock {
         bounds.width() - 2 * getProperties().getMarginX(),
         bounds.height() - 2 * getProperties().getMarginY());
   }
-
-  @Override
-  public void poll() {
-    super.poll();
-    for (LayoutBlock child : children) {
-      child.poll();
-    }
-  }
 }

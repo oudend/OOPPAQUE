@@ -44,12 +44,6 @@ public class LayoutLayer extends LayoutBlock {
     return root;
   }
 
-  @Override
-  public void poll() {
-    super.poll();
-    root.poll();
-  }
-
   /**
    * Returns the horizontal position of the layer.
    *

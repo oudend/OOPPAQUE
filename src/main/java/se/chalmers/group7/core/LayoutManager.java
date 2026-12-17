@@ -8,6 +8,7 @@ import java.util.List;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.PropagationStrategy;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.elements.LayoutBlock.ObserverStrategy;
 import se.chalmers.group7.core.elements.LayoutLayer.LayerPropagationStrategy;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.input.InputManager;
@@ -15,7 +16,7 @@ import se.chalmers.group7.core.layout.LayoutComputer;
 import se.chalmers.group7.core.registries.ContextlessRecursiveRegistry;
 import se.chalmers.group7.core.view.LayoutComposer;
 
-/** A wrapper to manage different UI-layers. */
+/** A wrapper to manage different UI components. */
 public class LayoutManager {
   private final LayoutComputer layoutComputer = new LayoutComputer();
   private final LayoutComposer layoutComposer = new LayoutComposer();
@@ -27,6 +28,7 @@ public class LayoutManager {
   public LayoutManager() {
     layoutObservation.register(BoxBlock.class, new PropagationStrategy<>());
     layoutObservation.register(LayoutLayer.class, new LayerPropagationStrategy<>());
+    layoutObservation.register(LayoutBlock.class, new ObserverStrategy<>());
   }
 
   /**

@@ -22,6 +22,7 @@ public class PropagationStrategy<T extends BoxBlock, C extends RegistryContext>
    */
   @Override
   public void execute(T block, C context) {
+    context.executeFromRegistry(LayoutBlock.class, block, context.getContext());
     for (LayoutBlock child : block.children) {
       context.executeFromRegistry(child, context.getContext());
     }

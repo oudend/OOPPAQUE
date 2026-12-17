@@ -58,10 +58,6 @@ public abstract class LayoutBlock {
     return height;
   }
 
-  public void poll() {
-    observer.poll();
-  }
-
   /**
    * Returns the registered actions in registration order.
    *

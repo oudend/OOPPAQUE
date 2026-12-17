@@ -44,7 +44,6 @@ public class LayoutComposer {
     ClearBackground(BLANK);
     for (LayoutLayer l : layers) {
       renderer.dispatch(l, new DrawContext(storedBounds));
-      l.poll(); // temporary spot for polling
     }
   }
 

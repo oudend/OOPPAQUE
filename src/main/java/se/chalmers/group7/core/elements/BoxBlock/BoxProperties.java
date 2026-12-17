@@ -21,7 +21,8 @@ import com.raylib.Raylib.Color;
 public class BoxProperties {
   private Direction direction = Direction.row;
 
-  private Fill fill = Fill.right;
+  private Fill fill = Fill.start;
+  private Align align = Align.start;
 
   private Color color = BLANK;
 
@@ -33,6 +34,8 @@ public class BoxProperties {
 
   private int paddingX = 0;
   private int paddingY = 0;
+
+  private boolean allowOverflow = false;
 
   /**
    * Returns the direction in which child blocks are arranged.
@@ -60,6 +63,15 @@ public class BoxProperties {
 
   public BoxProperties setFill(Fill fill) {
     this.fill = fill;
+    return this;
+  }
+
+  public Align getAlign() {
+    return align;
+  }
+
+  public BoxProperties setAlign(Align align) {
+    this.align = align;
     return this;
   }
 
@@ -200,6 +212,15 @@ public class BoxProperties {
    */
   public BoxProperties setPaddingY(int paddingY) {
     this.paddingY = paddingY;
+    return this;
+  }
+
+  public boolean isOverflowAllowed() {
+    return allowOverflow;
+  }
+
+  public BoxProperties setAllowOverflow(boolean allowOverflow) {
+    this.allowOverflow = allowOverflow;
     return this;
   }
 }

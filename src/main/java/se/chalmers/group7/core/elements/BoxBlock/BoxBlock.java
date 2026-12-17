@@ -123,23 +123,6 @@ public class BoxBlock extends LayoutBlock {
   }
 
   /**
-   * Determines whether a position lies strictly within the inner bounds of the box, excluding its
-   * margin and border.
-   *
-   * <p>The inner bounds include the padding area. Positions on the boundary itself are excluded.
-   *
-   * @param xPos The horizontal position relative to this block.
-   * @param yPos The vertical position relative to this block.
-   * @return {@code true} if the position is within the inner bounds.
-   */
-  boolean isInInnerBounds(int xPos, int yPos) {
-    return xPos > properties.getMarginX() + properties.getBorderSize()
-        && yPos > properties.getMarginY() + properties.getBorderSize()
-        && xPos < width - (properties.getMarginX() + properties.getBorderSize())
-        && yPos < height - (properties.getMarginY() + properties.getBorderSize());
-  }
-
-  /**
    * Returns the number of child blocks.
    *
    * @return The number of children.

@@ -37,6 +37,8 @@ public class ScrollBox extends BoxBlock {
       float scrollSpeed) {
     super(properties, width, height);
 
+    properties.setAllowOverflow(true);
+
     this.minScroll = minScroll;
     this.maxScroll = maxScroll;
 

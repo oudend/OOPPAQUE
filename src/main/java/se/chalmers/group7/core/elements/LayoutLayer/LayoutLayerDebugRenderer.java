@@ -2,7 +2,6 @@ package se.chalmers.group7.core.elements.LayoutLayer;
 
 import static com.raylib.Raylib.DrawFPS;
 
-import se.chalmers.group7.core.modes.TextureMode;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 
 public class LayoutLayerDebugRenderer extends LayoutLayerRenderer {
@@ -15,11 +14,9 @@ public class LayoutLayerDebugRenderer extends LayoutLayerRenderer {
    * @param context Execution context received from {@code execute}.
    */
   @Override
-  public void draw(LayoutLayer layer, RenderContext context) {
-    super.draw(layer, context);
+  public void execute(LayoutLayer layer, RenderContext context) {
+    super.execute(layer, context);
 
-    TextureMode.begin(layer.getCanvas());
-    DrawFPS(layer.getWidth() - 120, layer.getHeight() - 25);
-    TextureMode.end();
+    DrawFPS(layer.xPos + layer.getWidth() - 120, layer.yPos + layer.getHeight() - 25);
   }
 }

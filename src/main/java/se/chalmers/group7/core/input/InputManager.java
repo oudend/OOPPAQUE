@@ -36,10 +36,7 @@ public class InputManager {
   public void checkInput(List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
     Input input = getInput();
     for (LayoutLayer layer : layers.reversed()) {
-      if (input.xPos() < layer.getXPos()
-          | input.xPos() > layer.getXPos() + layer.getWidth()
-          | input.yPos() < layer.getYPos()
-          | input.yPos() > layer.getYPos() + layer.getHeight()) continue;
+      if (!storedBounds.get(layer).isInside(input.xPos(), input.yPos())) continue;
       registry.dispatch(layer, new InputContext(input, storedBounds));
       break;
     }

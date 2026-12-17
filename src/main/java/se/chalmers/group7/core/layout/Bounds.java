@@ -13,7 +13,7 @@ public record Bounds(int x, int y, int width, int height) {
    * @return
    */
   public boolean isInside(int x, int y) {
-    return !(x < this.x || y < this.y || x > this.x + this.width || y > this.y + this.height);
+    return x >= this.x && y >= this.y && x < this.x + this.width && y < this.y + this.height;
   }
 
   public Bounds cut(Bounds other) {

@@ -38,9 +38,6 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
 
     context.executeFromRegistry(LayoutBlock.class, block, context.getContext());
 
-    if (!block.isInInnerBounds(
-        context.getContext().input().globalX(), context.getContext().input().globalY())) return;
-
     if (block.getChildCount() != 0) {
       passInputToChild(block, context);
     }

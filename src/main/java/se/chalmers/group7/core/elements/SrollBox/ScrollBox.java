@@ -1,7 +1,5 @@
 package se.chalmers.group7.core.elements.SrollBox;
 
-import static com.raylib.Raylib.GetMouseWheelMove;
-
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
@@ -45,7 +43,7 @@ public class ScrollBox extends BoxBlock {
           public void executeAction(Input input) {
             scrollPosition =
                 Math.clamp(
-                    scrollPosition - GetMouseWheelMove() * scrollSpeed,
+                    scrollPosition - input.scroll() * scrollSpeed,
                     -scrollMargin,
                     maxScroll + scrollMargin);
           }

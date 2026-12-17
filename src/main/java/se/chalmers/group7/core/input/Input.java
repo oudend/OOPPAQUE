@@ -1,6 +1,6 @@
 package se.chalmers.group7.core.input;
 
-import java.util.Set;
+import java.util.Map;
 
 /**
  * Represents the current input state, including mouse position, mouse movement, pressed keys and
@@ -18,13 +18,18 @@ import java.util.Set;
  * @param mouseMiddle The state of the middle mouse button.
  */
 public record Input(
+    InputType type,
+    int clickedX,
+    int clickedY,
     int xPos,
     int yPos,
     int globalX,
     int globalY,
-    Set<Integer> keyCodes,
+    Map<Integer, Button> keys,
     float deltaX,
     float deltaY,
+    float frameTime,
+    float scroll,
     Button mouseLeft,
     Button mouseRight,
     Button mouseMiddle) {
@@ -40,13 +45,18 @@ public record Input(
    */
   public Input enterArea(int x, int y) {
     return new Input(
+        type,
+        clickedX,
+        clickedY,
         this.globalX - x,
         this.globalY - y,
         globalX,
         globalY,
-        keyCodes,
+        keys,
         deltaX,
         deltaY,
+        frameTime,
+        scroll,
         mouseLeft,
         mouseRight,
         mouseMiddle);

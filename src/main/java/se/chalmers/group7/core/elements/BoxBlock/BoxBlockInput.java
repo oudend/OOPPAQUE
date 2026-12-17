@@ -34,7 +34,7 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
     Bounds bounds = block.contentBounds(context.getContext().storedBounds());
 
     if (!bounds.isInside(
-        context.getContext().input().globalX(), context.getContext().input().globalY())) return;
+        context.getContext().input().clickedX(), context.getContext().input().clickedY())) return;
 
     context.executeFromRegistry(LayoutBlock.class, block, context.getContext());
 
@@ -52,8 +52,8 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
   protected void passInputToChild(T block, InputStrategyContext context) {
     int position =
         block.getDirection() == Direction.row
-            ? context.getContext().input().globalX()
-            : context.getContext().input().globalY();
+            ? context.getContext().input().clickedX()
+            : context.getContext().input().clickedY();
 
     int resultIndex =
         findChildIndex(
@@ -63,7 +63,7 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
       LayoutBlock child = block.getChildAtIndex(resultIndex);
       Bounds childBounds = context.getContext().storedBounds().getOrDefault(child, new Bounds());
       if (!childBounds.isInside(
-          context.getContext().input().globalX(), context.getContext().input().globalY())) return;
+          context.getContext().input().clickedX(), context.getContext().input().clickedY())) return;
       InputContext newContext =
           new InputContext(
               context.getContext().input().enterArea(childBounds.x(), childBounds.y()),

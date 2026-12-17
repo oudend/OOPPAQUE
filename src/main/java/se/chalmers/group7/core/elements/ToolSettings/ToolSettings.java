@@ -132,7 +132,10 @@ public class ToolSettings extends BoxBlock {
               .getSettings()
               .getSettingValue(settingID, 0f);
         },
-        sliderElement::setValue);
+        value -> {
+          if (sliderElement.getActive()) return;
+          sliderElement.setValue(value);
+        });
 
     return sliderGroup;
   }

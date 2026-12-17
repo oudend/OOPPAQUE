@@ -1,8 +1,5 @@
 package se.chalmers.group7.core;
 
-import static com.raylib.Raylib.BeginDrawing;
-import static com.raylib.Raylib.EndDrawing;
-
 import java.util.ArrayList;
 import java.util.List;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;

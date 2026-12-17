@@ -19,7 +19,7 @@ public class TextBlockRenderer implements RenderStrategy<TextBlock> {
    */
   @Override
   public void execute(TextBlock textBlock, RenderContext renderContext) {
-    Bounds bounds = renderContext.getContext().storedBounds().get(textBlock);
+    Bounds bounds = renderContext.getContext().getStoredBounds().apply(textBlock);
 
     DrawText(textBlock.text, bounds.x(), bounds.y(), textBlock.fontSize, textBlock.drawColor);
   }

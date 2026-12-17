@@ -18,13 +18,13 @@ public interface Canvas {
 
   Raylib.Texture getTexture();
 
-  void drawCircle(int x, int y, float radius, Raylib.Color color, BlendingMode blendingMode);
+  void drawCircle(float x, float y, float radius, Raylib.Color color, BlendingMode blendingMode);
 
   void drawLine(
-      int startX,
-      int startY,
-      int endX,
-      int endY,
+      float startX,
+      float startY,
+      float endX,
+      float endY,
       float diameter,
       Raylib.Color color,
       BlendingMode blendingMode);

@@ -38,7 +38,7 @@ public class BoxBlockDebugRenderer extends BoxBlockRenderer {
 
     int renders = renderTimes.getOrDefault(block, 0) + 1;
 
-    Bounds bounds = context.getContext().storedBounds().get(block);
+    Bounds bounds = context.getContext().getStoredBounds().apply(block);
 
     // DrawText(Integer.toString(renders), bounds.x(), bounds.y(), 12, RED);
 

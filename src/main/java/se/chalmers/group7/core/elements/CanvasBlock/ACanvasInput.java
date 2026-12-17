@@ -142,20 +142,13 @@ public class ACanvasInput implements Action {
     // perfect zoom to contain at least exactly 1 pixel in the canvas, accounting for aspect ratio
     float maxZoom = Math.min(canvas.getWidth(), canvas.getHeight());
 
+    float zoomFactor = (float) Math.pow(1.1f, delta);
+
     camera.zoomAt(
         (canvas.getWidth()) / 2f,
         (canvas.getHeight()) / 2f,
         Math.clamp( // multiplied by camera.getZoom() so the zoom appears linear visually.
-            camera.getZoom() + delta * 0.1f * camera.getZoom(), minZoom, maxZoom));
-
-    // right now this is the only way to update the screen, it is not happening on an
-    // interval.
-    // but rather every time the input changes, it works for now at least.
-
-    // the reason it is not happening on an interval is because raylib does not support nested
-    // rendering to textures so the rendering needs to be handled outside of the canvas:s draw()
-    // function. In the future this will probably be fixed by introducing a stack based api for
-    // texture handling and so this is just a temporary solution.
+            camera.getZoom() * zoomFactor, minZoom, maxZoom));
   }
 
   @Override
@@ -224,7 +217,7 @@ public class ACanvasInput implements Action {
     panWithSpace(key(input, KEY_SPACE));
 
     if (!isSpaceDown) {
-      if (control && key(input, KEY_S).down()) {
+      if (control && key(input, KEY_E).down()) {
         saveFile();
       } else if (control && key(input, KEY_L).down()) {
         try {
@@ -250,9 +243,9 @@ public class ACanvasInput implements Action {
         workspace.selectTool(ToolID.MOVE);
       } else if (key(input, KEY_R).down()) {
         canvas.resetView();
-      } else if (key(input, KEY_U).down()) {
+      } else if (control && key(input, KEY_I).down()) {
         addImage();
-      } else if (key(input, KEY_O).down()) {
+      } else if (control && key(input, KEY_S).down()) {
         try {
           WorkspaceFile.saveWorkspace(workspace.getData());
         } catch (IOException e) {
@@ -270,9 +263,11 @@ public class ACanvasInput implements Action {
 
     if (!control) {
       if (key(input, KEY_W).hold()) {
-        settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size + 40f * modifier);
+        settings.updateSettingIfExists(
+            CommonStrokeSettings.SIZE, size -> size + 4f * modifier * size);
       } else if (key(input, KEY_S).hold()) {
-        settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size - 40f * modifier);
+        settings.updateSettingIfExists(
+            CommonStrokeSettings.SIZE, size -> size - 4f * modifier * size);
       }
 
       if (key(input, KEY_D).hold()) {

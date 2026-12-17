@@ -36,7 +36,7 @@ public class BoxBlockRenderer<T extends BoxBlock> implements RenderStrategy<T> {
    */
   @Override
   public void execute(T block, RenderContext context) {
-    Bounds bounds = block.contentBounds(context.getContext().storedBounds());
+    Bounds bounds = block.contentBounds(context.getContext().getStoredBounds());
 
     int topLeftX = bounds.x();
     int topLeftY = bounds.y();
@@ -101,7 +101,7 @@ public class BoxBlockRenderer<T extends BoxBlock> implements RenderStrategy<T> {
   protected void drawChildren(T block, RenderContext context) {
 
     for (LayoutBlock c : block.getChildren()) {
-      Bounds childBounds = context.getContext().storedBounds().get(c);
+      Bounds childBounds = context.getContext().getStoredBounds().apply(c);
       ScissorMode.begin(
           childBounds.x(), childBounds.y(), childBounds.width(), childBounds.height());
       context.executeFromRegistry(c, context.getContext());

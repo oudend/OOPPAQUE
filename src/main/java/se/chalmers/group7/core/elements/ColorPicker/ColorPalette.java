@@ -13,7 +13,7 @@ import se.chalmers.group7.core.workspace.WorkspaceManager;
  * Represents a palette of selectable colors from {@link OopaqueColor}. Selecting a color changes
  * the active color of the associated workspace.
  */
-public class ColorPalette extends BoxBlock {
+class ColorPalette extends BoxBlock {
   private static final int SWATCH_SIDE = 24;
   private static final int MARGIN_SIZE = 1;
   private static final int ROW_HEIGHT = (2 * SWATCH_SIDE + UiValues.DEFAULT_BORDER_SIZE) / 2;

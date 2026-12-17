@@ -7,7 +7,6 @@ import se.chalmers.group7.core.elements.ActionPanel.ActionPanel;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
-import se.chalmers.group7.core.elements.BoxBlock.PropagationStrategy;
 import se.chalmers.group7.core.elements.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.core.elements.CanvasBlock.CanvasBlock;
 import se.chalmers.group7.core.elements.ColorPicker.ColorPicker;
@@ -20,7 +19,6 @@ import se.chalmers.group7.core.elements.ToolBar.ToolBar;
 import se.chalmers.group7.core.elements.ToolSettings.ToolSettings;
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
-import se.chalmers.group7.core.registries.ContextlessRecursiveRegistry;
 import se.chalmers.group7.core.rendering.Camera;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceFactory;
@@ -38,9 +36,6 @@ public class App {
   private LayoutLayer popupLayer;
 
   private final WorkspaceManager workspaceManager;
-
-  private final ContextlessRecursiveRegistry<LayoutBlock> layoutObservation =
-      new ContextlessRecursiveRegistry<>("Layout-Observer");
 
   public App(int width, int height, boolean debug) {
     NativeFileDialogs.initialize();
@@ -63,10 +58,6 @@ public class App {
     SetTargetFPS(60);
 
     initializeLayout();
-
-    // should probably be move somewhere else
-    // this is just for a quick example
-    layoutObservation.register(BoxBlock.class, new PropagationStrategy<>());
   }
 
   private void initializeLayout() {
@@ -162,7 +153,6 @@ public class App {
   public void run() {
     while (!WindowShouldClose()) {
       layoutManager.update();
-      layoutObservation.dispatch(root);
     }
     NativeFileDialogs.dispose();
     CloseWindow();

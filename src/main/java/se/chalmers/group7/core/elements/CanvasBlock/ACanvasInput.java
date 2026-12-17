@@ -160,31 +160,7 @@ public class ACanvasInput implements Action {
     panWithSpace();
 
     if (!isSpaceDown) {
-      if (IsKeyPressed(KEY_B)) {
-        workspace.selectTool(ToolID.BRUSH);
-      } else if (IsKeyPressed(KEY_E)) {
-        workspace.selectTool(ToolID.ERASER);
-      } else if (IsKeyPressed(KEY_H)) {
-        workspace.selectTool(ToolID.PAN);
-      } else if (IsKeyPressed(KEY_G)) {
-        workspace.selectTool(ToolID.PAINT_BUCKET);
-      } else if (IsKeyPressed(KEY_L)) {
-        workspace.selectTool(ToolID.LINE);
-      } else if (IsKeyPressed(KEY_V)) {
-        workspace.selectTool(ToolID.MOVE);
-      } else if (IsKeyPressed(KEY_R)) {
-        canvas.resetView();
-      } else if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_S)) {
-        saveFile();
-      } else if (IsKeyPressed(KEY_U)) {
-        addImage();
-      } else if (IsKeyPressed(KEY_O)) {
-        try {
-          WorkspaceFile.saveWorkspace(workspace.getData());
-        } catch (IOException e) {
-          e.printStackTrace();
-        }
-      } else if (IsKeyPressed(KEY_L)) {
+      if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_L)) {
         try {
           WorkspaceData data = WorkspaceFile.loadWorkspace();
 
@@ -198,6 +174,31 @@ public class ACanvasInput implements Action {
           e.printStackTrace();
           //        throw new RuntimeException(e);
         }
+      } else if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_S)) {
+        try {
+          WorkspaceFile.saveWorkspace(workspace.getData());
+        } catch (IOException e) {
+          e.printStackTrace();
+        }
+      } else if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_I)) {
+        addImage();
+      } else if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_E)) {
+        saveFile();
+
+      } else if (IsKeyPressed(KEY_B)) {
+        workspace.selectTool(ToolID.BRUSH);
+      } else if (IsKeyPressed(KEY_E)) {
+        workspace.selectTool(ToolID.ERASER);
+      } else if (IsKeyPressed(KEY_G)) {
+        workspace.selectTool(ToolID.PAINT_BUCKET);
+      } else if (IsKeyPressed(KEY_L)) {
+        workspace.selectTool(ToolID.LINE);
+      } else if (IsKeyPressed(KEY_H)) {
+        workspace.selectTool(ToolID.PAN);
+      } else if (IsKeyPressed(KEY_V)) {
+        workspace.selectTool(ToolID.MOVE);
+      } else if (IsKeyPressed(KEY_R)) {
+        canvas.resetView();
       }
     }
 

@@ -14,24 +14,26 @@ import se.chalmers.group7.core.elements.TextBlock.TextBlock;
 public class HelpPopup extends LayoutLayer {
 
   private static final String[] commandStrings = {
+    "B - Brush",
+    "E - Eraser",
+    "G - Fill bucket",
+    "L - Line",
+    "H or Hold space + drag - Pan",
+    "V - Move",
+    "------------------------------",
     "W - Increase drawing radius",
     "S - Decrease drawing radius",
     "D - Increase opacity",
     "A - Decrease opacity",
-    "B - Brush",
-    "E - Eraser",
-    "L - Line",
-    "H - Pan",
-    "G - Fill",
-    "V - Move",
     "R - Reset View",
-    "Ctrl + S - export image",
-    "U - import image",
-    "O - Save workspace",
-    "L - Load workspace",
-    "Ctrl + Z - undo changes",
-    "Ctrl + Y - redo changes",
-    "Arrow down/up while hovering layers - layer reordering"
+    "------------------------------",
+    "Ctrl + Z - Undo changes",
+    "Ctrl + Y - Redo changes",
+    "Ctrl + L - Load workspace",
+    "Ctrl + S - Save workspace",
+    "Ctrl + I - Import image",
+    "Ctrl + E - Export image",
+    "Arrow up/down while hovering layers - Reorder selected layer"
   };
 
   private static final int fontSize = 24;

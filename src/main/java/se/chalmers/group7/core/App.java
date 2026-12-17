@@ -46,6 +46,7 @@ public class App {
     this.height = height;
 
     InitWindow(this.width, this.height, "Demo");
+    SetExitKey(KEY_NULL);
 
     int workspaceWidth = 1920; // width - 40;//1920;F
     int workspaceHeight = 1080; // height-99;//
@@ -79,6 +80,18 @@ public class App {
             public void executeAction(Input input) {
               if (IsKeyDown(KEY_M)) {
                 rlCheckErrors();
+              }
+            }
+          });
+
+      root.addAction(
+          new Action() {
+            @Override
+            public void executeAction(Input input) {
+              if (IsKeyPressed(KEY_TAB)) {
+                layoutManager.setDebug(true);
+              } else if (IsKeyReleased(KEY_TAB)) {
+                layoutManager.setDebug(false);
               }
             }
           });

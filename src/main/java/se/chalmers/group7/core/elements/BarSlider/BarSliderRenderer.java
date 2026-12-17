@@ -3,6 +3,7 @@ package se.chalmers.group7.core.elements.BarSlider;
 import static com.raylib.Colors.WHITE;
 import static com.raylib.Raylib.*;
 
+import se.chalmers.group7.core.layout.Bounds;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 import se.chalmers.group7.core.registries.rendering.RenderStrategy;
 
@@ -19,29 +20,19 @@ public class BarSliderRenderer implements RenderStrategy<BarSlider> {
    */
   @Override
   public void execute(BarSlider slider, RenderContext context) {
+    Bounds bounds = context.getContext().storedBounds().get(slider);
+
     int width = slider.getWidth();
     int height = slider.getHeight();
     // addPosX = Math.clamp((int) xPos, topLeftX, topLeftX + width - (int)
     // sliderButton.width());
-    int currPos = context.getContext().xPos() + slider.addPosX;
+    int currPos = bounds.x() + slider.addPosX;
 
-    DrawRectangle(
-        context.getContext().xPos(),
-        context.getContext().yPos(),
-        width,
-        height,
-        slider.sliderColor);
-    DrawRectangleRec(
-        slider.sliderButton.x(currPos).y(context.getContext().yPos()), slider.buttonColor);
+    DrawRectangle(bounds.x(), bounds.y(), width, height, slider.sliderColor);
+    DrawRectangleRec(slider.sliderButton.x(currPos).y(bounds.y()), slider.buttonColor);
     if (slider.sliderOutline) {
       DrawRectangleLinesEx(
-          new Rectangle()
-              .x(context.getContext().xPos())
-              .y(context.getContext().yPos())
-              .width(width)
-              .height(height),
-          1,
-          WHITE);
+          new Rectangle().x(bounds.x()).y(bounds.y()).width(width).height(height), 1, WHITE);
     }
   }
 }

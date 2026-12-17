@@ -1,7 +1,5 @@
 package se.chalmers.group7.core.tools;
 
-import static com.raylib.Raylib.GetFrameTime;
-
 import java.util.Collections;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.operations.OperationManager;
@@ -36,7 +34,7 @@ public class PanningTool implements Tool {
       onPointerUp();
     }
 
-    if ((input.deltaX() * input.deltaX() + input.deltaY() * input.deltaY()) > GetFrameTime()) {
+    if ((input.deltaX() * input.deltaX() + input.deltaY() * input.deltaY()) > input.frameTime()) {
       onPointerMove(input.xPos(), input.yPos());
     }
   }

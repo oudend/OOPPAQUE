@@ -11,7 +11,8 @@ import se.chalmers.group7.core.registries.RecursiveRegistry;
  * @see InputHandlingStrategy
  * @see Input
  */
-public class InputHandlingRegistry extends RecursiveRegistry<LayoutBlock, Input, InputContext> {
+public class InputHandlingRegistry
+    extends RecursiveRegistry<LayoutBlock, InputContext, InputStrategyContext> {
   /**
    * Creates an input handling strategy registry with a named logger.
    *
@@ -25,10 +26,10 @@ public class InputHandlingRegistry extends RecursiveRegistry<LayoutBlock, Input,
    * {@inheritDoc}
    *
    * @param c The base context.
-   * @return Wrapped {@link InputContext}.
+   * @return Wrapped {@link InputStrategyContext}.
    */
   @Override
-  protected InputContext createContext(Input c) {
-    return new InputContext(c, this::dispatch);
+  protected InputStrategyContext createContext(InputContext c) {
+    return new InputStrategyContext(c, this::dispatch, this::dispatchAs);
   }
 }

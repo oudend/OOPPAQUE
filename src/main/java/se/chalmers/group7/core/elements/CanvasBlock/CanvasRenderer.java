@@ -4,6 +4,7 @@ import static com.raylib.Colors.WHITE;
 import static com.raylib.Raylib.*;
 
 import com.raylib.Raylib;
+import se.chalmers.group7.core.layout.Bounds;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
 import se.chalmers.group7.core.registries.rendering.RenderStrategy;
 
@@ -20,6 +21,8 @@ public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
    */
   @Override
   public void execute(CanvasBlock canvas, RenderContext context) {
+    Bounds bounds = context.getContext().storedBounds().get(canvas);
+
     canvas.render();
     Texture texture = canvas.getRenderer().getTexture();
     if (texture == null) return;
@@ -31,10 +34,6 @@ public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
             .width((float) canvas.getWidth())
             .height((float) -canvas.getHeight());
 
-    DrawTextureRec(
-        texture,
-        srcRect,
-        new Vector2().x(context.getContext().xPos()).y(context.getContext().yPos()),
-        WHITE);
+    DrawTextureRec(texture, srcRect, new Vector2().x(bounds.x()).y(bounds.y()), WHITE);
   }
 }

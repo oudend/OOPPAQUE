@@ -11,7 +11,7 @@ import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlock;
 import se.chalmers.group7.core.elements.TextBoxBlock.TextBoxBlockProperties;
 import se.chalmers.group7.core.elements.UiValues;
 
-public class ColorSliders extends BoxBlock {
+class ColorSliders extends BoxBlock {
   //  private static final int PADDING = 12;
   //  private static final int SLIDER_GAP = 15;
 

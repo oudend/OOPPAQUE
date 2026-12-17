@@ -27,7 +27,8 @@ public class RecursiveRegistryTest {
 
   private static class NodeContext extends RegistryContext<Node, List<String>> {
     NodeContext(List<String> list, java.util.function.BiConsumer<Node, List<String>> dispatcher) {
-      super(list, dispatcher);
+      // maybe should make tests using typedDispatcher
+      super(list, dispatcher, null);
     }
   }
 

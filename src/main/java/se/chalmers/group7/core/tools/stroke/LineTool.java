@@ -38,7 +38,7 @@ public class LineTool extends StrokeTool {
 
   /** redraws the whole line, don't update previousX and previousY. */
   @Override
-  protected void drawStroke(int x, int y) {
+  protected void drawStroke(float x, float y) {
     strokeCanvas.clear();
     drawLine(x, y);
   }

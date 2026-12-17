@@ -12,9 +12,6 @@ import se.chalmers.group7.core.elements.TextBlock.TextBlock;
 import se.chalmers.group7.core.observer.Observer;
 
 public class LayerSettings extends BoxBlock {
-
-  private final Observer observer = new Observer();
-
   /**
    * Constructs an empty box block with the given properties and dimensions.
    *

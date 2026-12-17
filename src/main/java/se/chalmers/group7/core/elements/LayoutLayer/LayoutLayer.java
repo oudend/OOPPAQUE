@@ -6,7 +6,7 @@ import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 
 /**
  * Represents an independently rendered layer containing a root layout block. Each layer has its own
- * position, dimensions, and rendering canvas.
+ * position and dimensions.
  *
  * @see LayoutLayerRenderer
  * @see LayoutLayerInput
@@ -15,7 +15,6 @@ public class LayoutLayer extends LayoutBlock {
   final int xPos;
   final int yPos;
 
-  RenderTexture canvas;
   LayoutBlock root;
 
   /**
@@ -33,17 +32,7 @@ public class LayoutLayer extends LayoutBlock {
     this.xPos = xPos;
     this.yPos = yPos;
 
-    this.canvas = LoadRenderTexture(width, height);
     this.root = root;
-  }
-
-  /**
-   * Returns the render texture associated with the layer.
-   *
-   * @return The rendering canvas.
-   */
-  RenderTexture getCanvas() {
-    return canvas;
   }
 
   /**
@@ -53,12 +42,6 @@ public class LayoutLayer extends LayoutBlock {
    */
   LayoutBlock getRoot() {
     return root;
-  }
-
-  @Override
-  public void poll() {
-    super.poll();
-    root.poll();
   }
 
   /**

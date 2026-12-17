@@ -117,6 +117,8 @@ public class ColorPicker extends BoxBlock {
     addChild(new ColorPalette(workspaceManager, innerWidth, PALETTE_HEIGHT));
     addChild(new Spacer(innerWidth, UiValues.SPACING_SMALL));
     addChild(colorWheel);
+
+    colorChanged(activeColor.get());
   }
 
   private static boolean sameRgba(Raylib.Color a, Raylib.Color b) {

@@ -19,7 +19,7 @@ public class Eraser extends StrokeTool {
   ToolSettings settings =
       new ToolSettings(
           List.of(
-              new BoundedFloatSetting(CommonStrokeSettings.SIZE, 20f, 1f, 100f),
+              new BoundedFloatSetting(CommonStrokeSettings.SIZE, 20f, .75f, 500f),
               new BoundedFloatSetting(CommonStrokeSettings.OPACITY, 1f, 0f, 1f)));
 
   public Eraser(OperationManager operationManager, LayerManager layerManager, Camera camera) {

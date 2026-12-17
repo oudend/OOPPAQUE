@@ -2,8 +2,10 @@ package se.chalmers.group7.core.elements.BoxBlock;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.input.Input;
+import se.chalmers.group7.core.layout.Bounds;
 
 /**
  * A container block that arranges child layout blocks sequentially along a horizontal or vertical
@@ -121,23 +123,6 @@ public class BoxBlock extends LayoutBlock {
   }
 
   /**
-   * Determines whether a position lies strictly within the inner bounds of the box, excluding its
-   * margin and border.
-   *
-   * <p>The inner bounds include the padding area. Positions on the boundary itself are excluded.
-   *
-   * @param xPos The horizontal position relative to this block.
-   * @param yPos The vertical position relative to this block.
-   * @return {@code true} if the position is within the inner bounds.
-   */
-  boolean isInInnerBounds(int xPos, int yPos) {
-    return xPos > properties.getMarginX() + properties.getBorderSize()
-        && yPos > properties.getMarginY() + properties.getBorderSize()
-        && xPos < width - (properties.getMarginX() + properties.getBorderSize())
-        && yPos < height - (properties.getMarginY() + properties.getBorderSize());
-  }
-
-  /**
    * Returns the number of child blocks.
    *
    * @return The number of children.
@@ -185,15 +170,16 @@ public class BoxBlock extends LayoutBlock {
    *
    * @return The list of child blocks.
    */
-  protected List<LayoutBlock> getChildren() {
+  public List<LayoutBlock> getChildren() {
     return children;
   }
 
-  @Override
-  public void poll() {
-    super.poll();
-    for (LayoutBlock child : children) {
-      child.poll();
-    }
+  Bounds contentBounds(Map<LayoutBlock, Bounds> storedBounds) {
+    Bounds bounds = storedBounds.get(this);
+    return new Bounds(
+        bounds.x() + getProperties().getMarginX(),
+        bounds.y() + getProperties().getMarginY(),
+        bounds.width() - 2 * getProperties().getMarginX(),
+        bounds.height() - 2 * getProperties().getMarginY());
   }
 }

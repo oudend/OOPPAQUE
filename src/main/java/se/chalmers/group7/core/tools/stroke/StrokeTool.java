@@ -1,7 +1,6 @@
 package se.chalmers.group7.core.tools.stroke;
 
 import static com.raylib.Raylib.ColorAlpha;
-import static com.raylib.Raylib.GetFrameTime;
 
 import com.raylib.Raylib;
 import java.util.Map;
@@ -10,6 +9,7 @@ import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 import se.chalmers.group7.core.input.Input;
+import se.chalmers.group7.core.input.InputType;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.operations.CanvasDrawOperation;
@@ -28,8 +28,8 @@ public abstract class StrokeTool implements Tool {
   private boolean pointerDown = false;
   protected Canvas strokeCanvas;
 
-  int previousX = 0;
-  int previousY = 0;
+  float previousX = 0;
+  float previousY = 0;
 
   StrokePreviewOverlay overlay = new StrokePreviewOverlay(this);
 
@@ -43,38 +43,47 @@ public abstract class StrokeTool implements Tool {
 
   @Override
   public void onInput(Input input) {
+    if (input.type() == InputType.previous) return;
+
+    setCursorPosition(input.xPos(), input.yPos());
+
+    if (input.type() != InputType.hold) return;
+
     if (input.mouseLeft().down()) {
       onPointerDown(input.xPos(), input.yPos());
-    }
-
-    if (input.mouseLeft().released()) {
+      if (input.mouseLeft().released()) onPointerUp();
+    } else if (input.mouseLeft().released()) {
       onPointerUp();
-    }
-
-    if ((input.deltaX() * input.deltaX() + input.deltaY() * input.deltaY()) > GetFrameTime()) {
+    } else if (input.mouseLeft().hold()
+        && (input.deltaX() * input.deltaX() + input.deltaY() * input.deltaY())
+            > input.frameTime()) {
       onPointerMove(input.xPos(), input.yPos());
     }
   }
 
-  public void onPointerDown(int x, int y) {
-    if (pointerDown) onPointerUp();
+  /** Updates the cursor preview without drawing or otherwise modifying a stroke. */
+  public void setCursorPosition(float x, float y) {
+    overlay.setMousePosition(new Raylib.Vector2().x(x).y(y));
+  }
 
-    pointerDown = true;
+  public void onPointerDown(float x, float y) {
+    if (pointerDown) onPointerUp();
 
     Optional<Layer> activeLayer = layerManager.getActiveLayer();
 
     if (activeLayer.isEmpty()) return;
 
+    pointerDown = true;
     strokeCanvas = new RaylibCanvas(activeLayer.get().getWidth(), activeLayer.get().getHeight());
 
     Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer.get(), x, y);
-    previousX = (int) layerCoords.x();
-    previousY = (int) layerCoords.y();
+    previousX = layerCoords.x();
+    previousY = layerCoords.y();
     drawStroke(previousX, previousY);
   }
 
-  public void onPointerMove(int x, int y) {
-    overlay.setMousePosition(new Raylib.Vector2().x(x).y(y));
+  public void onPointerMove(float x, float y) {
+    setCursorPosition(x, y);
 
     if (!pointerDown) return;
 
@@ -84,7 +93,7 @@ public abstract class StrokeTool implements Tool {
 
     Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer.get(), x, y);
 
-    drawStroke((int) layerCoords.x(), (int) layerCoords.y());
+    drawStroke(layerCoords.x(), layerCoords.y());
   }
 
   public void onPointerUp() {
@@ -92,15 +101,17 @@ public abstract class StrokeTool implements Tool {
 
     Optional<Canvas> activeCanvas = layerManager.getActiveCanvas();
 
-    if (activeCanvas.isEmpty()) return;
+    pointerDown = false;
+    if (activeCanvas.isEmpty()) {
+      strokeCanvas.clear();
+      return;
+    }
 
     Operation operation =
         new CanvasDrawOperation(
             activeCanvas.get(), getStrokeParams().drawBlendMode(), strokeCanvas.getTexture());
 
     operationManager.addOperation(operation);
-
-    pointerDown = false;
 
     strokeCanvas.clear();
   }
@@ -134,7 +145,7 @@ public abstract class StrokeTool implements Tool {
     return ColorAlpha(getStrokeParams().color(), getStrokeParams().opacity());
   }
 
-  protected void drawStroke(int x, int y) {
+  protected void drawStroke(float x, float y) {
     float radius = getStrokeParams().size();
 
     strokeCanvas.drawCircle(
@@ -153,7 +164,7 @@ public abstract class StrokeTool implements Tool {
     previousY = y;
   }
 
-  void drawLine(int x, int y) {
+  void drawLine(float x, float y) {
     float radius = getStrokeParams().size();
 
     // explicitly uses REPLACE instead of "getBlendingMode()" - otherwise eraser doesn't work

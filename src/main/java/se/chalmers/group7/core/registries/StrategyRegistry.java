@@ -31,7 +31,7 @@ public class StrategyRegistry<T, C> {
    * @param name Registry name used to identify its log messages.
    */
   public StrategyRegistry(String name) {
-    logger = Logger.getLogger(StrategyRegistry.class.getName() + "." + name);
+    logger = Logger.getLogger("[" + name + "]");
   }
 
   /**
@@ -70,6 +70,18 @@ public class StrategyRegistry<T, C> {
   }
 
   /**
+   * Executes the strategy corresponding to the specified type.
+   *
+   * @param type The type to resolve a strategy for.
+   * @param m The object to act upon.
+   * @param c The execution context.
+   * @param <M> The type to dispatch as.
+   */
+  public <M extends T> void execute(Class<M> type, M m, C c) {
+    getStrategy(type).execute(m, c);
+  }
+
+  /**
    * Resolves the strategy for the given type, using a cached strategy if available.
    *
    * <p>If no strategy is registered for the exact type, traverses its superclass hierarchy until a
@@ -91,7 +103,7 @@ public class StrategyRegistry<T, C> {
       if (strategy != null) {
         // log a warning if the object has no explicitly registered strategy
         if (currentType != type) {
-          logger.warning(
+          logger.info(
               "No operation registered for "
                   + type.getSimpleName()
                   + ". Falling back to "

@@ -38,7 +38,7 @@ public class HelpButton extends BoxBlock {
                         .setBorderColor(BLACK)
                         .setBorderSize(2)
                         .setPaddingX(20)
-                        .setPaddingY(20))
+                        .setPaddingY(15))
                 .setFontSize(25)
                 .setTextColor(BLACK),
             width - 24,

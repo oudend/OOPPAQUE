@@ -112,7 +112,7 @@ public class RaylibCanvas implements Canvas {
   }
 
   @Override
-  public void drawCircle(int x, int y, float radius, Color color, BlendingMode blendingMode) {
+  public void drawCircle(float x, float y, float radius, Color color, BlendingMode blendingMode) {
     TextureMode.begin(renderTexture);
     applyBlendMode(blendingMode);
     DrawCircleV(new Vector2().x(x).y(y), radius, color);
@@ -122,10 +122,10 @@ public class RaylibCanvas implements Canvas {
 
   @Override
   public void drawLine(
-      int startX,
-      int startY,
-      int endX,
-      int endY,
+      float startX,
+      float startY,
+      float endX,
+      float endY,
       float diameter,
       Color color,
       BlendingMode blendingMode) {

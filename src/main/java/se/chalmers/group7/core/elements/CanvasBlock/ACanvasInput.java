@@ -11,6 +11,7 @@ import java.util.List;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 import se.chalmers.group7.core.elements.CanvasBlock.utils.WorkspaceFile;
 import se.chalmers.group7.core.input.Action;
+import se.chalmers.group7.core.input.Button;
 import se.chalmers.group7.core.input.Input;
 import se.chalmers.group7.core.layers.PixelLayer;
 import se.chalmers.group7.core.rendering.Camera;
@@ -18,6 +19,7 @@ import se.chalmers.group7.core.tools.Tool;
 import se.chalmers.group7.core.tools.ToolID;
 import se.chalmers.group7.core.tools.settings.ToolSettings;
 import se.chalmers.group7.core.tools.stroke.CommonStrokeSettings;
+import se.chalmers.group7.core.tools.stroke.StrokeTool;
 import se.chalmers.group7.core.workspace.Workspace;
 import se.chalmers.group7.core.workspace.WorkspaceData;
 import se.chalmers.group7.utils.NativeFileDialogs;
@@ -29,7 +31,10 @@ import se.chalmers.group7.utils.NativeFileDialogs;
  * @see Workspace
  */
 public class ACanvasInput implements Action {
+  private static final Button INACTIVE = new Button(false, false, false);
+
   private final CanvasBlock canvas;
+  private boolean cursorOverCanvas = false;
 
   // for using pan tool by holding space
   private boolean isSpaceDown = false;
@@ -137,112 +142,158 @@ public class ACanvasInput implements Action {
     // perfect zoom to contain at least exactly 1 pixel in the canvas, accounting for aspect ratio
     float maxZoom = Math.min(canvas.getWidth(), canvas.getHeight());
 
+    float zoomFactor = (float) Math.pow(1.1f, delta);
+
     camera.zoomAt(
         (canvas.getWidth()) / 2f,
         (canvas.getHeight()) / 2f,
         Math.clamp( // multiplied by camera.getZoom() so the zoom appears linear visually.
-            camera.getZoom() + delta * 0.1f * camera.getZoom(), minZoom, maxZoom));
-
-    // right now this is the only way to update the screen, it is not happening on an
-    // interval.
-    // but rather every time the input changes, it works for now at least.
-
-    // the reason it is not happening on an interval is because raylib does not support nested
-    // rendering to textures so the rendering needs to be handled outside of the canvas:s draw()
-    // function. In the future this will probably be fixed by introducing a stack based api for
-    // texture handling and so this is just a temporary solution.
+            camera.getZoom() * zoomFactor, minZoom, maxZoom));
   }
 
   @Override
   public void executeAction(Input input) {
-    Workspace workspace = canvas.getWorkspace();
+    switch (input.type()) {
+      case normal -> {
+        cursorOverCanvas = true;
+        handleKeyboardInput(input);
 
-    panWithSpace();
+        // Presses, drags and releases are delivered separately to captured targets.
+        if (!hasMouseButtonInput(input)) {
+          canvas.getWorkspace().handleToolInput(input);
+        }
+        updateCursor(input);
+
+        if (input.scroll() != 0) {
+          modifyZoom(input.scroll());
+        }
+      }
+      case hold -> {
+        canvas.getWorkspace().handleToolInput(input);
+        updateCursor(input);
+      }
+      case previous -> {
+        // A subsequent normal event will restore the cursor if this canvas is still hovered.
+        cursorOverCanvas = false;
+        resetCursor();
+      }
+    }
+  }
+
+  private boolean hasMouseButtonInput(Input input) {
+    return isActive(input.mouseLeft())
+        || isActive(input.mouseRight())
+        || isActive(input.mouseMiddle());
+  }
+
+  private boolean isActive(Button button) {
+    return button.down() || button.hold() || button.released();
+  }
+
+  private void updateCursor(Input input) {
+    if (canvas.getWorkspace().getActiveTool() instanceof StrokeTool strokeTool) {
+      if (cursorOverCanvas) {
+        strokeTool.setCursorPosition(input.xPos(), input.yPos());
+      } else {
+        resetCursor();
+      }
+    }
+  }
+
+  private void resetCursor() {
+    if (canvas.getWorkspace().getActiveTool() instanceof StrokeTool strokeTool) {
+      strokeTool.setCursorPosition(canvas.getWidth() / 2, canvas.getHeight() / 2);
+    }
+  }
+
+  private Button key(Input input, int keyCode) {
+    return input.keys().getOrDefault(keyCode, INACTIVE);
+  }
+
+  private void handleKeyboardInput(Input input) {
+    Workspace workspace = canvas.getWorkspace();
+    boolean control = key(input, KEY_LEFT_CONTROL).hold();
+
+    panWithSpace(key(input, KEY_SPACE));
 
     if (!isSpaceDown) {
-      if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_L)) {
+      if (control && key(input, KEY_E).down()) {
+        saveFile();
+      } else if (control && key(input, KEY_L).down()) {
         try {
           WorkspaceData data = WorkspaceFile.loadWorkspace();
 
           if (data == null) throw new IOException("no data loaded");
 
-          // probably this should be handled by some object that is above both canvas and
-          // ACanvasInput
-          // for instance App but App is very WIP anyways.
           canvas.setWorkspaceData(data);
         } catch (IOException e) {
           e.printStackTrace();
-          //        throw new RuntimeException(e);
         }
-      } else if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_S)) {
+      } else if (key(input, KEY_B).down()) {
+        workspace.selectTool(ToolID.BRUSH);
+      } else if (key(input, KEY_E).down()) {
+        workspace.selectTool(ToolID.ERASER);
+      } else if (key(input, KEY_H).down()) {
+        workspace.selectTool(ToolID.PAN);
+      } else if (key(input, KEY_G).down()) {
+        workspace.selectTool(ToolID.PAINT_BUCKET);
+      } else if (key(input, KEY_L).down()) {
+        workspace.selectTool(ToolID.LINE);
+      } else if (key(input, KEY_V).down()) {
+        workspace.selectTool(ToolID.MOVE);
+      } else if (key(input, KEY_R).down()) {
+        canvas.resetView();
+      } else if (control && key(input, KEY_I).down()) {
+        addImage();
+      } else if (control && key(input, KEY_S).down()) {
         try {
           WorkspaceFile.saveWorkspace(workspace.getData());
         } catch (IOException e) {
           e.printStackTrace();
         }
-      } else if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_I)) {
-        addImage();
-      } else if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_E)) {
-        saveFile();
-
-      } else if (IsKeyPressed(KEY_B)) {
-        workspace.selectTool(ToolID.BRUSH);
-      } else if (IsKeyPressed(KEY_E)) {
-        workspace.selectTool(ToolID.ERASER);
-      } else if (IsKeyPressed(KEY_G)) {
-        workspace.selectTool(ToolID.PAINT_BUCKET);
-      } else if (IsKeyPressed(KEY_L)) {
-        workspace.selectTool(ToolID.LINE);
-      } else if (IsKeyPressed(KEY_H)) {
-        workspace.selectTool(ToolID.PAN);
-      } else if (IsKeyPressed(KEY_V)) {
-        workspace.selectTool(ToolID.MOVE);
-      } else if (IsKeyPressed(KEY_R)) {
-        canvas.resetView();
       }
     }
 
+    // Loading a workspace can replace the original instance.
+    workspace = canvas.getWorkspace();
+
     Tool activeTool = workspace.getActiveTool();
-
-    float modifier = GetFrameTime();
-
     ToolSettings settings = activeTool.getSettings();
+    float modifier = input.frameTime();
 
-    if (IsKeyDown(KEY_W)) {
-      settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size + 40f * modifier);
-    } else if (IsKeyDown(KEY_S)) {
-      settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size - 40f * modifier);
+    if (!control) {
+      if (key(input, KEY_W).hold()) {
+        settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size + 40f * modifier);
+      } else if (key(input, KEY_S).hold()) {
+        settings.updateSettingIfExists(CommonStrokeSettings.SIZE, size -> size - 40f * modifier);
+      }
+
+      if (key(input, KEY_D).hold()) {
+        settings.updateSettingIfExists(
+            CommonStrokeSettings.OPACITY, opacity -> opacity + 0.75f * modifier);
+      } else if (key(input, KEY_A).hold()) {
+        settings.updateSettingIfExists(
+            CommonStrokeSettings.OPACITY, opacity -> opacity - 0.75f * modifier);
+      }
     }
 
-    if (IsKeyDown(KEY_D)) {
-      settings.updateSettingIfExists(
-          CommonStrokeSettings.OPACITY, opacity -> opacity + 0.75f * modifier);
-    } else if (IsKeyDown(KEY_A)) {
-      settings.updateSettingIfExists(
-          CommonStrokeSettings.OPACITY, opacity -> opacity - 0.75f * modifier);
-    }
-
-    workspace.handleToolInput(input);
-
-    if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_Z)) {
+    if (control && key(input, KEY_Z).down()) {
       workspace.undo();
     }
 
-    if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_Y)) {
+    if (control && key(input, KEY_Y).down()) {
       workspace.redo();
     }
-
-    modifyZoom(GetMouseWheelMoveV().y() + GetMouseWheelMoveV().x());
   }
 
-  private void panWithSpace() {
-    if (!isSpaceDown && IsKeyPressed(KEY_SPACE)) {
+  private void panWithSpace(Button space) {
+    if (!isSpaceDown && space.hold()) {
       isSpaceDown = true;
       toolBeforePan = canvas.getWorkspace().getActiveToolId();
       canvas.getWorkspace().selectTool("pan");
     }
 
-    if (isSpaceDown && IsKeyReleased(KEY_SPACE)) {
+    if (isSpaceDown && !space.hold()) {
       isSpaceDown = false;
       canvas.getWorkspace().selectTool(toolBeforePan);
     }

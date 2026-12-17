@@ -36,4 +36,8 @@ public abstract class RecursiveRegistry<T, C, R extends RegistryContext<T, C>>
   public void dispatch(T t, C c) {
     this.execute(t, createContext(c));
   }
+
+  public <M extends T> void dispatchAs(Class<M> type, M m, C c) {
+    this.execute(type, m, createContext(c));
+  }
 }

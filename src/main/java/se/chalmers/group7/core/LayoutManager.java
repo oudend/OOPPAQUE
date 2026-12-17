@@ -53,8 +53,8 @@ public class LayoutManager {
   public void update() {
     BeginDrawing();
     layoutComputer.compute(layers);
-    layoutComposer.draw(layers, layoutComputer.getStoredBounds());
-    inputManager.checkInput(layers, layoutComputer.getStoredBounds());
+    layoutComposer.draw(layers, layoutComputer.getStoredBounds()::get);
+    inputManager.checkInput(layers, layoutComputer.getStoredBounds()::get);
     for (LayoutLayer layer : layers) {
       layoutObservation.dispatch(layer);
     }

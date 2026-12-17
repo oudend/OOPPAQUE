@@ -9,6 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockInput;
 import se.chalmers.group7.core.elements.ColorPicker.ColorWheel.ColorWheel;
@@ -47,10 +48,10 @@ public class InputManager {
    * @param layers The UI layers.
    * @param storedBounds The computed bounds.
    */
-  public void checkInput(List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
+  public void checkInput(List<LayoutLayer> layers, Function<LayoutBlock, Bounds> getStoredBounds) {
     Input input = getInput();
     Position currentPosition = new Position(input.globalX(), input.globalY());
-    LayoutLayer currentLayer = findLayer(currentPosition, layers, storedBounds);
+    LayoutLayer currentLayer = findLayer(currentPosition, layers, getStoredBounds);
     Target currentTarget = currentLayer == null ? null : new Target(currentLayer, currentPosition);
 
     updateHeldTarget(MOUSE_BUTTON_LEFT, input.mouseLeft(), currentTarget);
@@ -62,14 +63,14 @@ public class InputManager {
           previousTarget,
           withDispatchPosition(input, InputType.previous, previousTarget.position()),
           layers,
-          storedBounds);
+          getStoredBounds);
     }
 
-    dispatchInput(currentTarget, input, layers, storedBounds);
+    dispatchInput(currentTarget, input, layers, getStoredBounds);
 
-    heldTargets.values().removeIf(target -> !isAvailable(target, layers, storedBounds));
+    heldTargets.values().removeIf(target -> !isAvailable(target, layers, getStoredBounds));
     for (Target target : new LinkedHashSet<>(heldTargets.values())) {
-      dispatchInput(target, withHeldTarget(input, target), layers, storedBounds);
+      dispatchInput(target, withHeldTarget(input, target), layers, getStoredBounds);
     }
 
     // Keep a captured target until its release has been dispatched.
@@ -81,25 +82,28 @@ public class InputManager {
   }
 
   private LayoutLayer findLayer(
-      Position position, List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
+      Position position, List<LayoutLayer> layers, Function<LayoutBlock, Bounds> getStoredBounds) {
     for (LayoutLayer layer : layers.reversed()) {
-      Bounds bounds = storedBounds.get(layer);
+      Bounds bounds = getStoredBounds.apply(layer);
       if (bounds != null && bounds.isInside(position.x(), position.y())) return layer;
     }
     return null;
   }
 
   private boolean isAvailable(
-      Target target, List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
+      Target target, List<LayoutLayer> layers, Function<LayoutBlock, Bounds> getStoredBounds) {
     return target != null
         && layers.contains(target.layer())
-        && storedBounds.get(target.layer()) != null;
+        && getStoredBounds.apply(target.layer()) != null;
   }
 
   private void dispatchInput(
-      Target target, Input input, List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
-    if (!isAvailable(target, layers, storedBounds)) return;
-    registry.dispatch(target.layer(), new InputContext(input, storedBounds));
+      Target target,
+      Input input,
+      List<LayoutLayer> layers,
+      Function<LayoutBlock, Bounds> getStoredBounds) {
+    if (!isAvailable(target, layers, getStoredBounds)) return;
+    registry.dispatch(target.layer(), new InputContext(input, getStoredBounds));
   }
 
   private void updateHeldTarget(int button, Button state, Target currentTarget) {

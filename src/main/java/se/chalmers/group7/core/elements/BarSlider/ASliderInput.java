@@ -2,6 +2,7 @@ package se.chalmers.group7.core.elements.BarSlider;
 
 import se.chalmers.group7.core.input.Action;
 import se.chalmers.group7.core.input.Input;
+import se.chalmers.group7.core.input.InputType;
 
 /** An action that updates the selected value of a {@link BarSlider} in response to input. */
 public class ASliderInput implements Action {
@@ -37,6 +38,8 @@ public class ASliderInput implements Action {
    * @param input {@inheritDoc}
    */
   public void executeAction(Input input) {
+    if (input.type() != InputType.hold) return;
+
     slider.active = input.mouseLeft().hold();
     slider.moveSliderBar(input);
   }

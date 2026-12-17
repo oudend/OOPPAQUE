@@ -10,5 +10,12 @@ public enum Direction {
   row,
 
   /** Arranges children vertically, from top to bottom. */
-  column
+  column;
+
+  public Direction other() {
+    return switch (this) {
+      case row -> column;
+      case column -> row;
+    };
+  }
 }

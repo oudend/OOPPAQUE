@@ -1,7 +1,6 @@
 package se.chalmers.group7.core.tools.stroke;
 
 import static com.raylib.Raylib.ColorAlpha;
-import static com.raylib.Raylib.GetFrameTime;
 
 import com.raylib.Raylib;
 import java.util.Map;
@@ -10,6 +9,7 @@ import se.chalmers.group7.core.canvas.BlendingMode;
 import se.chalmers.group7.core.canvas.Canvas;
 import se.chalmers.group7.core.canvas.RaylibCanvas;
 import se.chalmers.group7.core.input.Input;
+import se.chalmers.group7.core.input.InputType;
 import se.chalmers.group7.core.layers.Layer;
 import se.chalmers.group7.core.layers.LayerManager;
 import se.chalmers.group7.core.operations.CanvasDrawOperation;
@@ -43,28 +43,37 @@ public abstract class StrokeTool implements Tool {
 
   @Override
   public void onInput(Input input) {
+    if (input.type() == InputType.previous) return;
+
+    setCursorPosition(input.xPos(), input.yPos());
+
+    if (input.type() != InputType.hold) return;
+
     if (input.mouseLeft().down()) {
       onPointerDown(input.xPos(), input.yPos());
-    }
-
-    if (input.mouseLeft().released()) {
+      if (input.mouseLeft().released()) onPointerUp();
+    } else if (input.mouseLeft().released()) {
       onPointerUp();
-    }
-
-    if ((input.deltaX() * input.deltaX() + input.deltaY() * input.deltaY()) > GetFrameTime()) {
+    } else if (input.mouseLeft().hold()
+        && (input.deltaX() * input.deltaX() + input.deltaY() * input.deltaY())
+            > input.frameTime()) {
       onPointerMove(input.xPos(), input.yPos());
     }
+  }
+
+  /** Updates the cursor preview without drawing or otherwise modifying a stroke. */
+  public void setCursorPosition(int x, int y) {
+    overlay.setMousePosition(new Raylib.Vector2().x(x).y(y));
   }
 
   public void onPointerDown(int x, int y) {
     if (pointerDown) onPointerUp();
 
-    pointerDown = true;
-
     Optional<Layer> activeLayer = layerManager.getActiveLayer();
 
     if (activeLayer.isEmpty()) return;
 
+    pointerDown = true;
     strokeCanvas = new RaylibCanvas(activeLayer.get().getWidth(), activeLayer.get().getHeight());
 
     Raylib.Vector2 layerCoords = camera.screenToLayerCoordinates(activeLayer.get(), x, y);
@@ -74,7 +83,7 @@ public abstract class StrokeTool implements Tool {
   }
 
   public void onPointerMove(int x, int y) {
-    overlay.setMousePosition(new Raylib.Vector2().x(x).y(y));
+    setCursorPosition(x, y);
 
     if (!pointerDown) return;
 
@@ -92,15 +101,17 @@ public abstract class StrokeTool implements Tool {
 
     Optional<Canvas> activeCanvas = layerManager.getActiveCanvas();
 
-    if (activeCanvas.isEmpty()) return;
+    pointerDown = false;
+    if (activeCanvas.isEmpty()) {
+      strokeCanvas.clear();
+      return;
+    }
 
     Operation operation =
         new CanvasDrawOperation(
             activeCanvas.get(), getStrokeParams().drawBlendMode(), strokeCanvas.getTexture());
 
     operationManager.addOperation(operation);
-
-    pointerDown = false;
 
     strokeCanvas.clear();
   }

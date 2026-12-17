@@ -1,24 +1,8 @@
 package se.chalmers.group7.core.registries.input;
 
-import java.util.function.BiConsumer;
+import java.util.Map;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
 import se.chalmers.group7.core.input.Input;
-import se.chalmers.group7.core.registries.RecursiveRegistry;
-import se.chalmers.group7.core.registries.RegistryContext;
+import se.chalmers.group7.core.layout.Bounds;
 
-/**
- * Context used for input handling, supporting recursive dispatches to the rendering registry.
- *
- * @see InputHandlingStrategy
- */
-public class InputContext extends RegistryContext<LayoutBlock, Input> {
-  /**
-   * Wraps an {@link Input} together with a registry dispatcher.
-   *
-   * @param input The input.
-   * @param dispatcher The registry's dispatcher (provided by {@link RecursiveRegistry}).
-   */
-  public InputContext(Input input, BiConsumer<LayoutBlock, Input> dispatcher) {
-    super(input, dispatcher);
-  }
-}
+public record InputContext(Input input, Map<LayoutBlock, Bounds> storedBounds) {}

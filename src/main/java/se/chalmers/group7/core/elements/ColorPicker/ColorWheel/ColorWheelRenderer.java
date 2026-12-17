@@ -3,6 +3,7 @@ package se.chalmers.group7.core.elements.ColorPicker.ColorWheel;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
+import se.chalmers.group7.core.layout.Bounds;
 import se.chalmers.group7.core.modes.ShaderMode;
 import se.chalmers.group7.core.registries.rendering.DrawContext;
 import se.chalmers.group7.core.registries.rendering.RenderContext;
@@ -24,8 +25,10 @@ public class ColorWheelRenderer implements RenderStrategy<ColorWheel> {
   public void execute(ColorWheel colorWheel, RenderContext renderContext) {
     DrawContext context = renderContext.getContext();
 
-    int xPos = renderContext.getContext().xPos();
-    int yPos = renderContext.getContext().yPos();
+    Bounds bounds = context.storedBounds().get(colorWheel);
+
+    int xPos = bounds.x();
+    int yPos = bounds.y();
 
     int size = colorWheel.getSize();
 

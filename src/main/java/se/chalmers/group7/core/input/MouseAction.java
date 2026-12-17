@@ -9,6 +9,8 @@ public abstract class MouseAction implements Action {
    */
   @Override
   public final void executeAction(Input input) {
+    if (input.type() != InputType.normal) return;
+
     if (input.mouseLeft().down()) {
       onMouseLeftDown();
     }

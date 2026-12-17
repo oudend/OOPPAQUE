@@ -29,6 +29,6 @@ public class LayoutRenderRegistry
    */
   @Override
   protected RenderContext createContext(DrawContext c) {
-    return new RenderContext(c, this::dispatch);
+    return new RenderContext(c, this::dispatch, this::dispatchAs);
   }
 }

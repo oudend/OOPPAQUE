@@ -11,4 +11,5 @@ import se.chalmers.group7.core.registries.Strategy;
  * @see InputHandlingRegistry
  */
 @FunctionalInterface
-public interface InputHandlingStrategy<T extends LayoutBlock> extends Strategy<T, InputContext> {}
+public interface InputHandlingStrategy<T extends LayoutBlock>
+    extends Strategy<T, InputStrategyContext> {}

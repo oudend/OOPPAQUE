@@ -12,10 +12,13 @@ import java.util.function.BiConsumer;
 public class RegistryContext<T, C> {
   protected final C context;
   protected final BiConsumer<T, C> dispatcher;
+  protected final TypedDispatcher<T, C> typedDispatcher;
 
-  protected RegistryContext(C c, BiConsumer<T, C> dispatcher) {
+  protected RegistryContext(
+      C c, BiConsumer<T, C> dispatcher, TypedDispatcher<T, C> typedDispatcher) {
     this.context = c;
     this.dispatcher = dispatcher;
+    this.typedDispatcher = typedDispatcher;
   }
 
   /**
@@ -26,6 +29,10 @@ public class RegistryContext<T, C> {
    */
   public void executeFromRegistry(T t, C c) {
     dispatcher.accept(t, c);
+  }
+
+  public <M extends T> void executeFromRegistry(Class<M> type, M m, C c) {
+    typedDispatcher.dispatch(type, m, c);
   }
 
   /**

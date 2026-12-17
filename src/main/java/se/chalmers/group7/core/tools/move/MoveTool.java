@@ -78,12 +78,12 @@ public class MoveTool implements Tool {
       onPointerUp();
     }
 
-    if ((input.deltaX() * input.deltaX() + input.deltaY() * input.deltaY()) > GetFrameTime()) {
+    if ((input.deltaX() * input.deltaX() + input.deltaY() * input.deltaY()) > input.frameTime()) {
       onPointerMove(input.xPos(), input.yPos());
       layerSelectionOffset = 0;
     }
 
-    snappingEnabled = !input.keyCodes().contains(KEY_LEFT_CONTROL);
+    snappingEnabled = !input.keys().containsKey(KEY_LEFT_CONTROL);
   }
 
   public void onPointerDown(int x, int y, boolean doubleClick) {

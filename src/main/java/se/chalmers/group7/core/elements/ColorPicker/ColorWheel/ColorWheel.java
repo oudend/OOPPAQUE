@@ -26,7 +26,13 @@ public class ColorWheel extends LayoutBlock {
   private float saturation = 1.0f;
   private float value = 1.0f;
 
-  boolean isActive = false;
+  enum DragMode {
+    NONE,
+    HUE,
+    TRIANGLE
+  }
+
+  DragMode dragMode = DragMode.NONE;
   private Color color;
 
   public ColorWheel(int size, int triangleCount, float innerSize, float currentAngle) {
@@ -84,7 +90,7 @@ public class ColorWheel extends LayoutBlock {
   }
 
   public void fromColor(Color color) {
-    if (this.isActive) {
+    if (isActive()) {
       return;
     }
 
@@ -116,7 +122,7 @@ public class ColorWheel extends LayoutBlock {
   }
 
   public boolean isActive() {
-    return isActive;
+    return dragMode != DragMode.NONE;
   }
 
   public Color getColor() {

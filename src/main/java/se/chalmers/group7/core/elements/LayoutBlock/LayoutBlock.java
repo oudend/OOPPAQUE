@@ -14,8 +14,8 @@ import se.chalmers.group7.core.observer.Observer;
  * @see LayoutBlockInput
  */
 public abstract class LayoutBlock {
-  protected int width;
-  protected int height;
+  protected int width = 0;
+  protected int height = 0;
 
   protected Observer observer = new Observer();
 
@@ -56,10 +56,6 @@ public abstract class LayoutBlock {
    */
   public int getHeight() {
     return height;
-  }
-
-  public void poll() {
-    observer.poll();
   }
 
   /**

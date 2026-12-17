@@ -2,24 +2,37 @@ package se.chalmers.group7.core.input;
 
 import static com.raylib.Raylib.*;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlock;
 import se.chalmers.group7.core.elements.BoxBlock.BoxBlockInput;
 import se.chalmers.group7.core.elements.ColorPicker.ColorWheel.ColorWheel;
 import se.chalmers.group7.core.elements.ColorPicker.ColorWheel.ColorWheelInput;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlock;
+import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockDebugInput;
 import se.chalmers.group7.core.elements.LayoutBlock.LayoutBlockInput;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayer;
 import se.chalmers.group7.core.elements.LayoutLayer.LayoutLayerInput;
-import se.chalmers.group7.core.elements.SrollBox.ScrollBox;
-import se.chalmers.group7.core.elements.SrollBox.ScrollBoxInput;
+import se.chalmers.group7.core.layout.Bounds;
+import se.chalmers.group7.core.registries.input.InputContext;
 import se.chalmers.group7.core.registries.input.InputHandlingRegistry;
 
 /** Handles input. */
 public class InputManager {
-  Set<Integer> oldKeyCodes = new HashSet<>();
+  private static final Button INACTIVE = new Button(false, false, false);
+
+  private Set<Integer> oldKeyCodes = new HashSet<>();
+  private final Map<Integer, Target> heldTargets = new LinkedHashMap<>();
+  private Target previousTarget;
+
+  private record Position(int x, int y) {}
+
+  private record Target(LayoutLayer layer, Position position) {}
 
   InputHandlingRegistry registry;
 
@@ -29,64 +42,188 @@ public class InputManager {
   }
 
   /**
-   * Registers input for the topmost layer that the mouse cursor is hovering over.
+   * Registers input at the current mouse position and at previously captured targets.
    *
    * @param layers The UI layers.
+   * @param storedBounds The computed bounds.
    */
-  public void checkInput(List<LayoutLayer> layers) {
+  public void checkInput(List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
     Input input = getInput();
+    Position currentPosition = new Position(input.globalX(), input.globalY());
+    LayoutLayer currentLayer = findLayer(currentPosition, layers, storedBounds);
+    Target currentTarget = currentLayer == null ? null : new Target(currentLayer, currentPosition);
+
+    updateHeldTarget(MOUSE_BUTTON_LEFT, input.mouseLeft(), currentTarget);
+    updateHeldTarget(MOUSE_BUTTON_RIGHT, input.mouseRight(), currentTarget);
+    updateHeldTarget(MOUSE_BUTTON_MIDDLE, input.mouseMiddle(), currentTarget);
+
+    if (previousTarget != null && !previousTarget.equals(currentTarget)) {
+      dispatchInput(
+          previousTarget,
+          withDispatchPosition(input, InputType.previous, previousTarget.position()),
+          layers,
+          storedBounds);
+    }
+
+    dispatchInput(currentTarget, input, layers, storedBounds);
+
+    heldTargets.values().removeIf(target -> !isAvailable(target, layers, storedBounds));
+    for (Target target : new LinkedHashSet<>(heldTargets.values())) {
+      dispatchInput(target, withHeldTarget(input, target), layers, storedBounds);
+    }
+
+    // Keep a captured target until its release has been dispatched.
+    if (!input.mouseLeft().hold()) heldTargets.remove(MOUSE_BUTTON_LEFT);
+    if (!input.mouseRight().hold()) heldTargets.remove(MOUSE_BUTTON_RIGHT);
+    if (!input.mouseMiddle().hold()) heldTargets.remove(MOUSE_BUTTON_MIDDLE);
+
+    previousTarget = currentTarget;
+  }
+
+  private LayoutLayer findLayer(
+      Position position, List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
     for (LayoutLayer layer : layers.reversed()) {
-      if (input.xPos() < layer.getXPos()
-          | input.xPos() > layer.getXPos() + layer.getWidth()
-          | input.yPos() < layer.getYPos()
-          | input.yPos() > layer.getYPos() + layer.getHeight()) continue;
-      registry.dispatch(layer, input);
-      break;
+      Bounds bounds = storedBounds.get(layer);
+      if (bounds != null && bounds.isInside(position.x(), position.y())) return layer;
+    }
+    return null;
+  }
+
+  private boolean isAvailable(
+      Target target, List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
+    return target != null
+        && layers.contains(target.layer())
+        && storedBounds.get(target.layer()) != null;
+  }
+
+  private void dispatchInput(
+      Target target, Input input, List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
+    if (!isAvailable(target, layers, storedBounds)) return;
+    registry.dispatch(target.layer(), new InputContext(input, storedBounds));
+  }
+
+  private void updateHeldTarget(int button, Button state, Target currentTarget) {
+    if (state.down()) {
+      if (currentTarget == null) heldTargets.remove(button);
+      else heldTargets.put(button, currentTarget);
+    } else if (!state.hold() && !state.released()) {
+      heldTargets.remove(button);
     }
   }
 
+  private Input withDispatchPosition(Input input, InputType type, Position position) {
+    return withDispatchPosition(
+        input, type, position, input.mouseLeft(), input.mouseRight(), input.mouseMiddle());
+  }
+
+  private Input withHeldTarget(Input input, Target target) {
+    return withDispatchPosition(
+        input,
+        InputType.hold,
+        target.position(),
+        target.equals(heldTargets.get(MOUSE_BUTTON_LEFT)) ? input.mouseLeft() : INACTIVE,
+        target.equals(heldTargets.get(MOUSE_BUTTON_RIGHT)) ? input.mouseRight() : INACTIVE,
+        target.equals(heldTargets.get(MOUSE_BUTTON_MIDDLE)) ? input.mouseMiddle() : INACTIVE);
+  }
+
+  private Input withDispatchPosition(
+      Input input, InputType type, Position position, Button left, Button right, Button middle) {
+    return new Input(
+        type,
+        position.x(),
+        position.y(),
+        input.xPos(),
+        input.yPos(),
+        input.globalX(),
+        input.globalY(),
+        input.keys(),
+        input.deltaX(),
+        input.deltaY(),
+        input.frameTime(),
+        input.scroll(),
+        left,
+        right,
+        middle);
+  }
+
   private Input getInput() {
-    Set<Integer> keyCodes = new HashSet<>();
+    Map<Integer, Button> keys = getKeys();
+
+    int mouseX = GetMouseX();
+    int mouseY = GetMouseY();
+    Vector2 mouseDelta = GetMouseDelta();
+
+    Button mouseLeft = getMouseButton(MOUSE_BUTTON_LEFT);
+    Button mouseRight = getMouseButton(MOUSE_BUTTON_RIGHT);
+    Button mouseMiddle = getMouseButton(MOUSE_BUTTON_MIDDLE);
+
+    return new Input(
+        InputType.normal,
+        mouseX,
+        mouseY,
+        mouseX,
+        mouseY,
+        mouseX,
+        mouseY,
+        keys,
+        mouseDelta.x(),
+        mouseDelta.y(),
+        GetFrameTime(),
+        GetMouseWheelMove(),
+        mouseLeft,
+        mouseRight,
+        mouseMiddle);
+  }
+
+  private Map<Integer, Button> getKeys() {
+    Set<Integer> keyCodes = new HashSet<>(oldKeyCodes);
 
     int key = GetKeyPressed();
     while (key != 0) {
       keyCodes.add(key);
       key = GetKeyPressed();
     }
-    for (int k : oldKeyCodes) {
-      if (IsKeyDown(k)) keyCodes.add(k);
+
+    Map<Integer, Button> keys = new HashMap<>();
+    Set<Integer> heldKeyCodes = new HashSet<>();
+
+    for (int k : keyCodes) {
+      Button state = new Button(IsKeyPressed(k), IsKeyDown(k), IsKeyReleased(k));
+
+      if (state.down() || state.hold() || state.released()) {
+        keys.put(k, state);
+      }
+
+      if (state.hold()) {
+        heldKeyCodes.add(k);
+      }
     }
-    oldKeyCodes = keyCodes;
 
-    Vector2 mouseDelta = GetMouseDelta();
+    oldKeyCodes = heldKeyCodes;
+    return Map.copyOf(keys);
+  }
 
-    return new Input(
-        GetMouseX(),
-        GetMouseY(),
-        GetMouseX(),
-        GetMouseY(),
-        keyCodes,
-        mouseDelta.x(),
-        mouseDelta.y(),
-        new mouseButton(
-            IsMouseButtonPressed(MOUSE_BUTTON_LEFT),
-            IsMouseButtonDown(MOUSE_BUTTON_LEFT),
-            IsMouseButtonReleased(MOUSE_BUTTON_LEFT)),
-        new mouseButton(
-            IsMouseButtonPressed(MOUSE_BUTTON_RIGHT),
-            IsMouseButtonDown(MOUSE_BUTTON_RIGHT),
-            IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)),
-        new mouseButton(
-            IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE),
-            IsMouseButtonDown(MOUSE_BUTTON_MIDDLE),
-            IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE)));
+  private Button getMouseButton(int button) {
+    return new Button(
+        IsMouseButtonPressed(button), IsMouseButtonDown(button), IsMouseButtonReleased(button));
   }
 
   private void registerDefaultHandlers() {
     registry.register(LayoutBlock.class, new LayoutBlockInput<>());
     registry.register(BoxBlock.class, new BoxBlockInput<>());
     registry.register(LayoutLayer.class, new LayoutLayerInput());
-    registry.register(ScrollBox.class, new ScrollBoxInput());
     registry.register(ColorWheel.class, new ColorWheelInput());
+  }
+
+  private void registerDebugHandlers() {
+    registry.register(LayoutBlock.class, new LayoutBlockDebugInput<>());
+  }
+
+  public void setDebug(boolean debugEnable) {
+    if (debugEnable) {
+      registerDebugHandlers();
+    } else {
+      registerDefaultHandlers();
+    }
   }
 }

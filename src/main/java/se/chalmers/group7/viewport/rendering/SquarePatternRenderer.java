@@ -51,9 +51,6 @@ public class SquarePatternRenderer {
 
     Raylib.Vector2 screenPosition = camera.worldToScreen(0, 0);
 
-    //    Raylib.Rectangle source = new Raylib.Rectangle().x(0).y(0).width(Math.min(width *
-    // squareSize, width * zoom)).height(-Math.min(height * squareSize, height * zoom));
-
     float sourceWidth = Math.min(width * squareSize, width * zoom);
     float sourceHeight = Math.min(height * squareSize, height * zoom);
 

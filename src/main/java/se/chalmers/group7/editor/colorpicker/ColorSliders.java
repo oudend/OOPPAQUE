@@ -12,8 +12,6 @@ import se.chalmers.group7.ui.components.text.TextBoxBlock;
 import se.chalmers.group7.ui.components.text.TextBoxBlockProperties;
 
 class ColorSliders extends BoxBlock {
-  //  private static final int PADDING = 12;
-  //  private static final int SLIDER_GAP = 15;
 
   private static final int SLIDER_SPACING = 15;
   private static final int ROW_GAP = 5;
@@ -64,12 +62,6 @@ class ColorSliders extends BoxBlock {
     observer.subscribe(RSlider::getValue, r -> color.r(r.byteValue()));
     observer.subscribe(GSlider::getValue, g -> color.g(g.byteValue()));
     observer.subscribe(BSlider::getValue, b -> color.b(b.byteValue()));
-
-    //    addChild(RSlider);
-    //    addChild(new Spacer(width, ROW_GAP));
-    //    addChild(GSlider);
-    //    addChild(new Spacer(width, ROW_GAP));
-    //    addChild(BSlider);
   }
 
   public Raylib.Color getColor() {

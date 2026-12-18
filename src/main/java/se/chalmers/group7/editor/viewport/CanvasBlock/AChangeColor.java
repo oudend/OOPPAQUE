@@ -21,15 +21,10 @@ public class AChangeColor extends MouseAction implements WorkspaceListener {
 
   @Override
   public void onMouseLeftDown() {
-    // Avoid crashing when "changing color" of eraser
 
     ToolSettings toolSettings = workspace.getActiveTool().getSettings();
 
     toolSettings.updateSettingIfExists(CommonStrokeSettings.COLOR, color -> this.color);
-
-    //    if (canvas.getToolManager().getActiveTool() instanceof ColorAdjustable adjustable) {
-    //      adjustable.SetColor(this.color);
-    //    }
   }
 
   @Override

@@ -24,8 +24,7 @@ public class BarSliderRenderer implements RenderStrategy<BarSlider> {
 
     int width = slider.getWidth();
     int height = slider.getHeight();
-    // addPosX = Math.clamp((int) xPos, topLeftX, topLeftX + width - (int)
-    // sliderButton.width());
+
     int currPos = bounds.x() + slider.addPosX;
 
     DrawRectangle(bounds.x(), bounds.y(), width, height, slider.sliderColor);

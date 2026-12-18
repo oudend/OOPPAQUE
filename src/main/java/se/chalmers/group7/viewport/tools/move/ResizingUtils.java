@@ -88,14 +88,6 @@ class ResizingUtils {
     //    Raylib.Vector2 mouseWorld = camera.screenToWorld(mouseX, mouseY);
     Raylib.Vector2 handleWorld = activeHandle.worldCoords();
 
-    //    mouseWorld =
-    //        snapPointToLayerLines(
-    //            camera,
-    //            layers.stream().filter(l -> l != layer).toList(),
-    //            overlayLines,
-    //            mouseWorld,
-    //            10f);
-
     float initX = initialTransform.x();
     float initY = initialTransform.y();
     float initW = initialTransform.width();

@@ -46,11 +46,6 @@ public class LayerControls extends BoxBlock {
         width,
         height);
 
-    //    var addButton = new TextBlock("+", height, BLACK);
-    //    var removeButton = new TextBlock("-", height, BLACK);
-    //    var swapUp = new TextBlock("↑", height, BLACK);
-    //    var swapDown = new TextBlock("↓", height, BLACK);
-
     var addButton =
         new ImageBlock(
             loadImage("layerControls/addLayer", ".png", true), new BoxProperties(), height, height);

@@ -12,6 +12,7 @@ import se.chalmers.group7.ui.components.box.BoxProperties;
 import se.chalmers.group7.ui.components.box.Direction;
 import se.chalmers.group7.ui.components.image.ImageBlock;
 import se.chalmers.group7.viewport.workspace.Workspace;
+import se.chalmers.group7.ui.input.MouseAction;
 
 public class LayerControls extends BoxBlock {
   private Raylib.Image loadImage(String name, String extension, boolean flip) {
@@ -72,12 +73,21 @@ public class LayerControls extends BoxBlock {
     addButton.addAction(new AAddLayer(workspace));
     removeButton.addAction(new ARemoveLayer(workspace));
 
-    swapUp.addAction(input -> {
-      if (input.mouseLeft().down()) LayerControlsUtils.swapUp(workspace);
-    });
-    swapDown.addAction(input -> {
-      if (input.mouseLeft().down()) LayerControlsUtils.swapDown(workspace);
-    });
+    swapUp.addAction(
+        new MouseAction() {
+          @Override
+          protected void onMouseLeftDown() {
+            LayerControlsUtils.swapUp(workspace);
+          }
+        });
+
+    swapDown.addAction(
+        new MouseAction() {
+          @Override
+          protected void onMouseLeftDown() {
+            LayerControlsUtils.swapDown(workspace);
+          }
+        });
 
     // Left group: add and remove
     var layerGroup =

@@ -1,16 +1,21 @@
+# OOPPAQUE
 
-# how to get formatting hooks
+✨OOPAQUE✨, sometimes referred to as OOPPAQUE or OPPAQUE is a drawing/painting application designed for experienced/inexperienced digital artists with simplicity in mind.
 
-```bash
-git config core.hooksPath .githooks
-```
+![image.png](resources/image.png)
 
-```bash
-mvn spotless:install-git-pre-push-hook
-```
+## Resources
 
-# how to get format on save
+[Link to google drive folder](https://drive.google.com/drive/folders/1BTmHxhA0Q0uxGkWqiuCdD0cH5AllOo8O?usp=sharing)
 
-IntelliJ IDEA: Install the Google Java Format plugin and configure it to format on save.
+[Link to kanban board](https://github.com/users/oudend/projects/2/views/1)
 
-VS Code: The Spotless extension supports formatting on save using the Maven project's actual Spotless configuration. Spotless for Gradle and Maven.
+### Submission Resources
+
+- [report.pdf](resources/report.pdf)
+
+- [tutorial.pdf](resources/tutorial.pdf)
+
+- [RAD.pdf](resources/RAD.pdf)
+
+- [SDD.pdf](resources/SDD.pdf)

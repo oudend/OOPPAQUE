@@ -1,0 +1,74 @@
+package se.chalmers.group7.viewport.operations.utils;
+
+import static com.raylib.Raylib.*;
+
+import java.io.IOException;
+import java.util.zip.GZIPInputStream;
+import org.bytedeco.javacpp.BytePointer;
+import se.chalmers.group7.viewport.canvas.Canvas;
+
+public class TextureDiffUtil {
+
+  public static void writePixels(Texture texture, byte[] pixels) {
+    int expectedSize = texture.width() * texture.height() * 4;
+
+    if (pixels.length != expectedSize) {
+      throw new IllegalArgumentException(
+          "Expected " + expectedSize + " bytes, got " + pixels.length);
+    }
+
+    BytePointer pixelPointer = new BytePointer(pixels);
+
+    UpdateTexture(texture, pixelPointer);
+
+    pixelPointer.close();
+  }
+
+  // 2. Compute the diff between before and after
+  public static byte[] computeDiff(byte[] before, byte[] after) {
+    byte[] diff = new byte[before.length];
+    for (int i = 0; i < diff.length; i++) {
+      diff[i] = (byte) (before[i] ^ after[i]);
+    }
+    return ByteCompression.compress(diff);
+  }
+
+  // 3. Apply the diff (call this exact same method for BOTH undo and redo!)
+  public static void applyDiff(Canvas canvas, byte[] diff, int chunkSize) {
+    byte[] pixels = canvas.readPixels();
+
+    try (GZIPInputStream in = ByteCompression.decompress(diff)) {
+      byte[] buffer = new byte[chunkSize];
+
+      int offset = 0;
+      int bytesRead;
+
+      while ((bytesRead = in.read(buffer)) != -1) {
+        if (offset + bytesRead > pixels.length) {
+          throw new IOException("Diff is larger than texture");
+        }
+
+        for (int i = 0; i < bytesRead; i++) {
+          pixels[offset + i] ^= buffer[i];
+        }
+
+        offset += bytesRead;
+      }
+
+      if (offset != pixels.length) {
+        throw new IOException("Diff size does not match texture");
+      }
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
+
+    try (BytePointer ptr = new BytePointer(pixels)) {
+      UpdateTexture(
+          canvas.getTexture(), ptr); // glTexSubImage2D copies synchronously before returning
+    }
+  }
+
+  public static void applyDiff(Canvas canvas, byte[] diff) {
+    applyDiff(canvas, diff, 8192);
+  }
+}

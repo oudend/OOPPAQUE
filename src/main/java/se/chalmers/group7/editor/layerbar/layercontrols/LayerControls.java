@@ -11,8 +11,8 @@ import se.chalmers.group7.ui.components.box.BoxBlock;
 import se.chalmers.group7.ui.components.box.BoxProperties;
 import se.chalmers.group7.ui.components.box.Direction;
 import se.chalmers.group7.ui.components.image.ImageBlock;
-import se.chalmers.group7.viewport.workspace.Workspace;
 import se.chalmers.group7.ui.input.MouseAction;
+import se.chalmers.group7.viewport.workspace.Workspace;
 
 public class LayerControls extends BoxBlock {
   private Raylib.Image loadImage(String name, String extension, boolean flip) {

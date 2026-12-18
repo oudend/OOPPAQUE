@@ -3,7 +3,7 @@ package se.chalmers.group7.viewport.camera;
 import com.raylib.Raylib;
 import se.chalmers.group7.viewport.layers.Layer;
 
-/** class for storing position and zoom. */
+/** class for storing position and zoom of the workspace. */
 public class Camera {
   private float x;
   private float y;
@@ -40,7 +40,7 @@ public class Camera {
   }
 
   /**
-   * @return the data of the camera.
+   * @return the data of the camera (coordinates and zoom).
    */
   public CameraData getData() {
     return new CameraData(x, y, zoom);
@@ -66,12 +66,20 @@ public class Camera {
     this.y = y;
   }
 
+  /** resets the camera coordinates and zoom level to defaults. */
   public void reset() {
     this.x = 0;
     this.y = 0;
     this.zoom = 1;
   }
 
+  /**
+   * Zooms the camera and modifies its coordinates in order to zoom around a pivot point.
+   *
+   * @param screenX the screen x
+   * @param screenY the screen y
+   * @param newZoom the new zoom
+   */
   public void zoomAt(float screenX, float screenY, float newZoom) {
     // World position underneath the chosen screen point before zooming.
     float worldX = x + screenX / zoom;
@@ -84,15 +92,27 @@ public class Camera {
     y = worldY - screenY / zoom;
   }
 
+  /**
+   * Gets the zoom level of the camera.
+   *
+   * @return the zoom
+   */
   public float getZoom() {
     return zoom;
   }
 
+  /**
+   * Sets the zoom level of the camera.
+   *
+   * @param zoom the zoom
+   */
   public void setZoom(float zoom) {
     this.zoom = Math.max(0.001f, zoom);
   }
 
   /**
+   * converts given screen coordinates to world coordinates with respect to the camera.
+   *
    * @param screenX x position in screen space.
    * @param screenY y position in screen space.
    * @return world space vector.
@@ -102,6 +122,8 @@ public class Camera {
   }
 
   /**
+   * converts given world coordinates to screen coordinates with respect to the camera.
+   *
    * @param worldX x position in world space.
    * @param worldY y position in world space.
    * @return screen space vector.

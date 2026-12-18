@@ -9,8 +9,14 @@ import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.util.nfd.NFDFilterItem;
 
+/** utility-class for creating os-native file dialogs. */
 public final class NativeFileDialogs {
 
+  /**
+   * The type of the dialog.
+   *
+   * <p>OPEN for a file-opening dialog. SAVE for a save-file dialog.
+   */
   public enum DialogType {
     OPEN,
     SAVE
@@ -20,6 +26,7 @@ public final class NativeFileDialogs {
 
   private NativeFileDialogs() {}
 
+  /** Initializes the underlying library for file dialogs. */
   public static void initialize() {
     if (initialized) {
       return;
@@ -34,6 +41,7 @@ public final class NativeFileDialogs {
     initialized = true;
   }
 
+  /** disposes of the underlying library for file dialogs. */
   public static void dispose() {
     if (!initialized) {
       return;
@@ -75,6 +83,14 @@ public final class NativeFileDialogs {
     return showDialog(type, extensions.getFirst(), extensions);
   }
 
+  /**
+   * opens a native file dialog with the given type and
+   *
+   * @param type the type of the dialog.
+   * @param defaultName the default name of the file to be preselected.
+   * @param extensions the allowed extensions.
+   * @return the path
+   */
   public static Path showDialog(DialogType type, String defaultName, List<String> extensions) {
     if (!initialized) {
       throw new IllegalStateException("NativeFileDialogs has not been initialized");

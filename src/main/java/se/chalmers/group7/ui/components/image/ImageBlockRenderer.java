@@ -21,7 +21,7 @@ public class ImageBlockRenderer implements RenderStrategy<ImageBlock> {
    */
   @Override
   public void execute(ImageBlock imageBlock, RenderContext renderContext) {
-    Bounds bounds = renderContext.getContext().storedBounds().get(imageBlock);
+    Bounds bounds = renderContext.getContext().getStoredBounds().apply(imageBlock);
 
     DrawContext context = renderContext.getContext();
 

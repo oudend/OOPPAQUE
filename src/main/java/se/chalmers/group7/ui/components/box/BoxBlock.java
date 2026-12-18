@@ -2,10 +2,10 @@ package se.chalmers.group7.ui.components.box;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.function.Function;
 import se.chalmers.group7.common.input.Input;
-import se.chalmers.group7.ui.layout.Bounds;
 import se.chalmers.group7.ui.common.block.LayoutBlock;
+import se.chalmers.group7.ui.layout.Bounds;
 
 /**
  * A container block that arranges child layout blocks sequentially along a horizontal or vertical
@@ -174,8 +174,8 @@ public class BoxBlock extends LayoutBlock {
     return children;
   }
 
-  Bounds contentBounds(Map<LayoutBlock, Bounds> storedBounds) {
-    Bounds bounds = storedBounds.get(this);
+  Bounds contentBounds(Function<LayoutBlock, Bounds> getStoredBounds) {
+    Bounds bounds = getStoredBounds.apply(this);
     return new Bounds(
         bounds.x() + getProperties().getMarginX(),
         bounds.y() + getProperties().getMarginY(),

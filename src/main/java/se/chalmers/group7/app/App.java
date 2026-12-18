@@ -14,13 +14,13 @@ import se.chalmers.group7.editor.toolbar.ToolBar;
 import se.chalmers.group7.editor.toolsettings.ToolSettings;
 import se.chalmers.group7.editor.viewport.CanvasBlock.ACanvasInput;
 import se.chalmers.group7.editor.viewport.CanvasBlock.CanvasBlock;
+import se.chalmers.group7.ui.LayoutManager;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
+import se.chalmers.group7.ui.common.layer.LayoutLayer;
 import se.chalmers.group7.ui.components.box.BoxBlock;
 import se.chalmers.group7.ui.components.box.BoxProperties;
 import se.chalmers.group7.ui.components.box.Direction;
 import se.chalmers.group7.ui.input.Action;
-import se.chalmers.group7.ui.LayoutManager;
-import se.chalmers.group7.ui.common.block.LayoutBlock;
-import se.chalmers.group7.ui.common.layer.LayoutLayer;
 import se.chalmers.group7.viewport.camera.Camera;
 import se.chalmers.group7.viewport.workspace.Workspace;
 import se.chalmers.group7.viewport.workspace.WorkspaceFactory;
@@ -166,7 +166,9 @@ public class App {
   /** Start and run the program-loop. */
   public void run() {
     while (!WindowShouldClose()) {
+      BeginDrawing();
       layoutManager.update();
+      EndDrawing();
     }
     NativeFileDialogs.dispose();
     CloseWindow();

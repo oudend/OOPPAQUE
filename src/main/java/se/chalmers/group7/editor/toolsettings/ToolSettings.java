@@ -6,6 +6,7 @@ import static com.raylib.Colors.LIGHTGRAY;
 import java.util.ArrayList;
 import se.chalmers.group7.common.observer.Observer;
 import se.chalmers.group7.editor.UiValues;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 import se.chalmers.group7.ui.components.Spacer;
 import se.chalmers.group7.ui.components.box.BoxBlock;
 import se.chalmers.group7.ui.components.box.BoxProperties;
@@ -14,7 +15,6 @@ import se.chalmers.group7.ui.components.slider.ASliderInput;
 import se.chalmers.group7.ui.components.slider.BarSlider;
 import se.chalmers.group7.ui.components.text.TextBoxBlock;
 import se.chalmers.group7.ui.components.text.TextBoxBlockProperties;
-import se.chalmers.group7.ui.common.block.LayoutBlock;
 import se.chalmers.group7.viewport.tools.PaintBucket;
 import se.chalmers.group7.viewport.tools.Tool;
 import se.chalmers.group7.viewport.tools.settings.BoundedFloatSetting;
@@ -132,7 +132,10 @@ public class ToolSettings extends BoxBlock {
               .getSettings()
               .getSettingValue(settingID, 0f);
         },
-        sliderElement::setValue);
+        value -> {
+          if (sliderElement.getActive()) return;
+          sliderElement.setValue(value);
+        });
 
     return sliderGroup;
   }

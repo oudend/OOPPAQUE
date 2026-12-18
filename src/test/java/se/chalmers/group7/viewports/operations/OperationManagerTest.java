@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.operations;
+package se.chalmers.group7.viewports.operations;
 
 import static org.junit.jupiter.api.Assertions.*;
 

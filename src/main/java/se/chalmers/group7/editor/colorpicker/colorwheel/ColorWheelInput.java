@@ -3,8 +3,8 @@ package se.chalmers.group7.editor.colorpicker.colorwheel;
 import se.chalmers.group7.common.input.Input;
 import se.chalmers.group7.common.input.InputType;
 import se.chalmers.group7.editor.colorpicker.colorwheel.ColorWheel.DragMode;
-import se.chalmers.group7.ui.input.registries.InputStrategyContext;
 import se.chalmers.group7.ui.common.block.LayoutBlockInput;
+import se.chalmers.group7.ui.input.registries.InputStrategyContext;
 
 public class ColorWheelInput extends LayoutBlockInput<ColorWheel> {
 

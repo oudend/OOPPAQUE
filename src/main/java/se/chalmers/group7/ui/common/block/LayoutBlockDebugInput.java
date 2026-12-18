@@ -11,7 +11,7 @@ public class LayoutBlockDebugInput<T extends LayoutBlock> extends LayoutBlockInp
   public void execute(T block, InputStrategyContext context) {
     super.execute(block, context);
 
-    Bounds bounds = context.getContext().storedBounds().get(block);
+    Bounds bounds = context.getContext().getStoredBounds().apply(block);
     DrawRectangleLines(bounds.x(), bounds.y(), bounds.width(), bounds.height(), PINK);
   }
 }

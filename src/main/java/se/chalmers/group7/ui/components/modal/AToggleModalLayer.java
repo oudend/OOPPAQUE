@@ -1,8 +1,8 @@
 package se.chalmers.group7.ui.components.modal;
 
-import se.chalmers.group7.ui.input.MouseAction;
 import se.chalmers.group7.ui.LayoutManager;
 import se.chalmers.group7.ui.common.layer.LayoutLayer;
+import se.chalmers.group7.ui.input.MouseAction;
 
 /** An action that toggles the visibility of a modal layer. */
 public class AToggleModalLayer extends MouseAction {

@@ -3,14 +3,14 @@ package se.chalmers.group7.ui.layout;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import se.chalmers.group7.ui.components.box.BoxBlock;
-import se.chalmers.group7.ui.components.box.BoxBlockComputer;
-import se.chalmers.group7.ui.components.scroll.ScrollBox;
-import se.chalmers.group7.ui.components.scroll.ScrollBoxComputer;
 import se.chalmers.group7.ui.common.block.LayoutBlock;
 import se.chalmers.group7.ui.common.block.LayoutBlockComputer;
 import se.chalmers.group7.ui.common.layer.LayoutLayer;
 import se.chalmers.group7.ui.common.layer.LayoutLayerComputer;
+import se.chalmers.group7.ui.components.box.BoxBlock;
+import se.chalmers.group7.ui.components.box.BoxBlockComputer;
+import se.chalmers.group7.ui.components.scroll.ScrollBox;
+import se.chalmers.group7.ui.components.scroll.ScrollBoxComputer;
 import se.chalmers.group7.ui.layout.registries.LayoutComputerRegistry;
 import se.chalmers.group7.ui.layout.registries.LayoutContext;
 

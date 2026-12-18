@@ -2,13 +2,13 @@ package se.chalmers.group7.editor.help;
 
 import static com.raylib.Colors.*;
 
+import se.chalmers.group7.ui.LayoutManager;
+import se.chalmers.group7.ui.common.layer.LayoutLayer;
 import se.chalmers.group7.ui.components.box.BoxBlock;
 import se.chalmers.group7.ui.components.box.BoxProperties;
 import se.chalmers.group7.ui.components.modal.AToggleModalLayer;
 import se.chalmers.group7.ui.components.text.TextBoxBlock;
 import se.chalmers.group7.ui.components.text.TextBoxBlockProperties;
-import se.chalmers.group7.ui.LayoutManager;
-import se.chalmers.group7.ui.common.layer.LayoutLayer;
 
 /** Represents a button that toggles the visibility of a help popup. */
 public class HelpButton extends BoxBlock {

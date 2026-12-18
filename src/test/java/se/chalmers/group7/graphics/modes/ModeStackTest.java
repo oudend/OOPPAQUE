@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.modes;
+package se.chalmers.group7.graphics.modes;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -7,7 +7,6 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import se.chalmers.group7.ui.modes.ModeStack;
 
 public class ModeStackTest {
 

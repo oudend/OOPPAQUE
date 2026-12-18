@@ -3,12 +3,12 @@ package se.chalmers.group7.editor.help;
 import static com.raylib.Colors.*;
 
 import java.util.Arrays;
+import se.chalmers.group7.ui.LayoutManager;
+import se.chalmers.group7.ui.common.layer.LayoutLayer;
 import se.chalmers.group7.ui.components.box.BoxBlock;
 import se.chalmers.group7.ui.components.box.BoxProperties;
 import se.chalmers.group7.ui.components.box.Direction;
 import se.chalmers.group7.ui.components.text.TextBlock;
-import se.chalmers.group7.ui.LayoutManager;
-import se.chalmers.group7.ui.common.layer.LayoutLayer;
 
 /** Represents a popup layer displaying the available keyboard shortcuts. */
 public class HelpPopup extends LayoutLayer {

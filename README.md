@@ -2,6 +2,8 @@
 
 ✨OOPAQUE✨, sometimes referred to as OOPPAQUE or OPPAQUE is a drawing/painting application designed for experienced/inexperienced digital artists with simplicity in mind.
 
+![image.png](resources/image.png)
+
 ## Resources
 
 [Link to kanban board](https://github.com/users/oudend/projects/2/views/1)

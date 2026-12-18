@@ -166,7 +166,9 @@ public class App {
   /** Start and run the program-loop. */
   public void run() {
     while (!WindowShouldClose()) {
+      BeginDrawing();
       layoutManager.update();
+      EndDrawing();
     }
     NativeFileDialogs.dispose();
     CloseWindow();

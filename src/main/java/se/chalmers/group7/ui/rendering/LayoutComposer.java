@@ -4,7 +4,7 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import java.util.List;
-import java.util.Map;
+import java.util.function.Function;
 import se.chalmers.group7.editor.colorpicker.colorwheel.ColorWheel;
 import se.chalmers.group7.editor.colorpicker.colorwheel.ColorWheelRenderer;
 import se.chalmers.group7.editor.viewport.CanvasBlock.CanvasBlock;
@@ -40,10 +40,10 @@ public class LayoutComposer {
    *
    * @param layers The layers to draw.
    */
-  public void draw(List<LayoutLayer> layers, Map<LayoutBlock, Bounds> storedBounds) {
+  public void draw(List<LayoutLayer> layers, Function<LayoutBlock, Bounds> getStoredBounds) {
     ClearBackground(BLANK);
     for (LayoutLayer l : layers) {
-      renderer.dispatch(l, new DrawContext(storedBounds));
+      renderer.dispatch(l, new DrawContext(getStoredBounds));
     }
   }
 

@@ -20,7 +20,7 @@ public class BarSliderRenderer implements RenderStrategy<BarSlider> {
    */
   @Override
   public void execute(BarSlider slider, RenderContext context) {
-    Bounds bounds = context.getContext().storedBounds().get(slider);
+    Bounds bounds = context.getContext().getStoredBounds().apply(slider);
 
     int width = slider.getWidth();
     int height = slider.getHeight();

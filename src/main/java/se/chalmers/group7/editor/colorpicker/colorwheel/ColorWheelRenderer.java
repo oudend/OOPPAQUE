@@ -25,7 +25,7 @@ public class ColorWheelRenderer implements RenderStrategy<ColorWheel> {
   public void execute(ColorWheel colorWheel, RenderContext renderContext) {
     DrawContext context = renderContext.getContext();
 
-    Bounds bounds = context.storedBounds().get(colorWheel);
+    Bounds bounds = context.getStoredBounds().apply(colorWheel);
 
     int xPos = bounds.x();
     int yPos = bounds.y();

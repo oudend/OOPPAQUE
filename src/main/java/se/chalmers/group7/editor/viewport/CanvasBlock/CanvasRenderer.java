@@ -21,7 +21,7 @@ public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
    */
   @Override
   public void execute(CanvasBlock canvas, RenderContext context) {
-    Bounds bounds = context.getContext().storedBounds().get(canvas);
+    Bounds bounds = context.getContext().getStoredBounds().apply(canvas);
 
     canvas.render();
     Texture texture = canvas.getRenderer().getTexture();

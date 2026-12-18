@@ -1,7 +1,7 @@
 package se.chalmers.group7.ui.components.box;
 
 import java.util.List;
-import java.util.Map;
+import java.util.function.Function;
 import se.chalmers.group7.ui.input.registries.InputContext;
 import se.chalmers.group7.ui.input.registries.InputHandlingStrategy;
 import se.chalmers.group7.ui.input.registries.InputStrategyContext;
@@ -31,7 +31,7 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
    */
   @Override
   public void execute(T block, InputStrategyContext context) {
-    Bounds bounds = block.contentBounds(context.getContext().storedBounds());
+    Bounds bounds = block.contentBounds(context.getContext().getStoredBounds());
 
     if (!bounds.isInside(
         context.getContext().input().clickedX(), context.getContext().input().clickedY())) return;
@@ -57,17 +57,18 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
 
     int resultIndex =
         findChildIndex(
-            position, context.getContext().storedBounds(), block.children, block.getDirection());
+            position, context.getContext().getStoredBounds(), block.children, block.getDirection());
 
     if (resultIndex != -1) {
       LayoutBlock child = block.getChildAtIndex(resultIndex);
-      Bounds childBounds = context.getContext().storedBounds().getOrDefault(child, new Bounds());
+      Bounds childBounds =
+          getOrDefault(context.getContext().getStoredBounds().apply(child), new Bounds());
       if (!childBounds.isInside(
           context.getContext().input().clickedX(), context.getContext().input().clickedY())) return;
       InputContext newContext =
           new InputContext(
               context.getContext().input().enterArea(childBounds.x(), childBounds.y()),
-              context.getContext().storedBounds());
+              context.getContext().getStoredBounds());
       context.executeFromRegistry(child, newContext);
     }
   }
@@ -82,7 +83,7 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
    */
   protected int findChildIndex(
       int position,
-      Map<LayoutBlock, Bounds> storedBounds,
+      Function<LayoutBlock, Bounds> getStoredBounds,
       List<LayoutBlock> children,
       Direction direction) {
     int left = 0;
@@ -91,7 +92,7 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
 
     while (left <= right) {
       int middle = left + (right - left) / 2;
-      Bounds childBounds = storedBounds.getOrDefault(children.get(middle), new Bounds());
+      Bounds childBounds = getOrDefault(getStoredBounds.apply(children.get(middle)), new Bounds());
       int childPos = direction == Direction.row ? childBounds.x() : childBounds.y();
 
       if (childPos <= position) {
@@ -103,5 +104,10 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
     }
 
     return resultIndex;
+  }
+
+  private <M> M getOrDefault(M t, M deflt) {
+    if (t == null) return deflt;
+    return t;
   }
 }

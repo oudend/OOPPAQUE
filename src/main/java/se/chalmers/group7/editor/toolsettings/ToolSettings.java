@@ -55,6 +55,7 @@ public class ToolSettings extends BoxBlock {
   private void reset() {
     this.observer = new Observer();
 
+    // observe the selected tool and rebuild the ui element whenever changed
     this.observer.subscribe(
         this.manager.getWorkspace()::getActiveToolId,
         _value -> {
@@ -68,6 +69,7 @@ public class ToolSettings extends BoxBlock {
     this.childElems.clear();
   }
 
+  /** Builds the Toolbar conditionally based on whatever tool is currently selected */
   private void rebuild() {
     reset();
 
@@ -86,8 +88,17 @@ public class ToolSettings extends BoxBlock {
     }
   }
 
+  /**
+   * Creates a Slider-element w/ text label for provided "settingID" - eg.
+   * `CommonStrokeSettings.OPACITY`
+   *
+   * @param label The text to display
+   * @param settingID The settingID to update/observe
+   * @return A slidersetting group
+   */
   private BoxBlock sliderSetting(String label, SettingKey<Float> settingID) {
 
+    // Element containing text-label and slider element
     TextBoxBlock sliderGroup =
         new TextBoxBlock(
             new TextBoxBlockProperties(

@@ -125,12 +125,6 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
   }
 
   private ToolButton lineButton(WorkspaceManager workspaceManager) {
-    //    ToolButton lineButton =
-    //        new ToolButton(
-    //            newButtonProps(), height - 10, height - 10, loadImage("line", ".png"),
-    // LineTool.class);
-    //    lineButton.addAction(new AChangeTool(workspaceManager, ToolID.LINE));
-    //    return lineButton;
 
     ToolButton lineButton =
         new ToolButton(

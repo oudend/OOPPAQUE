@@ -16,9 +16,6 @@ public class CanvasBlock extends LayoutBlock implements WorkspaceListener {
     this.width = width;
     this.height = height;
 
-    //    this.workspace = workspace;
-    //    this.renderer = new WorkspaceRenderer(workspace, width, height);
-
     manager = workspaceManager;
     workspaceManager.addListener(this);
     setWorkspace(workspaceManager.getWorkspace());

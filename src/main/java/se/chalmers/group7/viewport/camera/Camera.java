@@ -173,8 +173,6 @@ public class Camera {
     localY += layer.getHeight() / 2.0f;
 
     // Convert workspace coordinates to canvas pixel coordinates.
-    //    localX *= layer.getCanvas().getWidth() / (float) layer.getWidth();
-    //    localY *= layer.getCanvas().getHeight() / (float) layer.getHeight();
 
     return new Raylib.Vector2().x(localX).y(localY);
   }

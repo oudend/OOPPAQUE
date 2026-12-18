@@ -62,16 +62,7 @@ public class ACanvasInput implements Action {
     Path file =
         NativeFileDialogs.showDialog(NativeFileDialogs.DialogType.SAVE, "image", List.of("png"));
 
-    //    FileDialog dialog = new FileDialog((Frame) null, "Save PNG Image", FileDialog.SAVE);
-
-    //    dialog.setFile("image.png");
-    //    dialog.setVisible(true);
-
-    if (file != null) { // dialog.getFile() != null) {
-      //      String directory = dialog.getDirectory();
-      //      String filename = dialog.getFile();
-      //
-      //      File outputFile = new File(directory, filename);
+    if (file != null) {
 
       File outputFile = file.toFile();
 
@@ -92,7 +83,6 @@ public class ACanvasInput implements Action {
    * @see Workspace
    */
   private void addImage() {
-    //    FileDialog dialog = new FileDialog((Frame) null, "Select Image", FileDialog.LOAD);
 
     Path file =
         NativeFileDialogs.showDialog(
@@ -100,12 +90,7 @@ public class ACanvasInput implements Action {
             "image",
             List.of("png", "jpg", "jpeg", "bmp", "gif", "qoi", "tga", "psd", "hdr", "pic"));
 
-    //    dialog.setFile("*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.qoi;*.tga;*.psd;*.hdr;*.pic");
-    //    dialog.setVisible(true);
-
     if (file != null) {
-      //      String directory = dialog.getDirectory();
-      //      String filename = dialog.getFile();
 
       File inputFile = file.toFile(); // new File(directory, filename);
 

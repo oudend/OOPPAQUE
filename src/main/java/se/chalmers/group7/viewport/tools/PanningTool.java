@@ -70,24 +70,6 @@ public class PanningTool implements Tool {
     if (!dragging) return;
 
     dragging = false;
-    //
-    //    // Get final camera position
-    //    float endCameraX = camera.getX();
-    //    float endCameraY = camera.getY();
-
-    // Create operation
-    //    CameraTransformOperation operation =
-    //        new CameraTransformOperation(
-    //            camera,
-    //            startCameraX,
-    //            startCameraY,
-    //            endCameraX,
-    //            endCameraY,
-    //            camera.getZoom(),
-    //            camera.getZoom(),
-    //            true);
-
-    //    operationManager.addOperation(operation);
   }
 
   @Override

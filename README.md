@@ -1,6 +1,6 @@
 # OOPPAQUE
 
-✨OOPAQUE✨, sometimes referred to as OOPPAQUE or OPPAQUE is a drawing/painting application designed for experienced/inexperienced digital artists with simplicity in mind. This document outlines the underlying source code structure and is meant to be an aide for understanding the code and concepts within.
+✨OOPAQUE✨, sometimes referred to as OOPPAQUE or OPPAQUE is a drawing/painting application designed for experienced/inexperienced digital artists with simplicity in mind.
 
 ## Resources
 

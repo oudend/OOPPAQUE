@@ -74,7 +74,11 @@ public class ScrollBox extends BoxBlock {
         this.getProperties().getDirection() == Direction.row
             ? this.getChildren().getLast().getWidth()
             : this.getChildren().getLast().getHeight();
-    maxScroll = Math.max(0, lastChildPosition - this.getHeight());
+    maxScroll =
+        Math.max(
+            0,
+            lastChildPosition
+                - (getProperties().getDirection() == Direction.row ? getWidth() : getHeight()));
 
     System.out.println("c1 " + lastChildPosition);
     System.out.println("h " + this.getHeight());
@@ -84,6 +88,12 @@ public class ScrollBox extends BoxBlock {
   @Override
   public void addChild(LayoutBlock child) {
     super.addChild(child);
+    calculateMaxScroll();
+  }
+
+  @Override
+  public void removeChild(LayoutBlock child) {
+    super.removeChild(child);
     calculateMaxScroll();
   }
 }

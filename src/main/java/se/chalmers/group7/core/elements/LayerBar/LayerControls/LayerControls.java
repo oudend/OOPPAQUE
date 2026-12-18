@@ -73,19 +73,21 @@ public class LayerControls extends BoxBlock {
     addButton.addAction(new AAddLayer(workspace));
     removeButton.addAction(new ARemoveLayer(workspace));
 
-    swapUp.addAction(new MouseAction() {
-      @Override
-      protected void onMouseLeftDown() {
-        LayerControlsUtils.swapUp(workspace);
-      }
-    });
+    swapUp.addAction(
+        new MouseAction() {
+          @Override
+          protected void onMouseLeftDown() {
+            LayerControlsUtils.swapUp(workspace);
+          }
+        });
 
-    swapDown.addAction(new MouseAction() {
-      @Override
-      protected void onMouseLeftDown() {
-        LayerControlsUtils.swapDown(workspace);
-      }
-    });
+    swapDown.addAction(
+        new MouseAction() {
+          @Override
+          protected void onMouseLeftDown() {
+            LayerControlsUtils.swapDown(workspace);
+          }
+        });
 
     // Left group: add and remove
     var layerGroup =

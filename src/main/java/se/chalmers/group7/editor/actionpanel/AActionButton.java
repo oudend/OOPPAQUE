@@ -11,6 +11,11 @@ public class AActionButton extends MouseAction {
 
   private final Runnable callback;
 
+  /**
+   * Creates the action used by {@link ActionPanel} with a given callback
+   *
+   * @param callback A callback that is executed when the button is pressed
+   */
   public AActionButton(Runnable callback) {
     this.callback = callback;
   }

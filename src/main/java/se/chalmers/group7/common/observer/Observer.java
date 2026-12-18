@@ -6,14 +6,29 @@ import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+/** Polling based observer */
 public class Observer {
   private final List<Observed<?>> observations = new ArrayList<>();
 
-  // default observation with shallow reference checking.
+  /**
+   * default observation with shallow reference checking.
+   *
+   * @param supplier The observed value
+   * @param consumer What to run if the observation succeeds
+   * @param <T> Type of the observed value
+   */
   public <T> void subscribe(Supplier<T> supplier, Consumer<T> consumer) {
     observations.add(new Observed<T>(supplier, consumer, Object::equals));
   }
 
+  /**
+   * default observation with shallow reference checking.
+   *
+   * @param supplier The observed value
+   * @param consumer What to run if the observation succeeds
+   * @param equality Function for custom equality checking
+   * @param <T> Type of the observed value
+   */
   public <T> void subscribe(
       Supplier<T> supplier, Consumer<T> consumer, BiPredicate<T, T> equality) {
     observations.add(new Observed<T>(supplier, consumer, equality));
@@ -22,6 +37,7 @@ public class Observer {
   // not implemented right now.
   //    public <T> void unsubscribe()
 
+  /** Polls the observer */
   public void poll() {
     for (Observed<?> observation : observations) {
       observation.poll();

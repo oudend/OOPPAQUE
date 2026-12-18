@@ -16,8 +16,10 @@ public class InputStrategyContext extends RegistryContext<LayoutBlock, InputCont
   /**
    * Wraps an {@link Input} together with a registry dispatcher.
    *
-   * @param input The input.
+   * @param context The context for the input handling
    * @param dispatcher The registry's dispatcher (provided by {@link RecursiveRegistry}).
+   * @param typedDispatcher The registry's dispatcher (provided by {@link RecursiveRegistry}) for
+   *     dispatches with specified types.
    */
   public InputStrategyContext(
       InputContext context,

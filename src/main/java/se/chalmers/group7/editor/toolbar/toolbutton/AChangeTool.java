@@ -14,7 +14,7 @@ public class AChangeTool extends MouseAction implements WorkspaceListener {
   /**
    * Creates an action that changes to a specified tool in a specified workspace
    *
-   * @param workspace The workspace to change the tool in.
+   * @param workspaceManager The workspace to change the tool in.
    * @param toolId The id of the tool to change to.
    * @see ToolManager ToolManager
    */

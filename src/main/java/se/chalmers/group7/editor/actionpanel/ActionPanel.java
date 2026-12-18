@@ -25,6 +25,7 @@ import se.chalmers.group7.viewport.workspace.WorkspaceFactory;
 import se.chalmers.group7.viewport.workspace.WorkspaceManager;
 import se.chalmers.group7.viewport.workspace.WorkspaceRenderer;
 
+/** An editor-component that creates and holds action related buttons. */
 public class ActionPanel extends BoxBlock {
   private static final int BUTTON_WIDTH = 50;
   private static final int BUTTON_COUNT = 6;

@@ -92,11 +92,6 @@ public class BoxBlockRenderer<T extends BoxBlock> implements RenderStrategy<T> {
    *
    * @param block The block whose children will be drawn.
    * @param context The active render context.
-   * @param xPos The x position of the top left corner of the inner area of the block.
-   * @param yPos The y position of the top left corner of the inner area of the block.
-   * @param startPos The position to start drawing the children.
-   * @param width The width of the inner area of the block.
-   * @param height The height of the inner area of the block.
    */
   protected void drawChildren(T block, RenderContext context) {
 

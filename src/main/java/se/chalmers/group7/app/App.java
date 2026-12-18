@@ -26,6 +26,7 @@ import se.chalmers.group7.viewport.workspace.Workspace;
 import se.chalmers.group7.viewport.workspace.WorkspaceFactory;
 import se.chalmers.group7.viewport.workspace.WorkspaceManager;
 
+/** Creates and runs the application */
 public class App {
   private final boolean debug;
 
@@ -38,6 +39,13 @@ public class App {
 
   private final WorkspaceManager workspaceManager;
 
+  /**
+   * Initializes the program
+   *
+   * @param width The width of the program window
+   * @param height The height of the program window
+   * @param debug Is used to determine weather the program should include debug features or not
+   */
   public App(int width, int height, boolean debug) {
     NativeFileDialogs.initialize();
 
@@ -46,7 +54,7 @@ public class App {
     this.width = width;
     this.height = height;
 
-    InitWindow(this.width, this.height, "Demo");
+    InitWindow(this.width, this.height, "OOPAQUE");
     SetExitKey(KEY_NULL);
 
     int workspaceWidth = 1920; // width - 40;//1920;F
@@ -75,16 +83,6 @@ public class App {
 
     root = window;
     if (debug) {
-      root.addAction(
-          new Action() {
-            @Override
-            public void executeAction(Input input) {
-              if (IsKeyDown(KEY_M)) {
-                rlCheckErrors();
-              }
-            }
-          });
-
       root.addAction(
           new Action() {
             @Override
@@ -143,7 +141,6 @@ public class App {
 
     popupLayer = buildHelpPopUp();
 
-    // hard coded
     topbar.addChild(new ActionPanel(workspaceManager, width, height));
     topbar.addChild(new ToolSettings(workspaceManager, width - 467, height));
     topbar.addChild(new HelpButton(layoutManager, popupLayer, 120, 70));

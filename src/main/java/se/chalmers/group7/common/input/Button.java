@@ -1,7 +1,7 @@
 package se.chalmers.group7.common.input;
 
 /**
- * A wrapper containing booleans for each button state.
+ * A container for booleans for each button state.
  *
  * @param down True if the button was pressed this frame, otherwise false.
  * @param hold True if the button is being held, otherwise false.

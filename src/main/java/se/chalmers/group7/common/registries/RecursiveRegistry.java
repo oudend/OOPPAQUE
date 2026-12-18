@@ -37,6 +37,15 @@ public abstract class RecursiveRegistry<T, C, R extends RegistryContext<T, C>>
     this.execute(t, createContext(c));
   }
 
+  /**
+   * Creates a registry context and executes the strategy corresponding to a supertype of the
+   * runtime type of the given object.
+   *
+   * @param type The class-object for the supertype of the runtime object
+   * @param m The object to act upon.
+   * @param c The base execution context.
+   * @param <M> The supertype of the runtime object
+   */
   public <M extends T> void dispatchAs(Class<M> type, M m, C c) {
     this.execute(type, m, createContext(c));
   }

@@ -3,16 +3,21 @@ package se.chalmers.group7.common.input;
 import java.util.Map;
 
 /**
- * Represents the current input state, including mouse position, mouse movement, pressed keys and
- * mouse button states.
+ * Represents an input event, including mouse position, mouse movement, mouse scrolling, mouse
+ * button states. pressed keys, and current frame-time.
  *
- * @param xPos The horizontal mouse position relative to the current area.
- * @param yPos The vertical mouse position relative to the current area.
+ * @param type An indicator for what type of input this input event is
+ * @param clickedX The horizontal position the input event is sent to
+ * @param clickedY The vertical position the input event is sent to
+ * @param xPos Relative horizontal position.
+ * @param yPos Relative vertical position.
  * @param globalX The horizontal mouse position relative to the window.
  * @param globalY The vertical mouse position relative to the window.
- * @param keyCodes The key codes of all currently held keys.
+ * @param keys
  * @param deltaX The horizontal mouse movement since the previous frame.
  * @param deltaY The vertical mouse movement since the previous frame.
+ * @param frameTime
+ * @param scroll
  * @param mouseLeft The state of the left mouse button.
  * @param mouseRight The state of the right mouse button.
  * @param mouseMiddle The state of the middle mouse button.

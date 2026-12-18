@@ -77,7 +77,8 @@ public class BoxBlockInput<T extends BoxBlock> implements InputHandlingStrategy<
    * Finds the index of the child-block that the current input event was triggered at.
    *
    * @param position The position of the input event
-   * @param childPositions A list of the child-blocks' positions.
+   * @param getStoredBounds a getter for the stored bounds
+   * @param children A list of the children to search through
    * @param direction The direction that the children expand in.
    * @return If found, the index of the clicked child. Otherwise, -1.
    */

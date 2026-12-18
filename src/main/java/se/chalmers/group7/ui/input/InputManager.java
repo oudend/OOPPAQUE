@@ -49,7 +49,7 @@ public class InputManager {
    * Registers input at the current mouse position and at previously captured targets.
    *
    * @param layers The UI layers.
-   * @param storedBounds The computed bounds.
+   * @param getStoredBounds A getter for computed bounds.
    */
   public void checkInput(List<LayoutLayer> layers, Function<LayoutBlock, Bounds> getStoredBounds) {
     Input input = getInput();

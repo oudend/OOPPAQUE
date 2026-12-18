@@ -1,4 +1,4 @@
-package se.chalmers.group7.ui.layout.layer;
+package se.chalmers.group7.ui.common.layer;
 
 import se.chalmers.group7.graphics.modes.ScissorMode;
 import se.chalmers.group7.ui.rendering.registries.RenderContext;

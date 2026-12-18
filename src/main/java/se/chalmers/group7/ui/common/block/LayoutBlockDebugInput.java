@@ -1,4 +1,4 @@
-package se.chalmers.group7.ui.layout.block;
+package se.chalmers.group7.ui.common.block;
 
 import static com.raylib.Colors.PINK;
 import static com.raylib.Raylib.DrawRectangleLines;

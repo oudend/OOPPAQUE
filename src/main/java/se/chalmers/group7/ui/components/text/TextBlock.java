@@ -3,7 +3,7 @@ package se.chalmers.group7.ui.components.text;
 import static com.raylib.Raylib.MeasureText;
 
 import com.raylib.Raylib.Color;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 /** TextBlock */
 public class TextBlock extends LayoutBlock {

@@ -1,4 +1,4 @@
-package se.chalmers.group7.ui.layout.block;
+package se.chalmers.group7.ui.common.block;
 
 import se.chalmers.group7.ui.input.Action;
 import se.chalmers.group7.ui.input.registries.InputHandlingStrategy;

@@ -1,7 +1,7 @@
 package se.chalmers.group7.ui.rendering.registries;
 
 import se.chalmers.group7.common.registries.RecursiveRegistry;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 /**
  * A specialized strategy registry for rendering layout blocks. Selects rendering strategies based

@@ -3,7 +3,7 @@ package se.chalmers.group7.ui.layout.registries;
 import java.util.function.BiConsumer;
 import se.chalmers.group7.common.registries.RegistryContext;
 import se.chalmers.group7.common.registries.TypedDispatcher;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 public class LayoutStrategyContext extends RegistryContext<LayoutBlock, LayoutContext> {
   public LayoutStrategyContext(

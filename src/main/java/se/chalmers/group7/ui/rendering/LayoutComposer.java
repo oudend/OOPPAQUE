@@ -19,10 +19,10 @@ import se.chalmers.group7.ui.components.slider.BarSliderRenderer;
 import se.chalmers.group7.ui.components.text.TextBlock;
 import se.chalmers.group7.ui.components.text.TextBlockRenderer;
 import se.chalmers.group7.ui.layout.Bounds;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
-import se.chalmers.group7.ui.layout.layer.LayoutLayer;
-import se.chalmers.group7.ui.layout.layer.LayoutLayerDebugRenderer;
-import se.chalmers.group7.ui.layout.layer.LayoutLayerRenderer;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
+import se.chalmers.group7.ui.common.layer.LayoutLayer;
+import se.chalmers.group7.ui.common.layer.LayoutLayerDebugRenderer;
+import se.chalmers.group7.ui.common.layer.LayoutLayerRenderer;
 import se.chalmers.group7.ui.rendering.registries.DrawContext;
 import se.chalmers.group7.ui.rendering.registries.LayoutRenderRegistry;
 

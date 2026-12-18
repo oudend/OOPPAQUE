@@ -7,7 +7,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Paths;
 import org.bytedeco.javacpp.FloatPointer;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 public class ColorWheel extends LayoutBlock {
 

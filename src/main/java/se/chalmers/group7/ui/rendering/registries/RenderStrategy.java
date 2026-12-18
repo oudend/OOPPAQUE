@@ -1,7 +1,7 @@
 package se.chalmers.group7.ui.rendering.registries;
 
 import se.chalmers.group7.common.registries.Strategy;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 /**
  * Represents a strategy for rendering a layout block using a rendering context.

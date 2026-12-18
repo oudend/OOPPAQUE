@@ -19,11 +19,11 @@ import se.chalmers.group7.ui.components.box.BoxBlockInput;
 import se.chalmers.group7.ui.input.registries.InputContext;
 import se.chalmers.group7.ui.input.registries.InputHandlingRegistry;
 import se.chalmers.group7.ui.layout.Bounds;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
-import se.chalmers.group7.ui.layout.block.LayoutBlockDebugInput;
-import se.chalmers.group7.ui.layout.block.LayoutBlockInput;
-import se.chalmers.group7.ui.layout.layer.LayoutLayer;
-import se.chalmers.group7.ui.layout.layer.LayoutLayerInput;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlockDebugInput;
+import se.chalmers.group7.ui.common.block.LayoutBlockInput;
+import se.chalmers.group7.ui.common.layer.LayoutLayer;
+import se.chalmers.group7.ui.common.layer.LayoutLayerInput;
 
 /** Handles input. */
 public class InputManager {

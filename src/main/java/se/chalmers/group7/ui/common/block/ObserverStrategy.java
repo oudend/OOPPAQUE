@@ -1,4 +1,4 @@
-package se.chalmers.group7.ui.layout.block;
+package se.chalmers.group7.ui.common.block;
 
 import se.chalmers.group7.common.registries.RegistryContext;
 import se.chalmers.group7.common.registries.Strategy;

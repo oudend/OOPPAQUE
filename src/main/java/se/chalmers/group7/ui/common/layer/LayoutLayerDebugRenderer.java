@@ -1,4 +1,4 @@
-package se.chalmers.group7.ui.layout.layer;
+package se.chalmers.group7.ui.common.layer;
 
 import static com.raylib.Raylib.DrawFPS;
 

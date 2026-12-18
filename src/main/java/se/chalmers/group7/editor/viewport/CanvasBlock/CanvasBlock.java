@@ -2,7 +2,7 @@ package se.chalmers.group7.editor.viewport.CanvasBlock;
 
 import static com.raylib.Raylib.*;
 
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 import se.chalmers.group7.viewport.camera.Camera;
 import se.chalmers.group7.viewport.workspace.*;
 

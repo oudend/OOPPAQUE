@@ -2,7 +2,7 @@ package se.chalmers.group7.ui.components.image;
 
 import com.raylib.Raylib;
 import se.chalmers.group7.ui.components.box.BoxProperties;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 /**
  * Represents an image displayed within a layout.

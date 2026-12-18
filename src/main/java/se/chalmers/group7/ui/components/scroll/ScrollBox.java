@@ -6,7 +6,7 @@ import se.chalmers.group7.ui.components.box.BoxBlock;
 import se.chalmers.group7.ui.components.box.BoxProperties;
 import se.chalmers.group7.ui.components.box.Direction;
 import se.chalmers.group7.ui.input.Action;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 /** A scrollable {@link BoxBlock}. */
 public class ScrollBox extends BoxBlock {

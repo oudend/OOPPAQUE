@@ -5,7 +5,7 @@ import static com.raylib.Raylib.*;
 import com.raylib.Raylib;
 import se.chalmers.group7.graphics.modes.ScissorMode;
 import se.chalmers.group7.ui.layout.Bounds;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 import se.chalmers.group7.ui.rendering.registries.RenderContext;
 import se.chalmers.group7.ui.rendering.registries.RenderStrategy;
 

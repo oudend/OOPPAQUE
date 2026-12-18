@@ -4,7 +4,7 @@ import java.util.function.BiConsumer;
 import se.chalmers.group7.common.registries.RecursiveRegistry;
 import se.chalmers.group7.common.registries.RegistryContext;
 import se.chalmers.group7.common.registries.TypedDispatcher;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 /**
  * Context used for layout rendering, supporting recursive dispatches to the rendering registry.

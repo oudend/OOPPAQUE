@@ -1,7 +1,7 @@
-package se.chalmers.group7.ui.layout.layer;
+package se.chalmers.group7.ui.common.layer;
 
 import se.chalmers.group7.ui.layout.Bounds;
-import se.chalmers.group7.ui.layout.block.LayoutBlockComputer;
+import se.chalmers.group7.ui.common.block.LayoutBlockComputer;
 import se.chalmers.group7.ui.layout.registries.LayoutContext;
 import se.chalmers.group7.ui.layout.registries.LayoutStrategyContext;
 

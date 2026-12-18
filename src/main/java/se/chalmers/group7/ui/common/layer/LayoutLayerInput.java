@@ -1,8 +1,8 @@
-package se.chalmers.group7.ui.layout.layer;
+package se.chalmers.group7.ui.common.layer;
 
 import se.chalmers.group7.ui.input.registries.InputHandlingStrategy;
 import se.chalmers.group7.ui.input.registries.InputStrategyContext;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 /** Provides the input-handling strategy for {@link LayoutLayer} instances. */
 public class LayoutLayerInput implements InputHandlingStrategy<LayoutLayer> {

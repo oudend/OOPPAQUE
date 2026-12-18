@@ -4,7 +4,7 @@ import se.chalmers.group7.common.input.Input;
 import se.chalmers.group7.common.input.InputType;
 import se.chalmers.group7.editor.colorpicker.colorwheel.ColorWheel.DragMode;
 import se.chalmers.group7.ui.input.registries.InputStrategyContext;
-import se.chalmers.group7.ui.layout.block.LayoutBlockInput;
+import se.chalmers.group7.ui.common.block.LayoutBlockInput;
 
 public class ColorWheelInput extends LayoutBlockInput<ColorWheel> {
 

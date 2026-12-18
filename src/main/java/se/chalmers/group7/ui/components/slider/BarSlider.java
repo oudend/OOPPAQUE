@@ -6,7 +6,7 @@ import static com.raylib.Colors.WHITE;
 import com.raylib.Raylib;
 import com.raylib.Raylib.Rectangle;
 import se.chalmers.group7.common.input.Input;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 /**
  * Represents a horizontal slider for selecting a numerical value within a specified range.

@@ -1,4 +1,4 @@
-package se.chalmers.group7.ui.layout;
+package se.chalmers.group7.ui;
 
 import static com.raylib.Raylib.BeginDrawing;
 import static com.raylib.Raylib.EndDrawing;
@@ -9,10 +9,11 @@ import se.chalmers.group7.common.registries.ContextlessRecursiveRegistry;
 import se.chalmers.group7.ui.components.box.BoxBlock;
 import se.chalmers.group7.ui.components.box.PropagationStrategy;
 import se.chalmers.group7.ui.input.InputManager;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
-import se.chalmers.group7.ui.layout.block.ObserverStrategy;
-import se.chalmers.group7.ui.layout.layer.LayerPropagationStrategy;
-import se.chalmers.group7.ui.layout.layer.LayoutLayer;
+import se.chalmers.group7.ui.layout.LayoutComputer;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.ObserverStrategy;
+import se.chalmers.group7.ui.common.layer.LayerPropagationStrategy;
+import se.chalmers.group7.ui.common.layer.LayoutLayer;
 import se.chalmers.group7.ui.rendering.LayoutComposer;
 
 /** A wrapper to manage different UI components. */

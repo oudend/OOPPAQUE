@@ -1,8 +1,8 @@
-package se.chalmers.group7.ui.layout.layer;
+package se.chalmers.group7.ui.common.layer;
 
 import se.chalmers.group7.common.registries.RegistryContext;
 import se.chalmers.group7.common.registries.Strategy;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 /**
  * A strategy that propagates execution for a {@link LayoutLayer}.

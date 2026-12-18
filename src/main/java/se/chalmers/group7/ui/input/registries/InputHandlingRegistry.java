@@ -2,7 +2,7 @@ package se.chalmers.group7.ui.input.registries;
 
 import se.chalmers.group7.common.input.Input;
 import se.chalmers.group7.common.registries.RecursiveRegistry;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 
 /**
  * A specialized strategy registry for handling input on layout blocks. Selects input handling

@@ -6,8 +6,8 @@ import se.chalmers.group7.ui.input.registries.InputContext;
 import se.chalmers.group7.ui.input.registries.InputHandlingStrategy;
 import se.chalmers.group7.ui.input.registries.InputStrategyContext;
 import se.chalmers.group7.ui.layout.Bounds;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
-import se.chalmers.group7.ui.layout.block.LayoutBlockInput;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlockInput;
 
 /**
  * Provides the input-handling strategy for {@link BoxBlock} instances.

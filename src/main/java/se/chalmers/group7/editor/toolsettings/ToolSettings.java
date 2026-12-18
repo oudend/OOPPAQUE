@@ -14,7 +14,7 @@ import se.chalmers.group7.ui.components.slider.ASliderInput;
 import se.chalmers.group7.ui.components.slider.BarSlider;
 import se.chalmers.group7.ui.components.text.TextBoxBlock;
 import se.chalmers.group7.ui.components.text.TextBoxBlockProperties;
-import se.chalmers.group7.ui.layout.block.LayoutBlock;
+import se.chalmers.group7.ui.common.block.LayoutBlock;
 import se.chalmers.group7.viewport.tools.PaintBucket;
 import se.chalmers.group7.viewport.tools.Tool;
 import se.chalmers.group7.viewport.tools.settings.BoundedFloatSetting;

@@ -55,19 +55,7 @@ public class ColorPicker extends BoxBlock {
 
     BoxBlock preview = new BoxBlock(previewProperties, innerWidth, PREVIEW_HEIGHT);
 
-    //    addChild(preview);
-    //    addChild(new Spacer(innerWidth, UiValues.SPACING));
-    //    addChild(new ColorSliders(innerWidth, slidersHeight));
-    //    addChild(new Spacer(innerWidth, UiValues.SPACING));
-    //    addChild(new ColorPalette(workspaceManager, innerWidth, PALETTE_HEIGHT));
-    //    addChild(new Spacer(innerWidth, UiValues.SPACING));
-    //    addChild(new ColorWheel(wheelSize, 64, wheelSize - 50f, 0f));
-    //
-    //    int innerWidth = width - 2 * (BORDER + PADDING);
-    //    int innerHeight = height - 2 * (BORDER + PADDING);
-    //
-    //    int slidersHeight = innerHeight - PREVIEW_HEIGHT - PALETTE_HEIGHT - innerWidth;
-
+    // handler to retreive the active color of the tool
     Supplier<Raylib.Color> activeColor =
         () ->
             workspaceManager
@@ -76,6 +64,12 @@ public class ColorPicker extends BoxBlock {
                 .getSettings()
                 .getSettingValue(CommonStrokeSettings.COLOR, WHITE);
 
+    // update the ui based on color change
+    observer.subscribe(activeColor, this::colorChanged, ColorPicker::sameRgba);
+
+    colorWheel = new ColorWheel(innerWidth, 64, innerWidth - 50f, 0f);
+
+    // Handler to update the color of currently active
     Consumer<Raylib.Color> setColor =
         color ->
             workspaceManager
@@ -83,13 +77,6 @@ public class ColorPicker extends BoxBlock {
                 .getActiveTool()
                 .getSettings()
                 .updateSettingIfExists(CommonStrokeSettings.COLOR, _ -> color);
-
-    observer.subscribe(activeColor, this::colorChanged, ColorPicker::sameRgba);
-
-    //    BoxBlock preview = new BoxBlock(previewProperties, innerWidth, PREVIEW_HEIGHT);
-
-    colorWheel = new ColorWheel(innerWidth, 64, innerWidth - 50f, 0f);
-
     observer.subscribe(
         colorWheel::getColor,
         color -> {
@@ -129,6 +116,7 @@ public class ColorPicker extends BoxBlock {
     return a.r() == b.r() && a.g() == b.g() && a.b() == b.b();
   }
 
+  /** Handler to update Preview/sliders/HSV triangle wheel UI whenever color is changed * */
   private void colorChanged(Raylib.Color color) {
     previewProperties.setColor(color);
     colorWheel.fromColor(color);

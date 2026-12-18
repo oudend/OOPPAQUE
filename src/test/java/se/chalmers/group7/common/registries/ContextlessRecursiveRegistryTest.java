@@ -1,4 +1,4 @@
-package se.chalmers.group7.core.registries;
+package se.chalmers.group7.common.registries;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -7,7 +7,6 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import se.chalmers.group7.common.registries.ContextlessRecursiveRegistry;
 
 public class ContextlessRecursiveRegistryTest {
 

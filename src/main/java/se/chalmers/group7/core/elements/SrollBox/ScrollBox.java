@@ -68,8 +68,6 @@ public class ScrollBox extends BoxBlock {
             .getLast()
             .get(this.getProperties().getDirection() == Direction.row ? 0 : 1);
 
-    System.out.println("c0 " + lastChildPosition);
-
     lastChildPosition +=
         this.getProperties().getDirection() == Direction.row
             ? this.getChildren().getLast().getWidth()
@@ -79,10 +77,6 @@ public class ScrollBox extends BoxBlock {
             0,
             lastChildPosition
                 - (getProperties().getDirection() == Direction.row ? getWidth() : getHeight()));
-
-    System.out.println("c1 " + lastChildPosition);
-    System.out.println("h " + this.getHeight());
-    System.out.println("m " + maxScroll);
   }
 
   @Override

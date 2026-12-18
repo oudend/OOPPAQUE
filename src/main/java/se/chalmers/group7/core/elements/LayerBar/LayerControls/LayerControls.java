@@ -11,6 +11,7 @@ import se.chalmers.group7.core.elements.BoxBlock.BoxProperties;
 import se.chalmers.group7.core.elements.BoxBlock.Direction;
 import se.chalmers.group7.core.elements.ImageBlock.ImageBlock;
 import se.chalmers.group7.core.elements.ToolBar.ToolBar;
+import se.chalmers.group7.core.input.MouseAction;
 import se.chalmers.group7.core.workspace.Workspace;
 
 public class LayerControls extends BoxBlock {
@@ -72,12 +73,21 @@ public class LayerControls extends BoxBlock {
     addButton.addAction(new AAddLayer(workspace));
     removeButton.addAction(new ARemoveLayer(workspace));
 
-    swapUp.addAction(input -> {
-      if (input.mouseLeft().down()) LayerControlsUtils.swapUp(workspace);
-    });
-    swapDown.addAction(input -> {
-      if (input.mouseLeft().down()) LayerControlsUtils.swapDown(workspace);
-    });
+    swapUp.addAction(
+        new MouseAction() {
+          @Override
+          protected void onMouseLeftDown() {
+            LayerControlsUtils.swapUp(workspace);
+          }
+        });
+
+    swapDown.addAction(
+        new MouseAction() {
+          @Override
+          protected void onMouseLeftDown() {
+            LayerControlsUtils.swapDown(workspace);
+          }
+        });
 
     // Left group: add and remove
     var layerGroup =

@@ -2,6 +2,7 @@ package se.chalmers.group7.ui.common.layer;
 
 import static com.raylib.Raylib.DrawFPS;
 
+import se.chalmers.group7.ui.layout.Bounds;
 import se.chalmers.group7.ui.rendering.registries.RenderContext;
 
 public class LayoutLayerDebugRenderer extends LayoutLayerRenderer {
@@ -17,6 +18,8 @@ public class LayoutLayerDebugRenderer extends LayoutLayerRenderer {
   public void execute(LayoutLayer layer, RenderContext context) {
     super.execute(layer, context);
 
-    DrawFPS(layer.xPos + layer.getWidth() - 120, layer.yPos + layer.getHeight() - 25);
+    Bounds bounds = context.getContext().getStoredBounds().apply(layer);
+
+    DrawFPS(bounds.x() + bounds.width() - 120, bounds.y() + bounds.height() - 25);
   }
 }

@@ -1,14 +1,11 @@
 package se.chalmers.group7.editor.viewport.CanvasBlock;
 
-import static com.raylib.Raylib.*;
-
 import se.chalmers.group7.ui.common.block.LayoutBlock;
 import se.chalmers.group7.viewport.camera.Camera;
 import se.chalmers.group7.viewport.workspace.*;
 
 /** main canvas for rendering the current workspace. */
 public class CanvasBlock extends LayoutBlock implements WorkspaceListener {
-  private WorkspaceRenderer renderer;
   private WorkspaceManager manager;
   private Workspace workspace;
 
@@ -25,9 +22,6 @@ public class CanvasBlock extends LayoutBlock implements WorkspaceListener {
 
   private void setWorkspace(Workspace workspace) {
     this.workspace = workspace;
-    this.renderer = new WorkspaceRenderer(workspace, width, height);
-
-    render();
   }
 
   @Override
@@ -53,23 +47,6 @@ public class CanvasBlock extends LayoutBlock implements WorkspaceListener {
             (float) height / (float) workspace.getHeight());
 
     camera.zoomAt(width / 2f, height / 2f, zoom);
-
-    render(); // render immediately so it draws initially without the input handler.
-
-    // this renderer needs to be resized when the canvas is resized with this:
-    //    this.renderer.resize(width, height);
-  }
-
-  public void render() {
-    renderer.render();
-  }
-
-  public Texture getWorkspaceRender() {
-    return renderer.getWorkspaceRender();
-  }
-
-  WorkspaceRenderer getRenderer() {
-    return renderer;
   }
 
   public Workspace getWorkspace() {

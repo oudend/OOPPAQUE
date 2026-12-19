@@ -1,6 +1,7 @@
 package se.chalmers.group7.ui.common.layer;
 
 import se.chalmers.group7.graphics.modes.ScissorMode;
+import se.chalmers.group7.ui.layout.Bounds;
 import se.chalmers.group7.ui.rendering.registries.RenderContext;
 import se.chalmers.group7.ui.rendering.registries.RenderStrategy;
 
@@ -17,7 +18,8 @@ public class LayoutLayerRenderer implements RenderStrategy<LayoutLayer> {
    */
   @Override
   public void execute(LayoutLayer layer, RenderContext context) {
-    ScissorMode.begin(layer.xPos, layer.yPos, layer.getWidth(), layer.getHeight());
+    Bounds bounds = context.getContext().getStoredBounds().apply(layer);
+    ScissorMode.begin(bounds.x(), bounds.y(), bounds.width(), bounds.height());
     context.executeFromRegistry(layer.getRoot(), context.getContext());
     ScissorMode.end();
   }

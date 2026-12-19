@@ -22,8 +22,8 @@ public class BarSliderRenderer implements RenderStrategy<BarSlider> {
   public void execute(BarSlider slider, RenderContext context) {
     Bounds bounds = context.getContext().getStoredBounds().apply(slider);
 
-    int width = slider.getWidth();
-    int height = slider.getHeight();
+    int width = bounds.width();
+    int height = bounds.height();
 
     int currPos = bounds.x() + slider.addPosX;
 

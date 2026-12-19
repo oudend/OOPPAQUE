@@ -23,6 +23,7 @@ import se.chalmers.group7.viewport.tools.stroke.CommonStrokeSettings;
 import se.chalmers.group7.viewport.tools.stroke.StrokeTool;
 import se.chalmers.group7.viewport.workspace.Workspace;
 import se.chalmers.group7.viewport.workspace.WorkspaceData;
+import se.chalmers.group7.viewport.workspace.WorkspaceRenderer;
 
 /**
  * handles inputs for a canvas by modifying a workspace.
@@ -54,7 +55,9 @@ public class ACanvasInput implements Action {
    * at that location.
    */
   private void saveFile() {
-    Texture render = canvas.getWorkspaceRender();
+    Texture render =
+        new WorkspaceRenderer(canvas.getWorkspace(), canvas.getWidth(), canvas.getHeight())
+            .getWorkspaceRender();
 
     Raylib.Image image = LoadImageFromTexture(render);
     ImageFlipVertical(image);

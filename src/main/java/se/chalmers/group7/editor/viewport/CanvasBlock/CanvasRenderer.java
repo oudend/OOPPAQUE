@@ -9,11 +9,14 @@ import java.util.Map;
 import se.chalmers.group7.ui.layout.Bounds;
 import se.chalmers.group7.ui.rendering.registries.RenderContext;
 import se.chalmers.group7.ui.rendering.registries.RenderStrategy;
+import se.chalmers.group7.viewport.workspace.Workspace;
 import se.chalmers.group7.viewport.workspace.WorkspaceRenderer;
 
 /** Provides the rendering strategy for {@link CanvasBlock} instances. */
 public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
-  private static final Map<CanvasBlock, WorkspaceRenderer> renderers = new HashMap<>();
+  private record WorkspaceCanvasPair(CanvasBlock canvas, Workspace workspace) {}
+
+  private static final Map<WorkspaceCanvasPair, WorkspaceRenderer> renderers = new HashMap<>();
 
   /**
    * {@inheritDoc}
@@ -28,10 +31,11 @@ public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
   public void execute(CanvasBlock canvas, RenderContext context) {
     Bounds bounds = context.getContext().getStoredBounds().apply(canvas);
 
-    WorkspaceRenderer renderer = renderers.get(canvas);
+    WorkspaceRenderer renderer =
+        renderers.get(new WorkspaceCanvasPair(canvas, canvas.getWorkspace()));
     if (renderer == null) {
       renderer = new WorkspaceRenderer(canvas.getWorkspace(), bounds.width(), bounds.height());
-      renderers.put(canvas, renderer);
+      renderers.put(new WorkspaceCanvasPair(canvas, canvas.getWorkspace()), renderer);
     }
     renderer.render();
     Texture texture = renderer.getTexture();

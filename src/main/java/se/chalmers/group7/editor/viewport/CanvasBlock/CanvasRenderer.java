@@ -30,8 +30,7 @@ public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
 
     WorkspaceRenderer renderer = renderers.get(canvas);
     if (renderer == null) {
-      renderer =
-          new WorkspaceRenderer(canvas.getWorkspace(), canvas.getWidth(), canvas.getHeight());
+      renderer = new WorkspaceRenderer(canvas.getWorkspace(), bounds.width(), bounds.height());
       renderers.put(canvas, renderer);
     }
     renderer.render();
@@ -42,8 +41,8 @@ public class CanvasRenderer implements RenderStrategy<CanvasBlock> {
         new Raylib.Rectangle()
             .x(0.0f)
             .y(0.0f)
-            .width((float) canvas.getWidth())
-            .height((float) -canvas.getHeight());
+            .width((float) bounds.width())
+            .height((float) -bounds.height());
 
     DrawTextureRec(texture, srcRect, new Vector2().x(bounds.x()).y(bounds.y()), WHITE);
   }

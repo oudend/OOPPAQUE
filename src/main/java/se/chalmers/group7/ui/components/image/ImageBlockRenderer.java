@@ -26,11 +26,7 @@ public class ImageBlockRenderer implements RenderStrategy<ImageBlock> {
     DrawContext context = renderContext.getContext();
 
     Rectangle destination =
-        new Rectangle()
-            .x(bounds.x())
-            .y(bounds.y())
-            .width(imageBlock.getWidth())
-            .height(imageBlock.getHeight());
+        new Rectangle().x(bounds.x()).y(bounds.y()).width(bounds.width()).height(bounds.height());
 
     DrawTexturePro(imageBlock.texture, imageBlock.source, destination, Vector2Zero(), 0, WHITE);
   }

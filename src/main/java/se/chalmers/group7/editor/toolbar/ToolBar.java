@@ -15,6 +15,7 @@ import se.chalmers.group7.ui.components.box.Direction;
 import se.chalmers.group7.viewport.tools.PaintBucket;
 import se.chalmers.group7.viewport.tools.PanningTool;
 import se.chalmers.group7.viewport.tools.ToolID;
+import se.chalmers.group7.viewport.tools.bird.BirdTool;
 import se.chalmers.group7.viewport.tools.move.MoveTool;
 import se.chalmers.group7.viewport.tools.stroke.Brush;
 import se.chalmers.group7.viewport.tools.stroke.Eraser;
@@ -52,6 +53,7 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
     toolButtons.add(lineButton(workspaceManager));
     toolButtons.add(panningButton(workspaceManager));
     toolButtons.add(moveButton(workspaceManager));
+    toolButtons.add(birdButton(workspaceManager));
 
     for (ToolButton t : toolButtons) {
       addChild(t);
@@ -92,6 +94,16 @@ public class ToolBar extends BoxBlock implements WorkspaceListener {
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
+  }
+
+  private ToolButton birdButton(WorkspaceManager workspaceManager) {
+    ToolButton brushButton =
+        new ToolButton(
+            newButtonProps(), buttonSize, buttonSize, loadImage("red", ".png"), BirdTool.class);
+
+    brushButton.addAction(new AChangeTool(workspaceManager, ToolID.BIRD));
+
+    return brushButton;
   }
 
   private ToolButton brushButton(WorkspaceManager workspaceManager) {

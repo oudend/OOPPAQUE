@@ -5,5 +5,6 @@ public enum BlendingMode {
   NORMAL,
   REPLACE,
   LINEAR_SUBTRACTIVE_ERASE,
+  ALPHA,
   INVERT
 }

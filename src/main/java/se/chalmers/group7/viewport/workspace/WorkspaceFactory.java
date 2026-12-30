@@ -8,6 +8,7 @@ import se.chalmers.group7.viewport.tools.PaintBucket;
 import se.chalmers.group7.viewport.tools.PanningTool;
 import se.chalmers.group7.viewport.tools.ToolID;
 import se.chalmers.group7.viewport.tools.ToolManager;
+import se.chalmers.group7.viewport.tools.bird.BirdTool;
 import se.chalmers.group7.viewport.tools.move.MoveTool;
 import se.chalmers.group7.viewport.tools.stroke.Brush;
 import se.chalmers.group7.viewport.tools.stroke.Eraser;
@@ -29,8 +30,9 @@ public class WorkspaceFactory {
     tools.addTool(new Eraser(ops, layers, cam), ToolID.ERASER);
     tools.addTool(new PanningTool(cam, ops), ToolID.PAN);
     tools.addTool(new MoveTool(ws, layers, ops), ToolID.MOVE);
-    tools.addTool(new PaintBucket(ops, layers, camera), ToolID.PAINT_BUCKET);
+    tools.addTool(new PaintBucket(ops, layers, cam), ToolID.PAINT_BUCKET);
     tools.addTool(new LineTool(ops, layers, cam), ToolID.LINE);
+    tools.addTool(new BirdTool(ops, layers, cam), ToolID.BIRD);
     tools.setActive(ToolID.BRUSH);
 
     layers.addLayer(new PixelLayer(width, height));
@@ -54,6 +56,7 @@ public class WorkspaceFactory {
     tools.addTool(new MoveTool(ws, layers, ops), "move");
     tools.addTool(new PaintBucket(ops, layers, cam), ToolID.PAINT_BUCKET);
     tools.addTool(new LineTool(ops, layers, cam), ToolID.LINE);
+    tools.addTool(new BirdTool(ops, layers, cam), ToolID.BIRD);
     tools.setActive("brush");
 
     return ws;
